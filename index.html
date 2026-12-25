@@ -1093,6 +1093,188 @@ html[data-jw-layout="mobile-landscape"]{--ph:calc(100vh - 125px);--ph:calc(100dv
  html:not([data-jw-layout]) #frontMenu .front-copy{margin:0 14px 0}
 }
 
+
+/* Mobile cover refinement: title is programmatically focused for accessibility;
+   suppress only its visual ring, not keyboard focus on functional controls. */
+html[data-jw-layout^="mobile"] #frontGate #frontTitle:focus,
+html[data-jw-layout^="mobile"] #frontGate #frontTitle:focus-visible{
+ outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent;
+}
+/* Fill portrait width, cropping only spare sky and foreground, not the person. */
+html[data-jw-layout="mobile-portrait"] #frontMenu .front-hero{
+ width:100%;max-width:540px;height:auto;min-height:0;aspect-ratio:100 / 142;
+ margin:0 0 10px;overflow:hidden;position:relative;flex:none;
+}
+html[data-jw-layout="mobile-portrait"] #frontMenu #frontCoverMobile{
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+ object-fit:cover;object-position:center 50%;margin:0;border-radius:0;box-shadow:none;
+}
+@media(max-width:760px) and (orientation:portrait){
+ html:not([data-jw-layout]) #frontGate #frontTitle:focus,
+ html:not([data-jw-layout]) #frontGate #frontTitle:focus-visible{outline:none!important;box-shadow:none!important}
+ html:not([data-jw-layout]) #frontMenu .front-hero{
+  width:100%;height:auto;min-height:0;aspect-ratio:100 / 142;position:relative;overflow:hidden;
+ }
+ html:not([data-jw-layout]) #frontMenu #frontCoverMobile{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center 50%;
+ }
+}
+
+
+/* Start screen: seamless full-bleed artwork with bottom-floating controls.
+   Image, scrim and controls are separate layers; no fixed-size cover card. */
+#frontGate #frontMenu{
+ position:relative;isolation:isolate;display:flex;flex-direction:column;
+ justify-content:flex-end;align-items:flex-start;gap:0;
+ width:100%;max-width:none;min-height:100vh;min-height:100dvh;height:auto;
+ padding:clamp(110px,32vh,360px) clamp(26px,6.4vw,124px) clamp(24px,5.5vh,66px);
+ margin:0;background:#20262a;color:#f9f2e7;overflow:hidden;border:0;border-radius:0;
+}
+#frontGate #frontMenu .front-hero{
+ position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;
+ max-width:none;max-height:none;aspect-ratio:auto;margin:0;padding:0;
+ border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;
+ z-index:0;pointer-events:none;
+}
+#frontGate #frontMenu .front-hero::after{display:none;content:none}
+#frontGate #frontMenu #frontCoverImage,
+#frontGate #frontMenu #frontCoverMobile{
+ position:absolute;inset:0;width:100%;height:100%;min-height:0;max-width:none;max-height:none;
+ object-fit:cover;object-position:center;pointer-events:none;user-select:none;
+ border:0;border-radius:0;box-shadow:none;margin:0;
+}
+#frontGate #frontMenu #frontCoverImage{display:block}
+#frontGate #frontMenu #frontCoverMobile{display:none}
+#frontGate #frontMenu::before{
+ content:"";display:block;position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(0deg,
+  rgba(23,28,34,.94) 0%,rgba(27,31,37,.80) 15%,rgba(35,35,39,.52) 35%,
+  rgba(42,37,40,.18) 57%,transparent 79%),
+  linear-gradient(90deg,rgba(26,29,35,.26),transparent 65%);
+}
+#frontGate #frontMenu .front-copy{
+ position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;
+ gap:0;min-width:0;width:min(100%,660px);max-width:660px;
+ padding:0;margin:0;background:none!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;isolation:auto;
+}
+#frontGate #frontMenu .front-copy::before,
+#frontGate #frontMenu .front-copy::after{content:none!important;display:none!important}
+#frontGate #frontMenu .front-edition{display:none}
+#frontGate #frontMenu #frontTitle{
+ font-size:clamp(48px,6.25vw,98px);line-height:1.13;letter-spacing:.085em;
+ color:#fff3db;white-space:normal;text-shadow:0 3px 1px #211e2266,0 7px 25px #0d111aad;
+ background:none;border:0;margin:0;padding:0;
+ -webkit-tap-highlight-color:transparent;
+}
+#frontGate #frontMenu #frontTitle:focus,
+#frontGate #frontMenu #frontTitle:focus-visible{
+ outline:none!important;box-shadow:none!important;border:0!important;
+}
+#frontGate #frontMenu .front-synopsis{
+ color:#f5e8d8;font-family:var(--front-cut);font-size:clamp(15px,1.55vw,22px);
+ line-height:1.72;max-width:30em;margin:14px 0 24px;
+ text-shadow:0 2px 5px #18191ecc;text-wrap:pretty;
+}
+#frontGate #frontMenu .front-actions{
+ display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:11px;
+ width:min(100%,530px);max-width:100%;margin:0;
+}
+#frontGate #frontMenu .front-actions button{
+ min-width:0;min-height:49px;padding:11px 12px;position:relative;
+ border:1px solid #e4d1b58c;border-radius:11px;
+ color:#fff1dc;background:#242b36bd;box-shadow:0 5px 16px #10121738;
+ font-size:clamp(15px,1.2vw,18px);letter-spacing:.07em;text-align:center;
+ line-height:1.4;touch-action:manipulation;text-shadow:0 1px 2px #0005;
+}
+#frontGate #frontMenu .front-actions button::before{
+ content:"";display:block;position:absolute;inset:4px;border:1px dashed #e4d1b54d;
+ border-radius:7px;pointer-events:none;
+}
+#frontGate #frontMenu .front-actions .front-primary,
+#frontGate #frontMenu .front-actions .front-primary:hover:enabled{
+ background:linear-gradient(145deg,#f5e6cb,#dcc4a0);
+ border-color:#f4e3c7;color:#2d343c;text-shadow:none;
+ box-shadow:0 3px 0 #a9906b,0 7px 20px #10121945;
+}
+#frontGate #frontMenu .front-actions .front-primary::before{border-color:#846e4b88}
+#frontGate #frontMenu .front-actions button:not(.front-primary):hover:enabled{
+ background:#454b56e6;color:#fff4e2;border-color:#fff0d6
+}
+#frontGate #frontMenu .front-actions button:disabled{
+ opacity:.58;cursor:not-allowed
+}
+#frontGate #frontMenu .front-actions button:active:enabled{
+ box-shadow:inset 0 2px 6px #0f141933
+}
+#frontGate #frontMenu .front-actions button:focus-visible{
+ outline:2px solid #fff1cf;outline-offset:3px
+}
+#frontGate #frontMenu .front-status{
+ margin:12px 0 0;color:#eadcc4;font-size:12px;line-height:1.4;min-height:0;
+ text-shadow:0 1px 4px #0c1016;
+}
+/* Portrait device artwork fills the viewport; only the bottom controls float. */
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu{
+ display:flex;align-items:center;justify-content:flex-end;
+ padding:clamp(150px,36vh,400px) max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
+ padding-top:clamp(150px,36svh,400px);
+}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu #frontCoverImage{display:none}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu #frontCoverMobile{display:block;object-position:50% 40%}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu::before{
+ background:linear-gradient(0deg,rgba(21,26,33,.97) 0%,rgba(25,30,36,.91) 16%,
+ rgba(30,33,39,.68) 34%,rgba(34,35,40,.32) 49%,rgba(35,32,37,.09) 62%,transparent 75%);
+}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu .front-copy{
+ width:100%;max-width:420px;align-items:center;text-align:center;justify-self:auto;
+}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu #frontTitle{
+ font-size:clamp(39px,12.2vw,59px);letter-spacing:.10em;
+}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu .front-synopsis{
+ font-size:clamp(14px,4.1vw,16px);line-height:1.65;
+ max-width:25em;margin:12px 0 19px;
+}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu .front-actions{
+ grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:360px;
+}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu .front-actions button{
+ font-size:16px;min-height:46px;padding:9px 12px
+}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu .front-actions .front-primary{
+ grid-column:1/-1;min-height:50px;font-size:18px
+}
+/* When a phone rotates to landscape, use the wide art, not a badly cropped portrait. */
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu{
+ display:flex;align-items:flex-start;justify-content:flex-end;
+ padding:clamp(55px,16vh,130px) max(24px,6vw) calc(18px + env(safe-area-inset-bottom,0px));
+}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu #frontCoverImage{display:block}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu #frontCoverMobile{display:none}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu #frontTitle{font-size:clamp(34px,5.6vw,62px)}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu .front-copy{width:min(100%,540px);align-items:flex-start;justify-self:auto}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu .front-synopsis{font-size:14px;margin:8px 0 12px;max-width:29em}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu .front-actions{grid-template-columns:1.15fr 1fr 1fr;gap:8px;width:min(100%,440px)}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu .front-actions button{min-height:44px;padding:7px 9px;font-size:14px}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu .front-status{margin-top:9px}
+/* Fallback when scripts are blocked by a file preview. */
+@media(max-width:760px) and (orientation:portrait){
+ html:not([data-jw-layout]) #frontGate #frontMenu{align-items:center;padding:150px 20px 24px}
+ html:not([data-jw-layout]) #frontGate #frontMenu #frontCoverImage{display:none}
+ html:not([data-jw-layout]) #frontGate #frontMenu #frontCoverMobile{display:block;object-position:center}
+ html:not([data-jw-layout]) #frontGate #frontMenu .front-copy{align-items:center;text-align:center}
+ html:not([data-jw-layout]) #frontGate #frontMenu #frontTitle{font-size:clamp(39px,12vw,59px)}
+ html:not([data-jw-layout]) #frontGate #frontMenu .front-actions{grid-template-columns:1fr 1fr}
+ html:not([data-jw-layout]) #frontGate #frontMenu .front-actions .front-primary{grid-column:1/-1}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #frontGate #frontMenu{padding-top:40px;padding-bottom:20px}
+ #frontGate #frontMenu #frontTitle{font-size:clamp(34px,5.4vw,66px)}
+ #frontGate #frontMenu .front-synopsis{margin:7px 0 13px;font-size:15px}
+ #frontGate #frontMenu .front-actions button{min-height:44px;padding:7px 10px}
+}
+
 </style>
 </head>
 <body>
