@@ -1329,19 +1329,151 @@ body.jw-investigation .jw-chat-flow{background-image:var(--jw-chat-bg);backgroun
  body.jw-investigation .social .talk .text{min-width:0}
 }
 
+
+#frontGate #frontMenu .jw-English{font:italic 500 clamp(24px,2.9vw,46px)/1.22 Georgia,serif;color:#ffdfb5;letter-spacing:.055em;margin:5px 0;text-shadow:0 3px 13px #19151aab}
+@media(min-width:761px) and (min-height:601px){
+html:not([data-jw-layout^="mobile"]) #frontGate #frontMenu{justify-content:center;padding-top:12vh;padding-bottom:5vh}
+html:not([data-jw-layout^="mobile"]) #frontGate #frontMenu #frontTitle{font-size:clamp(68px,8.4vw,140px);letter-spacing:.055em}
+#frontGate #frontMenu .front-copy{width:min(54vw,740px);max-width:none}
+#frontGate #frontMenu .front-synopsis{max-width:23em;margin:18px 0 25px;line-height:1.65}
+#frontGate #frontMenu .front-actions{width:min(410px,100%);grid-template-columns:1fr 1fr;gap:12px}
+#frontGate #frontMenu .front-actions #frontStart{grid-column:1/-1;font-size:22px;min-height:60px}
+#frontGate #frontMenu::before{background:linear-gradient(90deg,#17191ec4 0%,#20232a69 37%,transparent 72%),linear-gradient(0deg,#141722a8,transparent 70%)}
+}
+@media(max-width:760px),(max-height:600px){
+#frontGate #frontMenu .jw-English{font-size:clamp(18px,5.6vw,27px);margin:3px 0}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu{padding-top:15svh;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu .front-synopsis{margin:8px 0 14px;line-height:1.5}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu .front-actions{gap:8px;grid-template-columns:1.1fr 1fr}
+html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu #frontStart{min-height:52px}
+#frontGate #frontMenu .front-actions button{min-height:44px}
+}
+#jwObjective:not([hidden]){display:block;min-height:0}
+#jwTools,#jwPages button{border:1px solid #63768a;background:#2c4055;color:#f9ebd6;border-radius:11px;min-height:44px;min-width:44px;padding:5px 10px}
+#jwTools{font-size:20px}
+#jwPages[hidden]{display:none!important}
+#jwPages{position:fixed;z-index:85;inset:auto 0 0;background:#142539;color:#ffe8c8;display:grid;grid-template-columns:1fr auto 1.5fr;align-items:center;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));height:calc(56px + env(safe-area-inset-bottom))}
+#jwPageNo{font-size:13px;white-space:nowrap}
+#jwPages button{padding:4px;font-size:14px;line-height:1.15}
+#jwPages #jwNext{background:#f6d4a2;color:#332317;font-weight:bold;border-color:#f7e1c2}
+#jwPrev:disabled{opacity:.42}
+body.jw-investigation button.jwFocus:not(:disabled){outline:3px solid #edb35e!important;outline-offset:-3px;box-shadow:0 0 0 2px #ffd79755,inset 0 0 0 4px #fff3cd50!important}
+body.jw-investigation button.jwFocus.primary{background:#fed9a0!important;color:#382719!important}
+body.jw-investigation .wallpaper{background:linear-gradient(#1c233c44,#25243883),var(--jw-chat-bg) center/cover no-repeat!important}
+body.jw-investigation .homegrid button{text-shadow:0 1px 4px #171324,0 2px 8px #131527}
+body.jw-investigation .win{max-width:100%;max-height:100%}
+body.jw-investigation #flash,body.jw-investigation #evidenceToast{pointer-events:none}
+body.jw-investigation #jwSummary{top:auto;bottom:65px;font-size:13px}
+body.jw-investigation .hand{--ph:min(calc(100dvh - var(--jw-goal-h) - 116px),73vw);--pw:calc(var(--ph)*.48)}
+body.jwCompact #jwObjective{padding:env(safe-area-inset-top) 6px 0;overflow:hidden}
+body.jwCompact .jw-goal-top{display:flex!important;flex-wrap:nowrap!important;gap:6px}
+body.jwCompact #jwGoalTitle{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,3.6vw,16px)}
+body.jwCompact #jwGoalHint,body.jwCompact #jwCount,body.jwCompact #dock,body.jwCompact #switcher,body.jwCompact #rightside,body.jwCompact #shortcuts,body.jwCompact #foot,body.jwCompact #path,body.jwCompact .jw-forward,body.jwCompact .hand:not(.chosen),body.jwCompact .hand .owner,body.jwCompact .statusbar,body.jwCompact .phone .handle,body.jwCompact .glass:before,body.jwCompact .glass:after{display:none!important}
+body.jwCompact #jwProgress{margin:0;height:3px}
+body.jwCompact #jwMute{min-width:54px;font-size:12px;padding:4px;border:0;background:none}
+body.jwCompact #jwTools{border:0;background:none;padding:2px}
+body.jwCompact #space{bottom:calc(56px + env(safe-area-inset-bottom));overflow:hidden}
+body.jwCompact #devices{inset:0!important;transform:none!important;padding:0!important;align-items:stretch}
+body.jwCompact #devices .hand.chosen,body.jwCompact #devices .glass,body.jwCompact #devices .phone{width:100%!important;height:100%!important;border:0;border-radius:0;box-shadow:none;padding:0;max-width:none!important}
+body.jwCompact .win{inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;border-radius:0;resize:none}
+body.jwCompact .win .titlebar{min-height:44px;padding:0 8px;gap:6px;cursor:default}
+body.jwCompact .win .titlebar .winctrl button:not(:last-child){display:none}
+body.jwCompact .win .titlebar .winctrl button{font-size:23px}
+body.jwCompact #work .titlebar{display:none}
+body.jwCompact .phone .apphead{padding:0 6px;flex:none;font-size:15px}
+body.jwCompact .phone .apphead button{padding:4px;font-size:14px}
+body.jwCompact #space :is(.winbody,.appbody,.social .flow).jwReading{min-height:0;min-width:0;overflow:hidden;padding:0!important;display:flex;flex-direction:column;flex:1 1 0;gap:0}
+body.jwCompact .jwBook{flex:1 1 0;min-height:0;width:100%;column-count:1;column-gap:0;column-fill:auto;overflow:hidden;box-sizing:border-box;padding:7px 0;font-size:15px;line-height:1.48;overflow-wrap:anywhere}
+body.jwCompact .jwBook>:not(br){margin-inline:9px;max-width:calc(100% - 18px)}
+body.jwCompact .jwBook :is(.grid,.pair,.stack,.choices,.files,.capture-list,.evidence-docs){display:block!important}
+body.jwCompact .jwBook :is(.grid,.pair,.stack,.choices,.files)>*{margin-bottom:7px}
+body.jwCompact .jwBook :is(.panel,.film,.sheet,.feedpc,article,.compose){box-decoration-break:clone;-webkit-box-decoration-break:clone;break-inside:auto}
+body.jwCompact .jwBook :is(.slot,.layers,.line,.talk,.drop,.note,.thread,.timeline,.row,button,label,.contact,.spread,.capture-item,table,.inline,.post .actions,.evidence-diagram){break-inside:avoid;page-break-inside:avoid}
+body.jwCompact .jwBook :is(.slot,.layers){max-height:32dvh}
+body.jwCompact .jwBook :is(.panel,.sheet,.feedpc){padding:11px}
+body.jwCompact .jwBook .line{margin:6px 0}
+body.jwCompact .jwBook .line>span{padding:6px 10px;font-size:15px;line-height:1.48}
+body.jwCompact .jwBook :is(.line strong,.meta,small){font-size:13px}
+body.jwCompact .jwBook h2{font-size:21px;margin:6px 0}
+body.jwCompact .jwBook h3{font-size:16px;margin:3px 0}
+body.jwCompact .jwBook .choices>button{display:block;width:100%;white-space:normal}
+body.jwCompact .jwBook button{font-size:14px;line-height:1.4;max-width:100%;padding:7px 9px;white-space:normal}
+body.jwCompact .jwBook .jw-line-avatar{width:25px;height:25px}
+body.jwCompact .jwBook .timeline{padding:8px}
+body.jwCompact .jwBook .timeline .note{margin:4px 0;padding:5px}
+body.jwCompact .jwBook .spread{gap:4px}
+body.jwCompact .jwBook input{max-width:100%}
+body.jwCompact .phone .widget{margin:3vh 5vw 1vh;padding:12px;font-size:14px}
+body.jwCompact .phone .homegrid{--is:min(14vw,7dvh);gap:2vh 4px;padding:10px}
+body.jwCompact .phone .homegrid button{font-size:13px}
+body.jwCompact .phone .bottomapps{margin:auto 10px 12px}
+body.jwCompact .phone .lockface .bigtime{font-size:min(14vw,8dvh)}
+body.jwCompact .phone .alerts{gap:6px}
+body.jwCompact .phone .notice{padding:8px;font-size:14px}
+body.jwCompact .phone .social .sendline{padding:5px 8px}
+body.jwCompact .phone .social .answers button{font-size:14px;line-height:1.32;padding:5px}
+body.jwCompact #jwSummary{right:8px;left:8px;bottom:calc(62px + env(safe-area-inset-bottom));padding:7px 10px}
+body.jwCompact #jwBrief{padding:9px}
+body.jwCompact #jwBrief article{padding:14px}
+body.jwCompact #jwBrief h2{font-size:21px;margin-bottom:9px}
+body.jwCompact .jw-brief-point{padding:6px 0}
+body.jwCompact .jw-brief-point p{font-size:14px;line-height:1.45}
+body.jwCompact .jw-brief-foot{position:sticky;bottom:0;background:#f3e7d0}
+@media(orientation:landscape) and (max-height:600px){
+ body.jwCompact .phone:not(.inapp){display:grid;grid-template-columns:1fr 2fr;align-content:center}
+ body.jwCompact .phone .widget{grid-row:1/3;margin:8px}
+ body.jwCompact .phone .homegrid{--is:35px;margin:0;padding:3px;gap:4px}
+ body.jwCompact .phone .lockface{grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr}
+ body.jwCompact .lockface>.icon,body.jwCompact .lockface .dateText{display:none}
+ body.jwCompact .lockface .alerts{grid-column:2;grid-row:1/3}
+ body.jwCompact .phone .notice{--is:28px;padding:4px}
+ body.jwCompact .jwBook .timeline{break-inside:auto}
+}
+
+#jwDo[hidden]{display:none!important}
+#jwPages.hasAction{grid-template-columns:minmax(44px,.75fr) auto minmax(64px,1.2fr) minmax(64px,1.15fr);gap:5px;padding-inline:6px}
+#jwPages.hasAction button{font-size:13px}
+#jwPages.hasAction #jwDo{background:#f7d7a1;color:#312924}
+#jwPages.hasAction #jwNext{background:#284258;color:#fff3db;border-color:#61788b}
+body.jwCompact .jwBook .compose .choices[data-reply-node]{block-size:auto!important;overflow:visible!important}
+body.jwCompact .jwBook :is(.row,.spread,.choices){max-width:100%}
+body.jwCompact .jwBook .row{gap:5px}
+body.jwCompact .jwBook .sheet .drop{padding:7px}
+body.jwCompact .jwBook .sheet .drop button{white-space:normal}
+body.jwCompact .jwBook .line span{overflow-wrap:anywhere}
+body.jwCompact .jwBook details[open]{overflow:visible}
+body.jwCompact .jwBook .timeline label{display:block}
+body.jwCompact .jwBook .appbody button{max-width:100%}
+body.jwCompact .phone .social .sendline .answers{max-height:30dvh}
+body.jwCompact #jwPages #jwNext{overflow-wrap:anywhere}
+body.jwCompact #modal .cap{position:sticky;top:0;z-index:3;background:#192535}
+body.jwCompact #modal #contents .row{gap:6px}
+body.jwCompact #jwObjective .jw-goal-top{width:100%}
+
+body.jwCompact #modal[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);height:calc(100dvh - 24px);padding:10px;overflow:hidden}
+body.jwCompact #modal .cap{padding:4px;flex:none}
+body.jwCompact #modal .cap h3{font-size:16px;max-width:calc(100% - 80px);margin:0}
+body.jwCompact #modal #contents.jwReading{padding:0;display:flex;flex-direction:column;flex:1 1 0;overflow:hidden;min-height:0}
+#jwModalPages:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex:none;padding:5px}
+#jwModalPages button{min-height:44px}
+body.jwCompact .jwBook .sheet{overflow:visible}
+body.jwCompact #jwBrief .jw-brief-foot{padding-top:6px}
+body.jwCompact #jwBriefStart{flex:none}
+
 </style>
 </head>
 <body>
 <header id="jwObjective" hidden aria-label="当前调查目标">
- <div class="jw-goal-top"><strong id="jwGoalTitle"></strong><span id="jwCount"></span><button id="jwMute" type="button" aria-pressed="false">声音：开</button></div>
+ <div class="jw-goal-top"><button id="jwTools" type="button" aria-label="调查工具与目标">☰</button><strong id="jwGoalTitle"></strong><span id="jwCount"></span><button id="jwMute" type="button" aria-pressed="false">声音：开</button></div>
  <div id="jwGoalHint"></div><progress id="jwProgress" max="23" value="1" aria-label="剧情进度"></progress>
 </header>
+<nav id="jwPages" hidden aria-label="阅读与调查"><button id="jwPrev">上一页</button><span id="jwPageNo"></span><button id="jwDo" hidden></button><button id="jwNext">下一页</button></nav>
 <section id="jwBrief" hidden role="dialog" aria-modal="true" aria-labelledby="jwBriefTitle">
  <article><div class="jw-brief-meta">南榕校报 · 今晚值班</div><h2 id="jwBriefTitle">截稿前，你要查清什么？</h2>
  <div class="jw-brief-point"><b>我是谁</b><p>你是今晚的校报当班编辑。23:30 前，你要决定一篇毕业特刊报道能不能发。</p></div>
  <div class="jw-brief-point"><b>查什么</b><p>一张被裁切的照片引发了对吴晴怜的指控。你需要查清原始影像、聊天前后文、推荐记录和校报的发布历史。</p></div>
  <div class="jw-brief-point"><b>怎么玩</b><p>消息会自动出现。点击打开证据、拖动素材、记录发现、选择回复和组稿；目标栏会提示当前任务。已核实的材料可在核查夹回看。故事时钟不是真实倒计时。</p></div>
- <progress id="jwBriefProgress" max="30" value="0" aria-label="故事卡阅读时间"></progress><div class="jw-brief-foot"><span id="jwBriefTime">30 秒后自动进入</span><button type="button" id="jwBriefStart">开始调查</button></div></article>
+ <div class="jw-brief-foot"><span id="jwBriefTime">读完后开始调查</span><button type="button" id="jwBriefStart">开始调查</button></div></article>
 </section>
 <aside id="jwSummary" hidden role="status" aria-live="polite"><strong id="jwSummaryTitle"></strong><span id="jwSummaryText"></span></aside>
 
@@ -1359,7 +1491,7 @@ body.jw-investigation .jw-chat-flow{background-image:var(--jw-chat-bg);backgroun
 <div id="startbox" hidden></div>
 </div>
 <nav id="dock" aria-label="任务栏" hidden inert aria-hidden="true"></nav>
-<dialog id="modal"><div class="cap spread"><h3 id="caption"></h3><button data-action="close" class="compact">关闭</button></div><div id="contents"></div></dialog>
+<dialog id="modal"><div class="cap spread"><h3 id="caption"></h3><button data-action="close" class="compact">关闭</button></div><div id="contents"></div><div id="jwModalPages" hidden><button id="jwModalPrev">上一页</button><span id="jwModalCount"></span><button id="jwModalNext">下一页</button></div></dialog>
 <div id="flash" role="status"></div>
 <div id="evidenceToast" role="status" aria-live="polite"></div>
 <main id="frontGate" aria-label="镜头之外起始页">
@@ -1368,6 +1500,7 @@ body.jw-investigation .jw-chat-flow{background-image:var(--jw-chat-bg);backgroun
   <div class="front-copy">
    <div class="front-edition"><span>南榕校报 · 毕业特刊</span><span>23:30 截稿</span></div>
    <h1 id="frontTitle" tabindex="-1">镜头之外</h1>
+   <div class="jw-English" lang="en">Beyond the Camera</div>
    <p class="front-synopsis">一张被裁掉真相的照片，一场全网围观的指控。截稿前30分钟，你来决定发不发。</p>
    <nav class="front-actions" aria-label="游戏菜单">
     <button id="frontStart" type="button" class="front-primary">开始游戏</button>
@@ -1522,7 +1655,7 @@ function read(a,b=a){
  return i>0&&i<15?line(t.slice(0,i),t.slice(i+1)):'<p class="read'+([475,654,753,1169,1184].some(j=>lines[j]===t)?' story-turn':'')+'">'+esc(t)+'</p>'
  }).join('')
 }
-function popup(title,html){$('caption').textContent=title;$('contents').innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0;refreshFeedback()}
+function popup(title,html){$('caption').textContent=title;$('contents').innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0;jwModalPage=0;refreshFeedback()}
 function chapter(n){return [4,9,13,17,21].filter(a=>n>=a).length}
 function assetsMenu(){
  return small('共 '+assets.length+' 项。相同编号复用同一份素材。场内空框仅标注所需类型与编号，文字记录可独立试玩。')+
@@ -1587,7 +1720,7 @@ function allowed(n){
  if(s.printed)return n>=20&&n<=s.max;
  if(n>=20)return false;
  if(n===1&&s.max>1)return false;
- return n<=s.max||(s.max>=4&&n<=12)||(s.max>=13&&n===14)
+ return n<=s.max
 }
 
 const cropTimes=['00:12.1','00:12.4','00:12.7'];
@@ -1680,11 +1813,12 @@ function scene(n){
  }
 }
 function offerPanel(){return panel('周诗苒　/　合作备选',composer('offer')+(s.offer===0?note(s.n===10?'询问已发出，等待周经理回信。':'周经理　下轮可凭新作品重新申请，本轮名额不保证。'):''))}
+function alignmentDelta(){return (Number(s.offset)-60)*.7}
 function hostCase(){
  const reveal=s.aligned?note('上文　今夜试听会主持人林渔请假，吴晴怜愿代班。')+read(152,154)+note('下文　高脚凳太低，给你换个高的。'):
- '<div style="position:relative;padding:42px 0 25px;overflow:hidden"><div style="position:absolute;bottom:30px;width:100%;border-top:2px dashed #76c4f8"></div><div id="snippet" style="position:relative;border-bottom:3px solid #76c4f8;padding:10px;background:#292f33">'+read(152,154)+'</div></div>'+
- range('offset','移动截屏，将蓝边与原记录的虚线重合',0,100,s.offset)+button('核对原对话','align');
- return grid(panel('匿名帖　/　截屏残片',reveal)+row(button('查看走廊与合照','go:14')+button('暂存待核','go:15')),
+ '<div style="position:relative;padding:46px 0 34px;overflow:hidden"><div style="position:absolute;bottom:34px;width:100%;border-top:3px dashed #ffcb80;z-index:2;pointer-events:none"></div><div id="snippet" style="position:relative;width:91%;border-bottom:3px solid #76c4f8;padding:10px;background:#292f33">'+read(152,154)+'</div></div>'+
+ range('offset','移动截屏，让蓝边与金色虚线重合',0,100,s.offset)+button('核对原对话','align');
+ return grid(panel('匿名帖　/　截屏残片',reveal)+row(button('查看走廊与合照','go:14')+button('暂存并看影像','go:14')),
  panel('林渔　/　木头鱼',(s.hostHint?note('已保存完整评论　“我是说主持。麻烦别给我配图。”'):'')+(s.aligned?line('林渔','我就是换下来的那个人。你们能别把我的病写进去吗？')+button('拿这段对话询问当日安排','set:roster'):small('先还原她被截掉的上下文。')))+
  (s.roster?panel('两份岗位表','<table class="evidence-table"><caption>试听会当日安排</caption><thead><tr><th>岗位</th><th>初版</th><th>终版</th></tr></thead><tbody><tr><th>主持</th><td>林渔</td><td class="changed-cell">吴晴怜</td></tr><tr><th>设备</th><td>梁松</td><td>梁松</td></tr></tbody></table>'+pick('host',['临时代班主持','获得评审资格','无法确定'])+button('记录结论','host')+(s.f0?'<div data-feedback-key="f0">'+note('已核实代班。公开稿使用去名岗位表。')+'</div>':'')):''))
 }
@@ -1790,7 +1924,7 @@ function sync(){
  $('overlay').style.opacity=s.opacity/100;
  $('similar').textContent='调整透明度，观察背景参照物与人物轮廓。'
  }
- if($('snippet'))$('snippet').style.transform='translateY('+((s.offset-60)*.7-2)+'px)';
+ if($('snippet'))$('snippet').style.transform='translateY('+alignmentDelta()+'px)';
  if($('selection'))$('selection').textContent='当前选段　'+s.start+' – '+s.end+' 秒';
  
  if($('mark'))$('mark').closest('section').querySelector('.slot div').style.left=(s.mark??60)+'%';
@@ -1862,7 +1996,7 @@ function tap(k,cmd,t,cls='',label=''){
  return '<button class="'+cls+'" data-action="net:'+k+':'+cmd+'"'+(label?' title="'+label+'" aria-label="'+label+'"':'')+'>'+t+'</button>'
 }
 const jump=(k,cmd,t)=>tap(k,cmd,t+sym('next'),'route');
-const toCase=(k,n,t)=>s.printed?'':jump(k,'case:'+n,t);
+const toCase=(k,n,t)=>s.printed?'':allowed(n)?jump(k,'case:'+n,t):stamp('第 '+pad(n)+' 场解锁 · '+esc(t));
 const topNav=(k,title)=>'<div class="top">'+tap(k,'back',sym('back'),'','返回')+'<strong>'+title+'</strong>'+tap(k,'open:home',sym('grid'),'','回到主屏')+'</div>';
 const tabs=(k,list,p)=>'<div class="nav">'+list.map(([name,mark,title])=>tap(k,'open:'+name,sym(mark)+title,name===p?'selected':'')).join('')+'</div>';
 const flow=(k,html,cls='',bg='')=>'<div id="body'+k+'" class="flow '+cls+(bg?' jw-chat-flow':'')+'"'+(bg?bgStyle(bg):'')+'>'+html+'</div>';
@@ -1870,7 +2004,7 @@ const stamp=t=>'<div class="stamp">'+esc(t)+'</div>';
 
 function chatNodes(k){return k?['greeting','offer']:['reply','link','admit']}
 function unlockedChatNodes(k){
- return chatNodes(k).filter(key=>key==='reply'||key==='greeting'||(key==='admit'?!!s.history:s.max>=4));
+ return chatNodes(k).filter(key=>chatUnlocked(key));
 }
 function chatKey(k){
  if(s.printed||pendingForPerson(owners[k]))return null;
@@ -2026,7 +2160,7 @@ function network(k,op,value,extra){
  case 'case':
  u.playing=false;
  if(!available()){flash('先在电脑回复匿名帖的排版请求，再打开共享记录。');return desktopAction('mission')}
- return go(i);
+ if(!allowed(i))return flash('请先完成第 '+pad(s.max)+' 场主线。');return go(i);
 
  case 'choices':{
  const key=chatKey(k);if(key!==value||!canReply(key))return;
@@ -2045,7 +2179,7 @@ function network(k,op,value,extra){
  case 'feed':u.feed=i;return refresh(k,'top');
  case 'order':s.sort=s.sort?0:1;save();return refresh(k,'end');
  case 'pin':
- if(s.hostHint)return available()?go(13):desktopAction('mission');
+ if(s.hostHint)return allowed(13)?go(13):flash('第 13 场可调取岗位表。');
  s.hostHint=true;save();flash('已保存木头鱼的完整评论。');break;
  case 'flag':s.flags??={};s.flags[k+value]=!flag(k,value);save();break;
  case 'media':return popup(value==='V07'?'六秒走廊录像':'餐厅补图',stack(slot(value)+(value==='V07'?read(158,159):read(162))+(available()?button('在电脑核查','checkmedia:'+value,'primary'):'')));
@@ -2054,7 +2188,7 @@ function network(k,op,value,extra){
  case 'clip':u.clip=op==='move'?(u.clip+i+clips.length)%clips.length:i;u.panel='';u.playing=false;break;
  case 'sheet':u.panel=value;u.playing=false;break;
  case 'dismiss':u.panel='';break;
- case 'water':u.seconds[0]=12;u.playing=false;u.panel='';if(available()){s.water=120;save();return go(6)}flash('已定位到第 12 秒。接收共享授权后可以逐帧核查。');break;
+ case 'water':u.seconds[0]=12;u.playing=false;u.panel='';if(allowed(6)){s.water=120;save();return go(6)}flash('已定位到第 12 秒。接收共享授权后可以逐帧核查。');break;
  case 'mark':s.moments??={};s.moments[u.clip]=u.seconds[u.clip];save();u.panel='';flash('核查夹已记下 '+mmss(u.seconds[u.clip])+'。');break
  }
  refresh(k)
@@ -2158,7 +2292,7 @@ function thread(k,name,text,page){
 function handoff(k,n,label){
  if(s.printed)return small('本次值班已归档。');
  if(!available())return note('校报还未接收共享授权。先回看周三的动图，读完值班群消息，再处理匿名帖。')+button('打开电脑 · '+taskNames[s.n],'resume','primary');
- return button(label,'go:'+n,'primary')
+ return allowed(n)?button(label,'go:'+n,'primary'):small('第 '+pad(n)+' 场解锁后可查阅。')
 }
 const chats={
  greeting:{person:'周诗苒',question:'视频后台可以查。合同金额和聊天里的家里事情别登出来。',choices:['好，我只查视频发布记录。','我想先了解你换过哪几个版本。'],answers:['那我把权限开给你。','D 版已经把她剪掉了。原来那条还在。']},
@@ -2175,8 +2309,9 @@ function replySent(key){return replyChoice(key)!==undefined}
 function pendingForPerson(person){
  return [...pendingReplies.keys()].find(key=>chats[key].person===person);
 }
+function chatUnlocked(key){return key==='admit'?!!s.history:s.max>=({reply:2,greeting:2,link:7,offer:10}[key]||99)}
 function canReply(key){
- return !!chats[key]&&!s.printed&&!replySent(key)&&!pendingForPerson(chats[key].person);
+ return !!chats[key]&&chatUnlocked(key)&&!s.printed&&!replySent(key)&&!pendingForPerson(chats[key].person);
 }
 function normalizeReplyHistory(){
  let changed=false;
@@ -2191,6 +2326,7 @@ function normalizeReplyHistory(){
 }
 normalizeReplyHistory();
 function reflowReplies(key){
+ afterReply=true;
  scrollAfter=true;render(true);
  for(let k=0;k<owners.length;k++){
  if(owners[k]!==chats[key].person)continue;
@@ -2262,14 +2398,14 @@ function phoneMarkup(k){
  const inside=!['lock','home'].includes(page);
  const working=page==='case'&&live===k&&isPhone(s.n);
  let html='';
- if(!inside)html='<div class="wallpaper"><i></i><i></i><i></i></div>';
+ if(!inside)html='<div class="wallpaper"'+bgStyle(k?'zhou_shiran':'wu_qinglian')+'></div>';
  html+='<div class="statusbar"><span>'+(page==='lock'?'南榕':present())+'</span><i class="lens"></i>'+signals+'</div>';
  if(page==='lock')html+=lockScreen(k);
  else if(page==='home')html+=homeScreen(k);
  else if(skin(page))html+=nativeApp(k,page);
  else{
  const [title,body]=working?[taskNames[s.n],scene(s.n)]:phonePage(k,page);
- const follow=working?'<div class="compose">'+(s.n<8||s.n>=9&&s.n<12?next(labels[s.n]):button(s.n===8?'查看周诗苒的手机':'回到两部手机','swap:'+Number(!k),'primary'))+button('在电脑上核查证据','go:13')+(s.max===19?button('返回组稿','go:19'):'')+'</div>':'';
+ const follow=working?'<div class="compose jw-forward">'+next(labels[s.n])+(s.max===19?button('返回组稿','go:19'):'')+'</div>':'';
  html+='<div class="apphead">'+button('返回','appback:'+k,'bare')+'<span>'+title+'</span>'+button('主屏','app:'+k+':home','bare')+'</div><div id="body'+k+'" class="appbody">'+body+follow+'</div>'
  }
  html+=button('','app:'+k+':home','bare handle').replace('<button','<button aria-label="回到主屏"');
@@ -2288,7 +2424,7 @@ function paintPhones(keep=false){
 function changeApp(k,page,back=false){
  const device=devices[k];
  if(device.page!==page){social[k].playing=false;social[k].panel='';social[k].menu=false}
- if(device.page===page&&page==='home'){current=k;return}
+ if(device.page===page&&page==='home'){current=k;hideWindows();paintPhones(true);drawDesktop();refreshFeedback();return}
  if(live===k)live=-1;
  if(page==='home'||page==='lock')device.stack=[];
  else if(!back)(device.stack??=[]).push(device.page==='lock'||device.page==='case'?'home':device.page);
@@ -2424,7 +2560,7 @@ function drawDesktop(){
  '<div class="date">'+signals+'<span>'+present()+'<br>星期日</span></div>';
  syncDockWindows();
  const n=s.max;
- const buttonText=n===1?'回看周三的裁切':n===3&&s.early!==undefined?'查看共享手机':isPhone(n)?'进入证据核查':s.done?'查看片尾':'打开'+taskNames[n].split(' · ')[0];
+ const buttonText=n===1?'回看周三的裁切':n===3&&s.early!==undefined?'查看共享手机':isPhone(n)?'返回第 '+pad(n)+' 场':s.done?'查看片尾':'打开'+taskNames[n].split(' · ')[0];
  $('rightside').innerHTML='<h1>镜头之外</h1><div class="sub">南榕校报　·　毕业特刊</div><div class="memo"><div class="row">'+icon('msg')+'<strong>老邱</strong><small style="margin-left:auto">'+present()+'</small></div><p>'+(n===1?'还在办公室？有人投诉《开往总站》。先看看周三那张动图是怎么发出去的。':n===3&&s.early!==undefined?'两部手机都已共享，可以打开应用核查了。':hints[n])+'</p>'+button(buttonText,'mission','primary')+'</div>'+button('值班记录　·　'+counter+' 份证据','aux:progress','bare');
  $('startbox').innerHTML='<h3>'+esc(s.name)+'</h3>'+small(persistent?'本机自动存档　·　南榕校园媒体中心':'浏览器存储不可用，本次进度仅在当前页面保留')+'<div class="files">'+
  fileEntry('crop','继续当前任务','resume')+fileEntry('phone','查看两部手机','phones')+fileEntry('note','值班记录','aux:progress')+fileEntry('folder','素材清单','aux:assets')+fileEntry('back','重新开始','reset')+'</div>'
@@ -2433,7 +2569,7 @@ function fileList(list){
  return '<div class="files">'+list.map(n=>fileEntry(taskIcons[n],taskNames[n],'go:'+n,allowed(n)?(s.visited[n]?'已查看':'可查看'):'暂不可用',!allowed(n))).join('')+'</div>'
 }
 function progress(){
- return panel('今晚值班',note(hints[s.max])+button(isPhone(s.max)?'打开证据核查台':'继续调查','mission','primary'))+
+ return panel('今晚值班',note(hints[s.max])+button(isPhone(s.max)?'返回手机调查':'继续调查','mission','primary'))+
  chapters.map((name,i)=>'<div class="indexrow">'+details(name,fileList(names.map((_,j)=>j+1).filter(n=>chapter(n)===i)))+'</div>').join('')+
  small('已读终章　'+(s.seenEnds.map(i=>endingNames[i]).join('、')||'暂无'))+button('重新值班','reset')
 }
@@ -2502,7 +2638,7 @@ function render(keep=false){
 }
 function phones(){
  if(s.max===3&&s.early!==undefined){
- s.max=4;save();resetDevices();flash('授权已接收。打开手机里的消息、相册或邮件。')
+ resetDevices();return go(4)
  }
  hideWindows();paintPhones(true);drawDesktop();
  if(live>=0)sync()
@@ -2533,8 +2669,8 @@ function desktopAction(op,k,v){
  if(isPhone(s.n)||s.n===3&&s.max===4){auxiliary('progress');return true}
  if(isWindowOpen('work')&&!windows.get('work').minimized){hideWindow('work');drawDesktop();return true}
  return desktopAction('resume');
- case 'resume':if(s.n===3&&s.max===4&&s.early!==undefined){go(4);return true}if(isPhone(s.n)&&live<0){go(s.n);return true}if(isPhone(s.n)){phones();current=phoneOf(s.n);paintPhones(true);sync();return true}showWindow('work');drawDesktop();refreshFeedback();return true;
- case 'mission':if(s.max===3&&s.early!==undefined)phones();else if(isPhone(s.max))go(13);else go(s.max);return true;
+ case 'resume':if(s.n===3&&s.max===4&&s.early!==undefined){go(4);return true}if(isPhone(s.n)&&live<0){go(s.n);return true}if(isPhone(s.n)){hideWindows();current=phoneOf(s.n);paintPhones(true);sync();drawDesktop();refreshFeedback();return true}showWindow('work');drawDesktop();refreshFeedback();return true;
+ case 'mission':if(s.max===3&&s.early!==undefined)phones();else go(s.max);return true;
  case 'window':{
  const key=keyForWindow(k),record=windows.get(key);if(!record)return true;
  if(v==='1'){record.element.classList.toggle('maximized');focusWindow(key)}else hideWindow(key,{close:v==='2'});
@@ -2544,11 +2680,15 @@ function desktopAction(op,k,v){
  }
 }
 function go(n){
+ if(!frontActive||!$('jwBrief').hidden)return;
  if(s.n===16&&n>16&&s.early===0&&!s.deadline)return flash('请先回复排版员。');
- if(n===s.n+1&&n<=19&&!(n===2&&s.max===1)&&!(s.n===3&&s.early===undefined)&&!(s.n===18&&!s.history))s.max=Math.max(n,s.max);
- if(n===13&&s.max>=4&&s.max<13)s.max=13;
- if(n===15&&s.max>=13)s.max=Math.max(s.max,15);
- if(s.printed&&n===s.n+1&&n<=23)s.max=Math.max(n,s.max);
+ if(!Number.isInteger(n)||n<1||n>23)return;
+ if(n>s.max){
+ if(n!==s.n+1||s.n!==s.max||s.n===1||n===20||!s.printed&&n>20)return flash('请先完成第 '+pad(s.max)+' 场，再从当前任务继续。');
+ if(s.n===3&&s.early===undefined)return flash('请先选择版面处理方式并确认回复。');
+ if(s.n===18&&!s.history)return flash('先查看后台历史，确认当班记录。');
+ s.max=n;
+ }
  if(!allowed(n))return flash('请先完成当前场景。');
  
  s.n=n;s.max=Math.max(n,s.max);
@@ -2583,7 +2723,7 @@ function revokeCorridorVerification(){
  s.f1=false;s.placed=s.placed.filter(i=>i!==1);
  if(s.selected===1)s.selected=null;
  pendingLogHighlights.delete('f1');
- if(changed){invalidate();clearTimeout(toastTimer);$('evidenceToast').classList.remove('show');$('evidenceToast').textContent=''}
+ if(changed){invalidate();$('jwSummary').hidden=true;clearTimeout(toastTimer);$('evidenceToast').classList.remove('show');$('evidenceToast').textContent=''}
 }
 function place(i){
  if(got(i)){s.placed=s.placed.filter(j=>j!==i);invalidate();return}
@@ -2713,12 +2853,15 @@ function sceneFeedback(){
  animateScene(root);refreshFeedback();
 }
 function action(a){
- if(choicePending)return;
- if(a==='restart'){for(const box of typingJobs.keys())finishTyping(box);typingSeen.clear();pendingLogHighlights.clear();pendingReplies.clear()}
+ if(choicePending||!$('jwBrief').hidden)return;
+ $('jwSummary').hidden=true;
+ if(a.startsWith('aux:')||a.startsWith('app:')||a==='mission'||a==='resume'||a==='phones'||a.startsWith('swap:'))modal.close();
+
+ if(a==='restart'){pageState=null;for(const box of typingJobs.keys())finishTyping(box);typingSeen.clear();pendingLogHighlights.clear();pendingReplies.clear()}
  const before=evidenceSnapshot(),oldN=s.n,oldState=JSON.stringify(s);
  performAction(a);
  captureNewEvidence(before);refreshFeedback();
- if(s.n!==oldN&&jwMilestones[s.n])showSummary(...jwMilestones[s.n]);
+ if(s.n>oldN&&jwMilestones[s.n])showSummary(...jwMilestones[s.n]);
  if(oldState!==JSON.stringify(s)&&/^(pick:|toggle:|deliver:|net:\d+:send:|reply:|early$|approve$|publish$|reserve:|send$)/.test(a)&&!/^reply:3$/.test(a))playSfx('choice');
 }
 function isChoice(target,command){
@@ -2760,7 +2903,7 @@ function performAction(a){
  if(devices[1].page==='videos'){current=1;return phones()}
  return changeApp(1,'videos')
  }
- if(a.startsWith('checkmedia:')){modal.close();s.tab=a.endsWith('P03')?1:0;if(available()&&s.max<13)s.max=13;return go(14)}
+ if(a.startsWith('checkmedia:')){if(!allowed(14))return flashWithinModal('第 14 场解锁后可比对原始影像。');modal.close();s.tab=a.endsWith('P03')?1:0;return go(14)}
 
  const [op,k,v]=a.split(':'),i=Number(k);
  if(op!=='startmenu')$('startbox').hidden=true;
@@ -2789,14 +2932,14 @@ function performAction(a){
  case 'resetCrop':Object.assign(s,{x:51,y:50,size:72});remember();break;
  case 'preview':return popup('历史发布预览',stack(slot('V01',crop())+small(['低头伸手','浪打中她的脸','发梢水滴落下'][s.frame])+
  (s.size>76?note('移动端采用居中方图，边缘将被进一步裁去。'):note('采用当前选区。'))+read(90,94)+row(button('重新裁切','close')+button('查看历史发布','start','primary'))));
- case 'start':remember();s.max=2;return go(2);
+ case 'start':if(s.n!==1||!modal.open)return;remember();s.max=2;return go(2);
  case 'early':s.early=s.proposal;s.rush=s.proposal===2;break;
  case 'capture':if(s.water!==124)return flash('再看一下最低处的水滴，试试逐帧调整。');s.drop=true;flash('已保存水滴帧，电脑核查时可调取。');break;
  case 'public':s.plays++;s.online=true;break;
  case 'offline':s.online=false;break;
  case 'send':s.sent=s.send;s.leak=s.send===1;s.mark=s.mark??60;break;
  case 'logtime':if(![0,12].includes(s.clock))return flash('这时可见范围没有切换。');s['t'+s.clock]=true;break;
- case 'align':if(Math.abs(s.offset-60)>6)return flash('蓝线还未对齐。');s.aligned=true;break;
+ case 'align':if(Math.abs(alignmentDelta())>1.5)return flash('蓝线还未对齐。');s.aligned=true;break;
  case 'host':if(!s.aligned||!s.roster)return flash('先恢复原对话并调取两份岗位表。');if(s.host!==0)return flash('请比较岗位表的栏目和发生变化的人名。');s.f0=true;break;
  case 'still':
  if(s.sec>=2&&s.sec<5){s.tag=true;s.tagAt=s.sec;}
@@ -2827,9 +2970,9 @@ function performAction(a){
  case 'place':place(i);break;
  case 'review':s.askedReview=true;break;
  case 'approve':s.review=true;s.private=false;s.claim=false;s.askedReview=false;break;
- case 'proof':return preview();
+ case 'proof':if(s.n===19)return preview();return;
  case 'publish':
- if(s.printed||s.credit===undefined||s.headline===1&&!official())return;
+ if(s.n!==19||!modal.open||s.printed||s.credit===undefined||s.headline===1&&!official())return;
  s.result=decide();s.printed=true;s.max=20;return go(20);
  case 'freeze':return flash('画面停在浪打来的一刻。黄色袖子还在框外。');
  case 'segment':s.start=3;s.end=5;break;
@@ -2955,11 +3098,11 @@ document.addEventListener('dblclick',e=>{
  if(top&&!e.target.closest('button'))top.parentElement.classList.toggle('maximized')
 });
 document.addEventListener('keydown',e=>{
- if(e.key!=='Escape'||modal.open||!$('jwBrief').hidden)return;
+ if(e.key!=='Escape'||modal.open||!$('jwBrief').hidden||!frontActive)return;
  if(!$('startbox').hidden)$('startbox').hidden=true;
  else if(topWindow())hideWindow(topWindow().key,{close:true});
  else changeApp(current,'home');
- drawDesktop()
+ drawDesktop();refreshFeedback()
 });
 document.addEventListener('input',e=>{
  const k=e.target.dataset.find;
@@ -2993,12 +3136,10 @@ function frontRunBeat(){
  frontStopStory();
  if(frontBeat>=frontBeats.length){frontOpenTutorial();return}
  const token=frontGeneration,line=$('frontStoryLine'),chars=Array.from(frontBeats[frontBeat]);
- frontChars=0;line.textContent='';line.classList.remove('is-complete');
+ $('frontStoryNext').textContent='显示全文';frontChars=0;line.textContent='';line.classList.remove('is-complete');
  $('frontStoryAnnounce').textContent=frontBeats[frontBeat];
  $('frontStoryProgress').textContent=(frontBeat+1)+' / '+frontBeats.length;
- const hold=frontBeat===3?2900:2200;
- const next=()=>{if(token===frontGeneration&&frontPage==='frontStory'){frontBeat++;frontRunBeat()}};
- const finish=()=>{line.textContent=chars.join('');frontChars=chars.length;line.classList.add('is-complete');frontTimer=setTimeout(next,hold)};
+  const finish=()=>{line.textContent=chars.join('');frontChars=chars.length;line.classList.add('is-complete');$('frontStoryNext').textContent=frontBeat===3?'查看照片':'下一幕'};
  if(motionOff()){finish();return}
  const tick=()=>{
   if(token!==frontGeneration||frontPage!=='frontStory')return;
@@ -3013,7 +3154,7 @@ function frontAdvance(){
  const chars=Array.from(frontBeats[frontBeat]);
  if(frontChars<chars.length){
   frontStopStory();frontChars=chars.length;$('frontStoryLine').textContent=chars.join('');$('frontStoryLine').classList.add('is-complete');
-  const token=frontGeneration;frontTimer=setTimeout(()=>{if(token===frontGeneration&&frontPage==='frontStory'){frontBeat++;frontRunBeat()}},frontBeat===3?2900:2200);
+  $('frontStoryNext').textContent=frontBeat===3?'查看照片':'下一幕';
  }else{frontBeat++;frontRunBeat()}
 }
 function frontOpenTutorial(){
@@ -3099,6 +3240,7 @@ function playSfx(kind){
 }
 function refreshObjective(){
  if(!frontActive)return;
+ scheduleGuide();
  const [title,base]=jwGoals[s.n]||jwGoals[1];let hint=base;
  if(s.n===14)hint=s.tab?(s.f2?'合照已核验；可回看记录或继续。':'比较背景与人物局部，再选择证据支持的判断。'):(s.f1?'交接记录已核验；可继续比对合照。':!s.tag||!s.handoff?'拖动时间轴观察前后画面，截取可用于比对的信息。':'根据所截取的记录与借还登记选出对应项。');
  if(s.n===19)hint=s.review?'当前校样已核对；如修改旧帖或正文，请重新核验。':'检查入稿证据、旧帖处理和公开范围，向当事人核对当前稿。';
@@ -3106,7 +3248,7 @@ function refreshObjective(){
  const count=facts.filter((_,i)=>unlocked(i)).length;
  $('jwCount').textContent='已到 '+s.max+'/23 · 核实 '+count+'/5';
  $('jwProgress').value=s.max;
- document.documentElement.style.setProperty('--jw-goal-h',$('jwObjective').offsetHeight+'px');
+ measureGoal();
 }
 function showSummary(title,body){
  if(!frontActive||!$('jwBrief').hidden)return;
@@ -3123,8 +3265,6 @@ function startInvestigation(isNew){
  document.body.classList.add('jw-investigation');$('jwObjective').hidden=false;updateMute();unlockAudio();
  if(isNew){
  $('jwBrief').hidden=false;$('space').inert=true;$('dock').inert=true;$('jwObjective').inert=true;
- const deadline=Date.now()+30000;
- clearInterval(jwBriefTimer);const tick=()=>{const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('jwBriefTime').textContent=left+' 秒后自动进入';$('jwBriefProgress').value=30-left;if(!left)finishBrief()};tick();jwBriefTimer=setInterval(tick,250);
  $('jwBriefStart').focus({preventScroll:true});
  }
  refreshObjective();
@@ -3134,6 +3274,166 @@ $('jwMute').addEventListener('click',()=>{jwMuted=!jwMuted;try{localStorage.setI
 document.addEventListener('pointerdown',unlockAudio,{capture:true,passive:true});
 document.addEventListener('touchstart',unlockAudio,{capture:true,passive:true});
 window.addEventListener('resize',refreshObjective);
+
+
+// Reading controls live outside the desktop stacking context.
+let jwModalPage=0;
+function layoutModal(mobile){
+ const el=$('contents'),nav=$('jwModalPages');
+ if(!mobile||!modal.open){nav.hidden=true;if(el.classList.contains('jwReading'))unpage(el);return}
+ let book=el.querySelector(':scope > .jwBook');
+ if(!book){book=document.createElement('div');book.className='jwBook';book.append(...el.childNodes);el.append(book)}
+ el.classList.add('jwReading');nav.hidden=false;
+ const w=book.clientWidth;
+ if(!w)return;
+ const count=Math.max(1,Math.ceil((book.scrollWidth-1)/w));jwModalPage=Math.max(0,Math.min(jwModalPage,count-1));
+ book.scrollLeft=jwModalPage*w;
+ $('jwModalCount').textContent=(jwModalPage+1)+' / '+count;
+ $('jwModalPrev').disabled=jwModalPage===0;$('jwModalNext').disabled=jwModalPage+1===count;
+ nav.hidden=count===1;
+}
+$('jwModalPrev').onclick=()=>{jwModalPage--;layoutModal(true)};
+$('jwModalNext').onclick=()=>{jwModalPage++;layoutModal(true)};
+let guideFrame=0,pageState=null,anchorAction='',afterReply=false;
+const narrowView=()=>matchMedia('(max-width:760px),(max-height:600px) and (pointer:coarse)').matches||document.documentElement.dataset.jwLayout?.startsWith('mobile');
+function measureGoal(){
+ const h=$('jwObjective').offsetHeight+'px';
+ if(document.documentElement.style.getPropertyValue('--jw-goal-h')!==h)document.documentElement.style.setProperty('--jw-goal-h',h)
+}
+function scheduleGuide(){
+ if(!frontActive||guideFrame)return;
+ guideFrame=requestAnimationFrame(()=>{guideFrame=0;layoutGuide()})
+}
+function flashWithinModal(t){
+ let p=$('jwModalNotice');if(!p){p=document.createElement('p');p.id='jwModalNotice';p.className='note';($('contents').querySelector('.jwBook')||$('contents')).prepend(p);jwModalPage=0;scheduleGuide()}p.textContent=t;modal.scrollTop=0
+}
+function guideTask(){
+ const target=(text,action,group=false)=>({text,action,group});
+ const proceed=()=>target(labels[s.n]||'继续调查','go:'+(s.n+1));
+ const answer=(key,text)=>s.drafts?.[key]!==undefined?target('确认并发送回复','deliver:'+key):target(text,'draft:'+key+':',true);
+ const hasAnswer=k=>replySent(k)||s.deferred?.[k];
+ switch(s.n){
+ case 1:return target('调整选框，预览裁切','preview');
+ case 2:if(!hasAnswer('reply'))return answer('reply','选择回复或暂不回复');break;
+ case 3:if(s.early!==undefined)return target('查看共享记录','phones');return s.proposal===undefined?target('选择版面处理方式','pick:proposal:',true):target('确认版面处理','early');
+ case 4:if(!s.heard)return target('查看作品试听记录','set:heard');break;
+ case 5:if(!s.asked)return target('询问照片的展示权限','set:asked');break;
+ case 6:if(!s.drop)return target('逐帧查看并保存线索','capture');if(s.usage===undefined)return target('判断聊天的授权范围','pick:usage:',true);break;
+ case 7:if(!hasAnswer('link'))return answer('link','回应作品链接的提问');break;
+ case 8:if(s.sent===undefined)return s.send===undefined?target('选择共享范围','pick:send:',true):target('确认共享方式','send');break;
+ case 9:if(s.video===undefined)return target('选择作品，查看后台','pick:video:',true);if(s.video===2&&!s.pin)return target('保存置顶记录','set:pin');break;
+ case 10:if(!hasAnswer('offer'))return answer('offer','决定是否询问合作备选');break;
+ case 11:if(!s.request)return target('记录通话中的请求','set:request');break;
+ case 12:if(!s.t0||!s.t12)return target('记录可见范围切换','logtime');break;
+ case 13:if(!s.aligned)return target('对齐蓝边和虚线','align');if(!s.roster)return target('询问当日安排','set:roster');if(!s.f0)return s.host===undefined?target('比对两版岗位表','pick:host:',true):target('核对你的判断','host');break;
+ case 14:if(!s.tab){if(!s.tag||!s.handoff)return target('查看录像并截取记录','still');if(!s.f1)return s.match===undefined?target('选择对应登记','pick:match:',true):target('比对登记与交接','verify');if(!s.f2)return target('继续比对合照','pick:tab:1')}
+ else{if(!s.bg)return target('比对两张图的背景','background');if(!s.f2)return s.deduce===undefined?target('判断图像变化','pick:deduce:',true):target('核对两处局部','photoCheck');if(!s.f1)return target('返回走廊录像','pick:tab:0')}break;
+ case 15:if(!s.out)return target('选择回复或关闭窗口','reply:',true);break;
+ case 16:if(s.early===0&&!s.deadline)return target('回复排版员','reserve:',true);if(!s.f3)return s.column===undefined?target('比对回函和栏目记录','pick:column:',true):target('核对并归档','listCheck');break;
+ case 17:if(s.summary===undefined)return target('决定怎样与诗苒沟通','pick:summary:',true);break;
+ case 18:if(!s.history)return target('查看发布历史','set:history');if(!hasAnswer('admit'))return answer('admit','回复当事人的询问');break;
+ case 19:if(s.credit===undefined)return target('选择稿件署名','pick:credit:',true);if(s.askedReview)return target('确认本次校样','approve');if(!s.review)return target('核对当前校样','review');return target('预览最终版','proof');
+ case 23:if(s.done)return target(s.again?'选择投稿处理方式':'再次值班',s.again?'pick:newPost:':'set:again',!!s.again);if(!s.expand)return target('查看前后画面','set:expand');return target('选择需要剪去的片段','trim')
+ }
+ return proceed()
+}
+function unpage(el){
+ const book=el.querySelector(':scope > .jwBook');if(book)book.replaceWith(...book.childNodes);el.classList.remove('jwReading')
+}
+function layoutGuide(){
+ if(!frontActive)return;
+ const mobile=!!narrowView(),bar=$('jwPages'),top=topWindow(),sceneOpen=top?top.key==='work':live===current&&devices[current].page==='case'&&isPhone(s.n);
+ document.body.classList.toggle('jwCompact',mobile);
+ const suspended=!$('jwBrief').hidden||modal.open;
+ const root=top?top.element.querySelector('.winbody'):$('body'+current);
+ const guide=sceneOpen?guideTask():{text:'返回第 '+pad(s.n)+' 场调查',action:'resume'};
+ const usePages=mobile&&!suspended;
+ bar.hidden=!usePages;
+ document.querySelectorAll('.jwReading').forEach(el=>{if(el.id!=='contents'&&(!mobile||el!==root))unpage(el)});
+ document.querySelectorAll('.jwFocus').forEach(el=>el.classList.remove('jwFocus'));
+ if(!mobile||suspended){if(!mobile)pageState=null}
+ const header=$('jwGoalTitle');
+ header.textContent=mobile?pad(s.n)+' · '+guide.text:'第 '+pad(s.n)+' 场 · '+jwGoals[s.n][0]+'　›　'+guide.text;
+ header.title=$('jwGoalHint').textContent;
+ measureGoal();
+ layoutModal(mobile);
+ if(suspended)return;
+ const context=top?top.element:document.querySelector('.hand.chosen');
+ const matches=Array.from(context?.querySelectorAll('button[data-action]')||[]).filter(b=>!b.disabled&&(guide.group?b.dataset.action.startsWith(guide.action):b.dataset.action===guide.action));
+ let page=0,total=1,width=0;
+ const key=s.n+'|'+(top?.key||current+'|'+devices[current].page)+'|'+(s.n===14?Number(!!s.tab):0);
+ if(usePages&&root&&root.clientHeight>0&&root.clientWidth>0&&!root.closest('.videophone')){
+ let book=root.querySelector(':scope > .jwBook');
+ if(!book){book=document.createElement('div');book.className='jwBook';book.append(...root.childNodes);root.append(book)}
+ root.classList.add('jwReading');root.scrollTop=0;root.scrollLeft=0;
+ width=book.clientWidth;
+ total=Math.max(1,Math.ceil((book.scrollWidth-1)/Math.max(1,width)));
+ page=pageState?.key===key?Math.min(total-1,pageState.page):0;
+ const pageOf=b=>Math.max(0,Math.min(total-1,Math.floor((b.getBoundingClientRect().left-book.getBoundingClientRect().left+book.scrollLeft+1)/Math.max(width,1))));
+ if(anchorAction&&pageState?.key===key){
+ const node=Array.from(book.querySelectorAll('button[data-action]')).find(b=>b.dataset.action===anchorAction);
+ if(node&&node.getClientRects().length)page=pageOf(node)
+ }
+ if(afterReply){const last=book.querySelector('.bubbleNew,.reply-status')||Array.from(book.querySelectorAll('.talk')).at(-1);if(last)page=pageOf(last)}
+ book.scrollLeft=width*page;
+ pageState={root,book,page,total,key,width};
+ }else if(usePages)pageState={key,page:0,total:1};
+ anchorAction='';afterReply=false;
+ const visible=b=>{
+ if(!b.getClientRects().length)return false;
+ if(!mobile||!root||!root.contains(b))return true;
+ const r=b.getBoundingClientRect(),a=root.getBoundingClientRect();return r.left>=a.left-2&&r.left<a.right-5
+ };
+ const visibleMatches=matches.filter(visible);
+ for(const node of visibleMatches)node.classList.add('jwFocus');
+ if(!mobile){
+ if(!sceneOpen)$('jwTools').classList.add('jwFocus');
+ return
+ }
+ const direct=$('jwDo'),hit=visibleMatches[0];
+ direct.hidden=!hit||guide.group||guide.action.startsWith('go:')||['phones','proof','preview','resume'].includes(guide.action);
+ if(!direct.hidden){
+ direct.textContent=({capture:'保存帧',still:'截取记录',verify:'比对登记',background:'标记背景',align:'核对原文',review:'发送校样',approve:'确认校样',early:'确认回复',photoCheck:'比对局部',listCheck:'归档',logtime:'记下时间',host:'记录结论',trim:'剪去选段',send:'确认共享'})[guide.action]||(guide.action.startsWith('deliver:')?'发送':guide.text.slice(0,6));
+ direct.onclick=()=>{if(hit.isConnected&&!hit.disabled)hit.click()};direct.classList.add('jwFocus')
+ }
+ bar.classList.toggle('hasAction',!direct.hidden);
+ const prev=$('jwPrev'),nextBtn=$('jwNext');prev.disabled=page===0;prev.textContent='上一页';
+ $('jwPageNo').textContent=total>1?(page+1)+' / '+total:'第 '+pad(s.n)+' 场';
+ const forward=sceneOpen?(s.n===1?'preview':s.n===3?'phones':s.n===19?'proof':s.n===23?'':'go:'+(s.n+1)):'resume';
+ const blocked=sceneOpen&&((s.n===3&&s.early===undefined)||(s.n===18&&!s.history)||(s.n===16&&s.early===0&&!s.deadline));
+ let fn,caption;
+ if(page+1<total){caption='下一页 ›';fn=()=>setPage(page+1)}
+ else if(!sceneOpen){caption='返回调查';fn=()=>action('resume')}
+ else if((blocked||!forward)&&!direct.hidden){caption='回到首页';fn=()=>setPage(0)}
+ else if(blocked||!forward){
+ caption=guide.group?'查看选项':guide.text;
+ fn=()=>{const b=matches[0];if(!b)return setPage(0);const p=pageState;if(p?.book?.contains(b)){const n=Math.floor((b.getBoundingClientRect().left-p.book.getBoundingClientRect().left+p.book.scrollLeft+1)/p.width);if(n!==p.page)return setPage(n)}if(!guide.group)b.click();else flash('请选择当前页面中的一项。')};
+ }else{
+ caption=s.n===1?'裁切预览':s.n===3?'打开共享手机':s.n===19?'预览最终版':labels[s.n]||'继续';
+ fn=()=>action(forward)
+ }
+ nextBtn.textContent=caption;nextBtn.onclick=fn;
+ nextBtn.classList.toggle('jwFocus',!visibleMatches.length||guide.action===forward);
+ if(total>1&&!visibleMatches.length&&page+1<total)header.textContent=pad(s.n)+' · '+guide.text+' ›';
+}
+function setPage(n){
+ const p=pageState;if(!p?.book||choicePending)return;
+ p.page=Math.max(0,Math.min(n,p.total-1));p.book.scrollLeft=p.width*p.page;
+ anchorAction='';layoutGuide()
+}
+$('jwPrev').onclick=()=>setPage((pageState?.page||0)-1);
+$('jwTools').onclick=()=>popup('调查工具 · 第 '+pad(s.n)+' 场',note(esc($('jwGoalHint').textContent))+
+ small('已到 '+s.max+'/23 场 · 已核实 '+facts.filter((_,i)=>unlocked(i)).length+'/5 项')+
+ row(button('返回调查','resume','primary')+button('值班记录','aux:progress')+button('核查夹','aux:book')+(available()?button('吴晴怜的手机','app:0:home')+button('周诗苒的手机','app:1:home'):'')+button('继续最新进度','mission')+button('重新开始','reset')));
+modal.addEventListener('close',()=>{refreshFeedback()});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)anchorAction=b.dataset.action},true);
+document.addEventListener('focusin',e=>{const p=pageState;if(p?.book?.contains(e.target)&&p.width>0){const i=Math.floor((e.target.getBoundingClientRect().left-p.book.getBoundingClientRect().left+p.book.scrollLeft+1)/p.width);if(i!==p.page)setPage(i)}});
+window.addEventListener('resize',scheduleGuide);
+document.fonts?.ready.then(scheduleGuide);
+document.addEventListener('toggle',scheduleGuide,true);
+document.addEventListener('keydown',e=>{if(!frontActive||!narrowView()||!$('jwBrief').hidden||e.target.matches('input,textarea,select'))return;if(e.key!=='PageDown'&&e.key!=='PageUp')return;e.preventDefault();const d=e.key==='PageDown'?1:-1;if(modal.open){jwModalPage+=d;layoutModal(true)}else if(pageState)setPage(pageState.page+d)});
+document.addEventListener('input',scheduleGuide,true);
+if(window.ResizeObserver){const obs=new ResizeObserver(scheduleGuide);obs.observe($('space'));obs.observe($('jwObjective'))}
 
 function frontEnterGame(isNew){
  if(frontActive)return;
@@ -3150,7 +3450,7 @@ function frontEnterGame(isNew){
  $('dock').inert=false;$('dock').removeAttribute('aria-hidden');
  $('frontGate').hidden=true;
  startInvestigation(isNew);render();
- if(!isNew&&s.n===3&&s.max===4){hideWindows(true);drawDesktop()}
+ if(!isNew&&s.n===3&&s.max===4&&s.early!==undefined)go(4)
  const activeWork=$('work');
  if(!activeWork.hidden&&$('jwBrief').hidden){activeWork.setAttribute('tabindex','-1');activeWork.focus({preventScroll:true})}
 }
