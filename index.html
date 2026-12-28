@@ -1353,10 +1353,9 @@ html[data-jw-layout="mobile-portrait"] #frontGate #frontMenu #frontStart{min-hei
 #jwTools{font-size:20px}
 #jwPages[hidden]{display:none!important}
 #jwPages{position:fixed;z-index:85;inset:auto 0 0;background:#142539;color:#ffe8c8;display:grid;grid-template-columns:1fr auto 1.5fr;align-items:center;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));height:calc(56px + env(safe-area-inset-bottom))}
-#jwPageNo{font-size:13px;white-space:nowrap}
 #jwPages button{padding:4px;font-size:14px;line-height:1.15}
 #jwPages #jwNext{background:#f6d4a2;color:#332317;font-weight:bold;border-color:#f7e1c2}
-#jwPrev:disabled{opacity:.42}
+
 body.jw-investigation button.jwFocus:not(:disabled){outline:3px solid #edb35e!important;outline-offset:-3px;box-shadow:0 0 0 2px #ffd79755,inset 0 0 0 4px #fff3cd50!important}
 body.jw-investigation button.jwFocus.primary{background:#fed9a0!important;color:#382719!important}
 body.jw-investigation .wallpaper{background:linear-gradient(#1c233c44,#25243883),var(--jw-chat-bg) center/cover no-repeat!important}
@@ -1382,27 +1381,6 @@ body.jwCompact .win .titlebar .winctrl button{font-size:23px}
 body.jwCompact #work .titlebar{display:none}
 body.jwCompact .phone .apphead{padding:0 6px;flex:none;font-size:15px}
 body.jwCompact .phone .apphead button{padding:4px;font-size:14px}
-body.jwCompact #space :is(.winbody,.appbody,.social .flow).jwReading{min-height:0;min-width:0;overflow:hidden;padding:0!important;display:flex;flex-direction:column;flex:1 1 0;gap:0}
-body.jwCompact .jwBook{flex:1 1 0;min-height:0;width:100%;column-count:1;column-gap:0;column-fill:auto;overflow:hidden;box-sizing:border-box;padding:7px 0;font-size:15px;line-height:1.48;overflow-wrap:anywhere}
-body.jwCompact .jwBook>:not(br){margin-inline:9px;max-width:calc(100% - 18px)}
-body.jwCompact .jwBook :is(.grid,.pair,.stack,.choices,.files,.capture-list,.evidence-docs){display:block!important}
-body.jwCompact .jwBook :is(.grid,.pair,.stack,.choices,.files)>*{margin-bottom:7px}
-body.jwCompact .jwBook :is(.panel,.film,.sheet,.feedpc,article,.compose){box-decoration-break:clone;-webkit-box-decoration-break:clone;break-inside:auto}
-body.jwCompact .jwBook :is(.slot,.layers,.line,.talk,.drop,.note,.thread,.timeline,.row,button,label,.contact,.spread,.capture-item,table,.inline,.post .actions,.evidence-diagram){break-inside:avoid;page-break-inside:avoid}
-body.jwCompact .jwBook :is(.slot,.layers){max-height:32dvh}
-body.jwCompact .jwBook :is(.panel,.sheet,.feedpc){padding:11px}
-body.jwCompact .jwBook .line{margin:6px 0}
-body.jwCompact .jwBook .line>span{padding:6px 10px;font-size:15px;line-height:1.48}
-body.jwCompact .jwBook :is(.line strong,.meta,small){font-size:13px}
-body.jwCompact .jwBook h2{font-size:21px;margin:6px 0}
-body.jwCompact .jwBook h3{font-size:16px;margin:3px 0}
-body.jwCompact .jwBook .choices>button{display:block;width:100%;white-space:normal}
-body.jwCompact .jwBook button{font-size:14px;line-height:1.4;max-width:100%;padding:7px 9px;white-space:normal}
-body.jwCompact .jwBook .jw-line-avatar{width:25px;height:25px}
-body.jwCompact .jwBook .timeline{padding:8px}
-body.jwCompact .jwBook .timeline .note{margin:4px 0;padding:5px}
-body.jwCompact .jwBook .spread{gap:4px}
-body.jwCompact .jwBook input{max-width:100%}
 body.jwCompact .phone .widget{margin:3vh 5vw 1vh;padding:12px;font-size:14px}
 body.jwCompact .phone .homegrid{--is:min(14vw,7dvh);gap:2vh 4px;padding:10px}
 body.jwCompact .phone .homegrid button{font-size:13px}
@@ -1427,23 +1405,9 @@ body.jwCompact .jw-brief-foot{position:sticky;bottom:0;background:#f3e7d0}
  body.jwCompact .lockface>.icon,body.jwCompact .lockface .dateText{display:none}
  body.jwCompact .lockface .alerts{grid-column:2;grid-row:1/3}
  body.jwCompact .phone .notice{--is:28px;padding:4px}
- body.jwCompact .jwBook .timeline{break-inside:auto}
 }
 
 #jwDo[hidden]{display:none!important}
-#jwPages.hasAction{grid-template-columns:minmax(44px,.75fr) auto minmax(64px,1.2fr) minmax(64px,1.15fr);gap:5px;padding-inline:6px}
-#jwPages.hasAction button{font-size:13px}
-#jwPages.hasAction #jwDo{background:#f7d7a1;color:#312924}
-#jwPages.hasAction #jwNext{background:#284258;color:#fff3db;border-color:#61788b}
-body.jwCompact .jwBook .compose .choices[data-reply-node]{block-size:auto!important;overflow:visible!important}
-body.jwCompact .jwBook :is(.row,.spread,.choices){max-width:100%}
-body.jwCompact .jwBook .row{gap:5px}
-body.jwCompact .jwBook .sheet .drop{padding:7px}
-body.jwCompact .jwBook .sheet .drop button{white-space:normal}
-body.jwCompact .jwBook .line span{overflow-wrap:anywhere}
-body.jwCompact .jwBook details[open]{overflow:visible}
-body.jwCompact .jwBook .timeline label{display:block}
-body.jwCompact .jwBook .appbody button{max-width:100%}
 body.jwCompact .phone .social .sendline .answers{max-height:30dvh}
 body.jwCompact #jwPages #jwNext{overflow-wrap:anywhere}
 body.jwCompact #modal .cap{position:sticky;top:0;z-index:3;background:#192535}
@@ -1453,10 +1417,6 @@ body.jwCompact #jwObjective .jw-goal-top{width:100%}
 body.jwCompact #modal[open]{display:flex;flex-direction:column;max-height:calc(100dvh - 24px);height:calc(100dvh - 24px);padding:10px;overflow:hidden}
 body.jwCompact #modal .cap{padding:4px;flex:none}
 body.jwCompact #modal .cap h3{font-size:16px;max-width:calc(100% - 80px);margin:0}
-body.jwCompact #modal #contents.jwReading{padding:0;display:flex;flex-direction:column;flex:1 1 0;overflow:hidden;min-height:0}
-#jwModalPages:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex:none;padding:5px}
-#jwModalPages button{min-height:44px}
-body.jwCompact .jwBook .sheet{overflow:visible}
 body.jwCompact #jwBrief .jw-brief-foot{padding-top:6px}
 body.jwCompact #jwBriefStart{flex:none}
 
@@ -1511,6 +1471,138 @@ html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu .front-actions{gri
 html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu #frontStart{grid-column:auto;min-height:44px}
 html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu::before{background:linear-gradient(90deg,#17192533,#231d298c 50%,#17192533),linear-gradient(0deg,#171925a8,transparent)}
 
+
+/* Local title axis: the right half remains clear for the original cover character. */
+html[data-jw-layout="desktop"] #frontGate #frontMenu{
+ --copy-axis:27%;--cluster:min(19.5vh,15.5vw,206px);
+ align-items:flex-start!important;justify-content:center;padding:3vh 0!important;gap:clamp(10px,2vh,28px)
+}
+html[data-jw-layout="desktop"] #frontGate #frontMenu::before{
+ background:radial-gradient(ellipse 42% 68% at 26% 44%,#231d27bb,#37282f64 67%,transparent 100%),linear-gradient(0deg,#17182082,transparent 58%),linear-gradient(90deg,#46313756,transparent 64%)
+}
+html[data-jw-layout="desktop"] #frontGate #frontMenu .front-copy{
+ order:1;align-self:flex-start;flex:none;width:50%;margin:0 0 0 calc(var(--copy-axis) - 25%);text-align:center;align-items:center!important
+}
+html[data-jw-layout="desktop"] #frontGate #frontMenu #frontTitle{font-size:min(8.35vw,12.5vh,138px)}
+html[data-jw-layout="desktop"] #frontGate #frontMenu .jw-English{font-size:min(3.1vw,4.8vh,52px)}
+html[data-jw-layout="desktop"] #frontGate #frontMenu .front-synopsis{margin-block:clamp(7px,1.6vh,20px) clamp(12px,2.5vh,30px)}
+html[data-jw-layout="desktop"] #frontGate #frontMenu .front-status{margin-top:10px}
+html[data-jw-layout="desktop"] #frontGate #frontMenu .felt-clues{
+ order:2;flex:none;position:relative;inset:auto;transform:none;align-self:flex-start;
+ width:var(--cluster);height:var(--cluster);margin:0 0 0 calc(var(--copy-axis) - var(--cluster) / 2);filter:drop-shadow(0 7px 7px #24152038)
+}
+html[data-jw-layout="desktop"] #frontMenu .clue-print{left:-29%;top:12%;width:76%;height:80%;transform:rotate(-10deg)}
+html[data-jw-layout="desktop"] #frontMenu .clue-file{left:34%;top:34%;width:88%;height:53%;transform:rotate(8deg)}
+html[data-jw-layout="desktop"] #frontMenu .clue-rules{box-shadow:0 7cqw #bb9675,0 14cqw #bb9675}
+html[data-jw-layout="desktop"] #frontMenu .clue-bloom{left:109%;top:8%;width:30%;height:30%}
+html[data-jw-layout="desktop"] #frontMenu .clue-heart{left:-41%;top:64%;width:18%;height:18%}
+@media(max-height:640px){
+ html[data-jw-layout="desktop"] #frontGate #frontMenu{--cluster:16vh;gap:6px;padding-block:8px!important}
+ html[data-jw-layout="desktop"] #frontGate #frontMenu .front-actions button{min-height:44px;padding:6px}
+ html[data-jw-layout="desktop"] #frontGate #frontMenu #frontStart{min-height:46px;font-size:17px}
+ html[data-jw-layout="desktop"] #frontGate #frontMenu .front-actions{gap:7px}
+ html[data-jw-layout="desktop"] #frontGate #frontMenu .front-synopsis{font-size:14px;line-height:1.4;margin:5px auto 10px}
+}
+/* Mobile: one scrollable reading area between the goal and the action strip. */
+body.jwCompact{--hand-foot:calc(62px + env(safe-area-inset-bottom));--gutter:clamp(10px,3.6vw,19px)}
+body.jwCompact #space{bottom:var(--hand-foot)}
+body.jwCompact #jwPages:not([hidden]){
+ display:flex;align-items:stretch;justify-content:center;gap:7px;background:#192b40;
+ border-top:1px solid #e5c69550;box-shadow:0 -4px 16px #0c182326;
+ height:var(--hand-foot);padding:8px max(9px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left))
+}
+body.jwCompact #jwPages button{font:400 clamp(13px,3.65vw,16px)/1.2 var(--felt-b);flex:1 1 0;min-width:44px;min-height:44px;max-width:360px;padding:2px 5px;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+body.jwCompact #jwPages #jwContext{flex:.82 1 0}
+body.jwCompact #jwPages #jwNext{flex:1.2 1 0;background:#30455b;color:#fff1d7;border-color:#657c93}
+body.jwCompact #jwPages button.jwFocus{background:#f6d5a0!important;color:#37281d!important;outline:none!important;border:1px solid #ffe4bd!important;box-shadow:inset 0 -3px 0 #b88454!important}
+body.jwCompact #space :is(.winbody,.appbody,.social .flow),body.jwCompact #modal #contents{
+ min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scroll-padding-block:16px 28px;overflow-wrap:anywhere;scrollbar-width:thin
+}
+body.jwCompact #space :is(.winbody,.appbody),body.jwCompact #modal #contents{padding:var(--gutter) var(--gutter) 26px;font-size:15px;line-height:1.6}
+body.jwCompact #space :is(.winbody,.appbody,#screen) :is(.grid,.pair),body.jwCompact #modal :is(.grid,.pair){display:block}
+body.jwCompact #space :is(.grid,.pair)>.stack,body.jwCompact #modal .stack{display:block;max-width:100%;min-width:0}
+body.jwCompact #space .stack>*:not(:last-child),body.jwCompact #space .stack+.stack,body.jwCompact #modal .stack>*{margin-block-end:12px}
+body.jwCompact #space :is(.grid,.pair)>.stack+.stack{margin-block-start:12px}
+body.jwCompact #space :is(.winbody,.appbody) :is(.panel,.sheet,.feedpc){padding:13px;border-radius:14px}
+body.jwCompact #space .line{margin:10px 0}
+body.jwCompact #space .line strong{font-size:13px}
+body.jwCompact #space .line>span,body.jwCompact #space .social .talk .text div{font-size:15px;line-height:1.6;padding:8px 12px;max-width:100%}
+body.jwCompact #space .jw-line-avatar{width:29px;height:29px}
+body.jwCompact #space :is(.winbody,.appbody) :is(h2,h3){line-height:1.4;margin:4px 0 9px}
+body.jwCompact #space :is(.winbody,.appbody) h2{font-size:21px}
+body.jwCompact #space :is(.winbody,.appbody) h3{font-size:16px}
+body.jwCompact #space :is(.winbody,.appbody) :is(.read,.note){font-size:15px;line-height:1.65}
+body.jwCompact #space :is(.winbody,.appbody) :is(.meta,small){font-size:13px}
+body.jwCompact #space :is(.appbody,.winbody) button,body.jwCompact #modal button{min-height:44px;max-width:100%;font-size:14px;line-height:1.45;padding:8px 11px;white-space:normal;overflow-wrap:anywhere}
+body.jwCompact #space .compose .choices[data-reply-node],body.jwCompact #space .compose .choices[data-reply-node]:has(>button:nth-child(3)){block-size:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto}
+body.jwCompact #space .social .sendline .answers{block-size:auto!important;max-height:min(36dvh,260px);overflow:auto;overscroll-behavior:contain}
+body.jwCompact #space .social .sendline .answers button{height:auto!important;min-height:44px;white-space:normal;line-height:1.4;padding:7px 10px}
+body.jwCompact #space .social .sendline{max-height:49dvh;overflow:auto}
+body.jwCompact #space .social .transcript{padding:3px var(--gutter) 14px}
+body.jwCompact #space .social .talk{margin:14px 0;gap:9px}
+body.jwCompact #space .social .talk .face{width:40px;height:40px}
+body.jwCompact #space .social .talk .text{max-width:min(78%,480px)}
+body.jwCompact #space :is(.row,.spread){gap:8px}
+body.jwCompact #space .sheet .drop{padding:10px}
+body.jwCompact #space .film{padding:0;max-width:100%;overflow:visible}
+body.jwCompact #space .film>.spread,body.jwCompact #space .timeline{padding:10px}
+body.jwCompact #space .timeline .note{margin:7px 0;padding:7px 9px}
+body.jwCompact #space :is(.slot,.evidence-layers),body.jwCompact #modal .slot{width:100%;height:auto;max-height:none;aspect-ratio:16/9;flex-shrink:0;margin-inline:auto}
+body.jwCompact #space :is(.slot,.evidence-layers):not(:has([data-crop-edit])){cursor:zoom-in}
+body.jwCompact #space :is(.slot,.evidence-layers) :is(img,video){width:100%;height:100%;object-fit:contain}
+body.jwCompact #space input[type=range]{width:100%;height:36px;max-width:100%;padding:0;margin:0;accent-color:#c18a4f}
+body.jwCompact #space input[type=text]{width:100%;font-size:16px}
+body.jwCompact[data-mobile-view="investigate"] #space .film:has(.jwPinned){display:contents}
+body.jwCompact[data-mobile-view="investigate"] #space .jwPinned{position:sticky;top:0;z-index:6;max-width:min(100%,62dvh);background:#15263a;box-shadow:0 5px 14px #0003;border-radius:11px}
+body.jwCompact[data-mobile-view="investigate"] #space .timeline{border-radius:0 0 12px 12px}
+body.jwCompact[data-mobile-view="story"] #space :is(.winbody,.appbody){background:#192a39;color:#f7ecd8;--ink:#f7ecd8;--dim:#d9c9b9;--cold:#ffdca5;--accent:#ffe1ac}
+body.jwCompact[data-mobile-view="story"] #space .film{margin-inline:calc(-1 * var(--gutter));max-width:none;border:0;border-radius:0;background:#111e2b;color:#ffe5bf}
+body.jwCompact[data-mobile-view="story"] #space .film>.spread{font-size:14px;padding-inline:var(--gutter)}
+body.jwCompact[data-mobile-view="story"] #space .panel{background:#24384a;color:#fff1dc;border:0}
+body.jwCompact[data-mobile-view="story"] #space :is(.read,.panel h3,.line strong,.meta,.panel .story-turn){color:#f6e9d3}
+body.jwCompact[data-mobile-view="story"] #space .line>span{background:#344e63;color:#fff6e5}
+body.jwCompact[data-mobile-view="story"] #space .line.me>span{background:#496c76}
+body.jwCompact[data-mobile-view="story"] #space .panel .note{background:#172839;color:#f3ddc1}
+body.jwCompact[data-mobile-view="story"] #space .slot{border-radius:0}
+body.jwCompact[data-mobile-view="story"] #space .read{margin:12px 0;line-height:1.85}
+body.jwCompact #modal[open]{height:auto;max-height:calc(100dvh - 28px - env(safe-area-inset-top));padding:0;overflow:hidden;border-radius:17px}
+body.jwCompact #modal .cap{padding:8px 13px;flex:none}
+body.jwCompact #modal #contents{flex:1 1 auto;min-height:0}
+body.jwCompact #modal.jwChoiceSheet[open]{position:fixed;inset:auto 0 0;width:min(100%,600px);max-width:100%;margin:0 auto;border-radius:20px 20px 0 0;max-height:84dvh;padding-bottom:env(safe-area-inset-bottom)}
+body.jwCompact .jwSheetList{display:grid;gap:9px}
+body.jwCompact #modal .jwSheetList button{text-align:left;background:#30455b;color:#fff1dc;border-radius:12px;padding:12px 14px;font-size:15px}
+body.jwCompact #modal .jwSheetList button.on{border-color:#efc38e;background:#465869}
+body.jwCompact #modal.jwLightbox[open]{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;background:#101c28;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
+body.jwCompact #modal.jwLightbox #contents{display:flex;flex-direction:column;padding:8px;gap:10px}
+.jwZoomPane{flex:1;min-height:0;overflow:auto;display:grid;align-items:center;grid-template-columns:100%;background:#0e1824;overscroll-behavior:contain}
+body.jwCompact #modal .jwZoomPane :is(.slot,.evidence-layers){width:min(100%,132dvh);aspect-ratio:16/9;margin:auto;pointer-events:none}
+body.jwCompact #modal .jwZoomPane.detail :is(.slot,.evidence-layers){width:200%;max-width:none}
+body.jwCompact #modal .jwZoomPane .crop{pointer-events:none}
+body.jwCompact #jwSummary,body.jwCompact #flash,body.jwCompact #evidenceToast{bottom:calc(var(--hand-foot) + 8px)}
+@media(orientation:landscape) and (max-height:540px){
+ body.jwCompact #space .phone .apphead{font-size:14px}
+ body.jwCompact #space :is(.slot,.evidence-layers){max-width:84dvh}
+ body.jwCompact[data-mobile-view="investigate"] #space .jwPinned{position:relative;max-width:85dvh;top:auto}
+ body.jwCompact #space .social .sendline{max-height:35dvh}
+ body.jwCompact #space .social .top{min-height:44px;height:44px;padding-block:0}
+ body.jwCompact #space .social .sendline .answers{max-height:none}
+}
+
+
+body.jwCompact[data-mobile-scene="1"] #space #screen .grid>.stack:first-child{display:contents}
+body.jwCompact #space .film .slot:has([data-crop-edit]){cursor:auto}
+body.jwCompact #space .slot:not(:has(.crop,.evidence-diagram,img,video)){cursor:default}
+body.jwCompact #modal #contents>.stack>.row:last-child:has([data-action="publish"],[data-action="start"]){position:sticky;bottom:-26px;background:#192535;padding:10px 4px;margin:4px 0 0;z-index:2;flex-wrap:wrap}
+body.jwCompact #space .evidence-layers .restaurant-layer{cursor:zoom-in}
+body.jwCompact[data-mobile-view="edit"] #screen .drop{scroll-margin-block:24px}
+body.jwCompact #space .phone .appbody .film>.spread{color:inherit}
+body.jwCompact[data-mobile-view="story"] #space .appbody .panel .line>span .story-turn{color:#ffe2ac}
+body.jwCompact #space .timeline input[type=range]{touch-action:pan-y}
+body.jwCompact #space .timeline button{min-width:68px}
+body.jwCompact #space .file,.jwCompact #space .files button{min-width:0;white-space:normal}
+body.jwCompact #space .panel .line>strong{overflow-wrap:anywhere}
+body.jwCompact #space :is(.winbody,.appbody) .stack:empty{display:none}
+body.jwCompact #space .slot img{object-fit:contain}
 </style>
 </head>
 <body>
@@ -1518,7 +1610,7 @@ html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu::before{background
  <div class="jw-goal-top"><button id="jwTools" type="button" aria-label="调查工具与目标">☰</button><strong id="jwGoalTitle"></strong><span id="jwCount"></span><button id="jwMute" type="button" aria-pressed="false">声音：开</button></div>
  <div id="jwGoalHint"></div><progress id="jwProgress" max="23" value="1" aria-label="剧情进度"></progress>
 </header>
-<nav id="jwPages" hidden aria-label="阅读与调查"><button id="jwPrev">上一页</button><span id="jwPageNo"></span><button id="jwDo" hidden></button><button id="jwNext">下一页</button></nav>
+<nav id="jwPages" hidden aria-label="调查操作"><button id="jwContext" hidden></button><button id="jwDo" hidden></button><button id="jwNext" hidden></button></nav>
 <section id="jwBrief" hidden role="dialog" aria-modal="true" aria-labelledby="jwBriefTitle">
  <article><div class="jw-brief-meta">南榕校报 · 今晚值班</div><h2 id="jwBriefTitle">截稿前，你要查清什么？</h2>
  <div class="jw-brief-point"><b>我是谁</b><p>你是今晚的校报当班编辑。23:30 前，你要决定一篇毕业特刊报道能不能发。</p></div>
@@ -1542,7 +1634,7 @@ html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu::before{background
 <div id="startbox" hidden></div>
 </div>
 <nav id="dock" aria-label="任务栏" hidden inert aria-hidden="true"></nav>
-<dialog id="modal"><div class="cap spread"><h3 id="caption"></h3><button data-action="close" class="compact">关闭</button></div><div id="contents"></div><div id="jwModalPages" hidden><button id="jwModalPrev">上一页</button><span id="jwModalCount"></span><button id="jwModalNext">下一页</button></div></dialog>
+<dialog id="modal"><div class="cap spread"><h3 id="caption"></h3><button data-action="close" class="compact">关闭</button></div><div id="contents"></div></dialog>
 <div id="flash" role="status"></div>
 <div id="evidenceToast" role="status" aria-live="polite"></div>
 <main id="frontGate" aria-label="镜头之外起始页">
@@ -1712,7 +1804,7 @@ function read(a,b=a){
  return i>0&&i<15?line(t.slice(0,i),t.slice(i+1)):'<p class="read'+([475,654,753,1169,1184].some(j=>lines[j]===t)?' story-turn':'')+'">'+esc(t)+'</p>'
  }).join('')
 }
-function popup(title,html){$('caption').textContent=title;$('contents').innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0;jwModalPage=0;refreshFeedback()}
+function popup(title,html){modal.classList.remove('jwChoiceSheet','jwLightbox');$('caption').textContent=title;$('contents').innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0;$('contents').scrollTop=0;refreshFeedback()}
 function chapter(n){return [4,9,13,17,21].filter(a=>n>=a).length}
 function assetsMenu(){
  return small('共 '+assets.length+' 项。相同编号复用同一份素材。场内空框仅标注所需类型与编号，文字记录可独立试玩。')+
@@ -2383,8 +2475,13 @@ function normalizeReplyHistory(){
 }
 normalizeReplyHistory();
 function reflowReplies(key){
- afterReply=true;
- scrollAfter=true;render(true);
+ const compact=!!narrowView();
+ const paneNow=$('body'+current);
+ const sendNow=pendingReplies.has(key);
+ const keepPlace=compact&&!sendNow&&paneNow?.classList.contains('transcript')&&paneNow.scrollHeight-paneNow.clientHeight-paneNow.scrollTop>64;
+ afterReply=compact&&!keepPlace?key:false;
+ scrollAfter=!compact;render(true);
+ if(compact)return;
  for(let k=0;k<owners.length;k++){
  if(owners[k]!==chats[key].person)continue;
  if(devices[k].page==='editor'){
@@ -2914,8 +3011,9 @@ function action(a){
  $('jwSummary').hidden=true;
  if(a.startsWith('aux:')||a.startsWith('app:')||a==='mission'||a==='resume'||a==='phones'||a.startsWith('swap:'))modal.close();
 
- if(a==='restart'){pageState=null;for(const box of typingJobs.keys())finishTyping(box);typingSeen.clear();pendingLogHighlights.clear();pendingReplies.clear()}
+ if(a==='restart'){lastMobileView='';savedReading=null;for(const box of typingJobs.keys())finishTyping(box);typingSeen.clear();pendingLogHighlights.clear();pendingReplies.clear()}
  const before=evidenceSnapshot(),oldN=s.n,oldState=JSON.stringify(s);
+ if(narrowView())rememberMobileAction(a);
  performAction(a);
  captureNewEvidence(before);refreshFeedback();
  if(s.n>oldN&&jwMilestones[s.n])showSummary(...jwMilestones[s.n]);
@@ -3333,25 +3431,8 @@ document.addEventListener('touchstart',unlockAudio,{capture:true,passive:true});
 window.addEventListener('resize',refreshObjective);
 
 
-// Reading controls live outside the desktop stacking context.
-let jwModalPage=0;
-function layoutModal(mobile){
- const el=$('contents'),nav=$('jwModalPages');
- if(!mobile||!modal.open){nav.hidden=true;if(el.classList.contains('jwReading'))unpage(el);return}
- let book=el.querySelector(':scope > .jwBook');
- if(!book){book=document.createElement('div');book.className='jwBook';book.append(...el.childNodes);el.append(book)}
- el.classList.add('jwReading');nav.hidden=false;
- const w=book.clientWidth;
- if(!w)return;
- const count=Math.max(1,Math.ceil((book.scrollWidth-1)/w));jwModalPage=Math.max(0,Math.min(jwModalPage,count-1));
- book.scrollLeft=jwModalPage*w;
- $('jwModalCount').textContent=(jwModalPage+1)+' / '+count;
- $('jwModalPrev').disabled=jwModalPage===0;$('jwModalNext').disabled=jwModalPage+1===count;
- nav.hidden=count===1;
-}
-$('jwModalPrev').onclick=()=>{jwModalPage--;layoutModal(true)};
-$('jwModalNext').onclick=()=>{jwModalPage++;layoutModal(true)};
-let guideFrame=0,pageState=null,anchorAction='',afterReply=false;
+// Mobile reading and task controls. Shared desktop rendering stays in its original containers.
+let guideFrame=0,lastMobileView='',afterReply=false,restoreMobile=null,focusMobile='',savedReading=null;
 const narrowView=()=>matchMedia('(max-width:760px),(max-height:600px) and (pointer:coarse)').matches||document.documentElement.dataset.jwLayout?.startsWith('mobile');
 function measureGoal(){
  const h=$('jwObjective').offsetHeight+'px';
@@ -3362,7 +3443,7 @@ function scheduleGuide(){
  guideFrame=requestAnimationFrame(()=>{guideFrame=0;layoutGuide()})
 }
 function flashWithinModal(t){
- let p=$('jwModalNotice');if(!p){p=document.createElement('p');p.id='jwModalNotice';p.className='note';($('contents').querySelector('.jwBook')||$('contents')).prepend(p);jwModalPage=0;scheduleGuide()}p.textContent=t;modal.scrollTop=0
+ let p=$('jwModalNotice');if(!p){p=document.createElement('p');p.id='jwModalNotice';p.className='note';$('contents').prepend(p)}p.textContent=t;$('contents').scrollTop=0
 }
 function guideTask(){
  const target=(text,action,group=false)=>({text,action,group});
@@ -3394,101 +3475,191 @@ function guideTask(){
  }
  return proceed()
 }
-function unpage(el){
- const book=el.querySelector(':scope > .jwBook');if(book)book.replaceWith(...book.childNodes);el.classList.remove('jwReading')
+function mobileRoot(){
+ const top=topWindow();return top?top.element.querySelector('.winbody'):$('body'+current)
+}
+function rememberMobileAction(a){
+ restoreMobile=null;focusMobile='';
+ const r=mobileRoot();if(!r)return;
+ if(a.startsWith('aux:')&&(topWindow()?.key==='work'||(!topWindow()&&devices[current].page==='case')))savedReading={view:lastMobileView,y:r.scrollTop};
+ if(a==='resume'&&savedReading)focusMobile='restore';
+ if(a==='review')focusMobile='[data-action="approve"]';
+ if(a==='set:roster')focusMobile='.evidence-table';
+ if(a==='set:history')focusMobile='[data-feedback-key="f4"],[data-action="set:history"]';
+ if(a==='set:heard')focusMobile='[data-action="set:heard"]';
+ if(a==='set:expand')focusMobile='.panel';
+ if(a==='set:again')focusMobile='[data-action="pick:newPost:0"]';
+ if(a.startsWith('pick:video:'))focusMobile='.grid>.stack:last-child .panel';
+ if(a.startsWith('draft:'))focusMobile='[data-action="deliver:'+a.split(':')[1]+'"]';
+ if(a.startsWith('pick:proposal:'))focusMobile='[data-action="early"]';
+ if(a.startsWith('pick:send:'))focusMobile='[data-action="send"]';
+ if(a.startsWith('pick:match:'))focusMobile='[data-action="verify"]';
+ if(a.startsWith('pick:deduce:'))focusMobile='[data-action="photoCheck"]';
+ if(a.startsWith('pick:host:'))focusMobile='[data-action="host"]';
+ if(a.startsWith('pick:column:'))focusMobile='[data-action="listCheck"]';
+ if(a==='pick:tab:0'||a==='pick:tab:1'){r.scrollTop=0;return}
+ if(!/^(pick:|toggle:|draft:|select:|place:|set:|approve$|review$|verify$|host$|align$|still$|capture$|background$|logtime$|listCheck$|photoCheck$|send$|early$|reserve:|reply:|segment$|trim$)/.test(a))return;
+ const b=Array.from(r.querySelectorAll('[data-action]')).find(el=>el.dataset.action===a);
+ if(!b)return;
+ const top=b.getBoundingClientRect().top-r.getBoundingClientRect().top;
+ if(top>=0&&top<r.clientHeight)restoreMobile={view:lastMobileView,a,top}
+}
+function mobileReveal(root,el,center=false){
+ if(!root||!el)return;
+ const r=root.getBoundingClientRect(),b=el.getBoundingClientRect();
+ const pin=root.querySelector('.jwPinned');
+ const inset=pin&&pin!==el&&!pin.contains(el)?Math.max(0,Math.min(r.height*.55,pin.getBoundingClientRect().bottom-r.top)):0;
+ if(!center&&b.top>=r.top+inset&&b.bottom<=r.bottom-9)return;
+ const delta=b.top-r.top-inset-Math.max(8,(r.height-inset-b.height)*.40);
+ root.scrollTop=Math.max(0,root.scrollTop+delta)
+}
+function mobileOptions(title,items){
+ if(choicePending||modal.open||!items.length)return;
+ popup(title,'<div class="jwSheetList"></div>');modal.classList.add('jwChoiceSheet');
+ const list=$('contents').querySelector('.jwSheetList');
+ for(const item of items){
+ const b=document.createElement('button');b.type='button';b.textContent=item.label;
+ if(item.on)b.className='on';
+ b.onclick=()=>{if(choicePending||!modal.open)return;modal.close();item.run()};
+ list.append(b)
+ }
+}
+function chooseMobile(guide,buttons,context){
+ const options=buttons.map(b=>({label:b.textContent.trim(),on:b.classList.contains('on'),run:()=>{if(b.isConnected&&!b.disabled)b.click()}}));
+ if(guide.action.startsWith('draft:')){
+ const name=guide.action.split(':')[1],skip=context.querySelector('[data-action="skip:'+name+'"]');
+ if(skip)options.push({label:'暂不回复',run:()=>skip.click()})
+ }
+ mobileOptions(guide.text,options)
+}
+function inspectMobile(media){
+ if(!media||modal.open||!media.querySelector('.evidence-diagram,.restaurant-layer,img,video,.crop'))return;
+ const copy=media.cloneNode(true);
+ for(const node of [copy,...copy.querySelectorAll('[id]')])node.removeAttribute('id');
+ copy.classList.remove('jwPinned');copy.querySelectorAll('button').forEach(b=>b.remove());
+ copy.querySelectorAll('[data-crop-edit]').forEach(el=>el.removeAttribute('data-crop-edit'));
+ popup('查看画面','<div class="jwZoomPane"></div><button type="button" id="jwMagnify">放大细节</button>');
+ modal.classList.add('jwLightbox');
+ const pane=$('contents').querySelector('.jwZoomPane');pane.append(copy);
+ const zoom=$('jwMagnify');
+ zoom.onclick=()=>{const large=pane.classList.toggle('detail');zoom.textContent=large?'查看全图':'放大细节';pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2;pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2}
+}
+function editingShortcuts(root){
+ const links=[['校样正文','.sheet'],['选择事实卡','[data-card], [data-action^="back:"]'],['标题与署名','[data-action="pick:headline:0"]'],['旧九宫格','[data-action="toggle:old0"]'],['当事人核对','[data-action="review"]']];
+ mobileOptions('排版工具',links.map(([label,sel])=>({label,run:()=>mobileReveal(root,root.querySelector(sel),true)})))
+}
+function mobileButton(id,title,run,active=false){
+ const el=$(id);el.hidden=!title;el.textContent=title||'';el.onclick=title?()=>{if(!choicePending&&!modal.open&&narrowView()&&$('jwBrief').hidden)run()}:null;
+ el.classList.toggle('jwFocus',!!active);return el
+}
+function mobileViewMode(n){
+ if([1,6,8,12,13,14,18].includes(n))return 'investigate';
+ if([5,11,21,22,23].includes(n))return 'story';
+ if([2,7,10,15,17].includes(n))return 'dialogue';
+ if(n===19)return 'edit';
+ return 'read'
+}
+function mobileLayout(root,sceneOpen,context,guide,matches,top){
+ const view=[s.n,top?.key||current+'-'+devices[current].page,s.n===14?+!!s.tab:0].join('/');
+ const changed=view!==lastMobileView;lastMobileView=view;
+ const mode=sceneOpen?mobileViewMode(s.n):'browse';
+ document.body.dataset.mobileView=mode;
+ document.body.dataset.mobileScene=sceneOpen?String(s.n):'';
+ if(root){
+ if(changed)root.scrollTop=0;
+ const transcript=root.classList.contains('transcript');
+ if(transcript&&(changed||afterReply)){root.scrollTop=root.scrollHeight}
+ if(restoreMobile?.view===view){
+ const target=Array.from(root.querySelectorAll('button[data-action]')).find(b=>b.dataset.action===restoreMobile.a);
+ if(target)root.scrollTop+=target.getBoundingClientRect().top-root.getBoundingClientRect().top-restoreMobile.top
+ }
+ if(afterReply&&sceneOpen){
+ const reply=root.querySelector('.bubbleNew');
+ if(reply)mobileReveal(root,reply,true)
+ }
+ if(sceneOpen&&mode==='investigate'){
+ const pin=root.querySelector(s.n===14&&s.tab&&!s.bg?'.evidence-layers':'.film .slot');
+ for(const old of root.querySelectorAll('.jwPinned'))if(old!==pin)old.classList.remove('jwPinned');
+ if(pin)pin.classList.add('jwPinned')
+ }
+ }
+ if(root&&focusMobile==='restore'){
+ if(savedReading?.view===view)root.scrollTop=savedReading.y;savedReading=null
+ }else if(root&&focusMobile&&sceneOpen){
+ const node=root.querySelector(focusMobile);
+ if(node)mobileReveal(root,node,true)
+ }
+ afterReply=false;restoreMobile=null;focusMobile='';
+ const clear=id=>mobileButton(id,'',()=>{});
+ clear('jwContext');clear('jwDo');clear('jwNext');
+ if(!sceneOpen){
+ if(top?.key!=='book')mobileButton('jwContext','核查夹',()=>action('aux:book'));
+ mobileButton('jwNext','返回调查',()=>action('resume'),true);return
+ }
+ const n=s.n,hit=matches[0],blocked=(n===3&&s.early===undefined)||(n===16&&s.early===0&&!s.deadline)||(n===18&&!s.history);
+ const advance=n===1?'preview':n===3?'phones':n===19?'proof':n===23?'':'go:'+(n+1);
+ const label=n===1?'裁切预览':n===3?'打开共享手机':n===19?'预览最终版':labels[n]||'继续';
+ const main=guide.action;
+ if(n===19)mobileButton('jwContext','排版工具',()=>editingShortcuts(root));
+ else if(n===14)mobileButton('jwContext',s.tab?'走廊录像':'合照比对',()=>action('pick:tab:'+(s.tab?0:1)));
+ else if(n===1)mobileButton('jwContext','重置选框',()=>action('resetCrop'));
+ else if(n>=4&&n<20)mobileButton('jwContext','核查夹',()=>action('aux:book'));
+ if(main!==advance&&hit){
+ const short={capture:'保存帧',still:'截取记录',verify:'比对登记',background:'标记背景',align:'核对原文',review:'发送校样',approve:'确认校样',early:'确认回复',photoCheck:'核对局部',listCheck:'确认归档',logtime:'记下时间',host:'记录结论',trim:'剪去选段',send:'确认共享','set:history':'查看历史','set:roster':'询问安排','set:expand':'查看原片','set:heard':'试听记录','set:asked':'询问权限','set:pin':'保存置顶','set:request':'记录请求','set:again':'再次值班','pick:tab:0':'走廊录像','pick:tab:1':'合照比对'};
+ const title=guide.group?(main.startsWith('draft:')||main==='reply:'?'选择回复':main==='reserve:'?'回复排版员':main==='pick:video:'?'查看作品':'选择操作'):main.startsWith('deliver:')?'发送回复':short[main]||hit.textContent.trim();
+ if(n===14&&main.startsWith('pick:tab:'))clear('jwContext');
+ if(n===14&&s.tab&&s.bg&&main==='pick:deduce:')mobileButton('jwContext','逐帧查看',()=>mobileReveal(root,root.querySelector('#photo'),true));
+ mobileButton('jwDo',title,()=>{
+ if(guide.group)return chooseMobile(guide,matches,context);
+ if(!hit.isConnected||hit.disabled)return;
+ if(n===19&&main==='approve'&&root){const box=hit.closest('.panel');if(box&&box.getBoundingClientRect().top>root.getBoundingClientRect().bottom){mobileReveal(root,box,true);return}}
+ hit.click()
+ },true)
+ }
+ if(!blocked&&advance)mobileButton('jwNext',label,()=>action(advance),main===advance||!hit);
+ if(n===23&&s.done)mobileButton('jwNext','重新开始',()=>action('reset'));
+ if(n===23&&!s.done&&s.expand)mobileButton('jwContext','定位选段',()=>action('segment'));
+ if(n===23&&!$('jwDo').textContent&&!$('jwNext').textContent)mobileButton('jwNext','查看尾声',()=>{root.scrollTop=root.scrollHeight});
+ if(n===19&&s.selected!=null&&unlocked(s.selected)){
+ const selected=s.selected;
+ mobileButton('jwDo',got(selected)?'移出稿件':'放入稿件',()=>{action('place:'+selected);mobileReveal(screenRoot,screenRoot.querySelector('[data-drop="'+selected+'"]'),true)},true)
+ }
 }
 function layoutGuide(){
  if(!frontActive)return;
  const mobile=!!narrowView(),bar=$('jwPages'),top=topWindow(),sceneOpen=top?top.key==='work':live===current&&devices[current].page==='case'&&isPhone(s.n);
  document.body.classList.toggle('jwCompact',mobile);
  const suspended=!$('jwBrief').hidden||modal.open;
- const root=top?top.element.querySelector('.winbody'):$('body'+current);
- const guide=sceneOpen?guideTask():{text:'返回第 '+pad(s.n)+' 场调查',action:'resume'};
- const usePages=mobile&&!suspended;
- bar.hidden=!usePages;
- document.querySelectorAll('.jwReading').forEach(el=>{if(el.id!=='contents'&&(!mobile||el!==root))unpage(el)});
+ const root=mobileRoot(),guide=sceneOpen?guideTask():{text:'返回第 '+pad(s.n)+' 场调查',action:'resume'};
+ bar.hidden=!mobile||suspended;
  document.querySelectorAll('.jwFocus').forEach(el=>el.classList.remove('jwFocus'));
- if(!mobile||suspended){if(!mobile)pageState=null}
  const header=$('jwGoalTitle');
  header.textContent=mobile?pad(s.n)+' · '+guide.text:'第 '+pad(s.n)+' 场 · '+jwGoals[s.n][0]+'　›　'+guide.text;
  header.title=$('jwGoalHint').textContent;
  measureGoal();
- layoutModal(mobile);
  if(suspended)return;
  const context=top?top.element:document.querySelector('.hand.chosen');
  const matches=Array.from(context?.querySelectorAll('button[data-action]')||[]).filter(b=>!b.disabled&&(guide.group?b.dataset.action.startsWith(guide.action):b.dataset.action===guide.action));
- let page=0,total=1,width=0;
- const key=s.n+'|'+(top?.key||current+'|'+devices[current].page)+'|'+(s.n===14?Number(!!s.tab):0);
- if(usePages&&root&&root.clientHeight>0&&root.clientWidth>0&&!root.closest('.videophone')){
- let book=root.querySelector(':scope > .jwBook');
- if(!book){book=document.createElement('div');book.className='jwBook';book.append(...root.childNodes);root.append(book)}
- root.classList.add('jwReading');root.scrollTop=0;root.scrollLeft=0;
- width=book.clientWidth;
- total=Math.max(1,Math.ceil((book.scrollWidth-1)/Math.max(1,width)));
- page=pageState?.key===key?Math.min(total-1,pageState.page):0;
- const pageOf=b=>Math.max(0,Math.min(total-1,Math.floor((b.getBoundingClientRect().left-book.getBoundingClientRect().left+book.scrollLeft+1)/Math.max(width,1))));
- if(anchorAction&&pageState?.key===key){
- const node=Array.from(book.querySelectorAll('button[data-action]')).find(b=>b.dataset.action===anchorAction);
- if(node&&node.getClientRects().length)page=pageOf(node)
- }
- if(afterReply){const last=book.querySelector('.bubbleNew,.reply-status')||Array.from(book.querySelectorAll('.talk')).at(-1);if(last)page=pageOf(last)}
- book.scrollLeft=width*page;
- pageState={root,book,page,total,key,width};
- }else if(usePages)pageState={key,page:0,total:1};
- anchorAction='';afterReply=false;
- const visible=b=>{
- if(!b.getClientRects().length)return false;
- if(!mobile||!root||!root.contains(b))return true;
- const r=b.getBoundingClientRect(),a=root.getBoundingClientRect();return r.left>=a.left-2&&r.left<a.right-5
- };
- const visibleMatches=matches.filter(visible);
- for(const node of visibleMatches)node.classList.add('jwFocus');
+ for(const node of matches)if(node.getClientRects().length)node.classList.add('jwFocus');
  if(!mobile){
+ lastMobileView='';afterReply=false;restoreMobile=null;focusMobile='';savedReading=null;
  if(!sceneOpen)$('jwTools').classList.add('jwFocus');
  return
  }
- const direct=$('jwDo'),hit=visibleMatches[0];
- direct.hidden=!hit||guide.group||guide.action.startsWith('go:')||['phones','proof','preview','resume'].includes(guide.action);
- if(!direct.hidden){
- direct.textContent=({capture:'保存帧',still:'截取记录',verify:'比对登记',background:'标记背景',align:'核对原文',review:'发送校样',approve:'确认校样',early:'确认回复',photoCheck:'比对局部',listCheck:'归档',logtime:'记下时间',host:'记录结论',trim:'剪去选段',send:'确认共享'})[guide.action]||(guide.action.startsWith('deliver:')?'发送':guide.text.slice(0,6));
- direct.onclick=()=>{if(hit.isConnected&&!hit.disabled)hit.click()};direct.classList.add('jwFocus')
- }
- bar.classList.toggle('hasAction',!direct.hidden);
- const prev=$('jwPrev'),nextBtn=$('jwNext');prev.disabled=page===0;prev.textContent='上一页';
- $('jwPageNo').textContent=total>1?(page+1)+' / '+total:'第 '+pad(s.n)+' 场';
- const forward=sceneOpen?(s.n===1?'preview':s.n===3?'phones':s.n===19?'proof':s.n===23?'':'go:'+(s.n+1)):'resume';
- const blocked=sceneOpen&&((s.n===3&&s.early===undefined)||(s.n===18&&!s.history)||(s.n===16&&s.early===0&&!s.deadline));
- let fn,caption;
- if(page+1<total){caption='下一页 ›';fn=()=>setPage(page+1)}
- else if(!sceneOpen){caption='返回调查';fn=()=>action('resume')}
- else if((blocked||!forward)&&!direct.hidden){caption='回到首页';fn=()=>setPage(0)}
- else if(blocked||!forward){
- caption=guide.group?'查看选项':guide.text;
- fn=()=>{const b=matches[0];if(!b)return setPage(0);const p=pageState;if(p?.book?.contains(b)){const n=Math.floor((b.getBoundingClientRect().left-p.book.getBoundingClientRect().left+p.book.scrollLeft+1)/p.width);if(n!==p.page)return setPage(n)}if(!guide.group)b.click();else flash('请选择当前页面中的一项。')};
- }else{
- caption=s.n===1?'裁切预览':s.n===3?'打开共享手机':s.n===19?'预览最终版':labels[s.n]||'继续';
- fn=()=>action(forward)
- }
- nextBtn.textContent=caption;nextBtn.onclick=fn;
- nextBtn.classList.toggle('jwFocus',!visibleMatches.length||guide.action===forward);
- if(total>1&&!visibleMatches.length&&page+1<total)header.textContent=pad(s.n)+' · '+guide.text+' ›';
+ mobileLayout(root,sceneOpen,context,guide,matches,top)
 }
-function setPage(n){
- const p=pageState;if(!p?.book||choicePending)return;
- p.page=Math.max(0,Math.min(n,p.total-1));p.book.scrollLeft=p.width*p.page;
- anchorAction='';layoutGuide()
-}
-$('jwPrev').onclick=()=>setPage((pageState?.page||0)-1);
+document.addEventListener('click',e=>{
+ if(!frontActive||!narrowView()||modal.open||!$('jwBrief').hidden||e.target.closest('button,input,.crop[data-crop-edit]'))return;
+ const media=e.target.closest('#space .slot,#space .evidence-layers');
+ if(media&&!media.querySelector('[data-crop-edit]'))inspectMobile(media)
+});
 $('jwTools').onclick=()=>popup('调查工具 · 第 '+pad(s.n)+' 场',note(esc($('jwGoalHint').textContent))+
  small('已到 '+s.max+'/23 场 · 已核实 '+facts.filter((_,i)=>unlocked(i)).length+'/5 项')+
  row(button('返回调查','resume','primary')+button('值班记录','aux:progress')+button('核查夹','aux:book')+(available()?button('吴晴怜的手机','app:0:home')+button('周诗苒的手机','app:1:home'):'')+button('继续最新进度','mission')+button('重新开始','reset')));
-modal.addEventListener('close',()=>{refreshFeedback()});
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)anchorAction=b.dataset.action},true);
-document.addEventListener('focusin',e=>{const p=pageState;if(p?.book?.contains(e.target)&&p.width>0){const i=Math.floor((e.target.getBoundingClientRect().left-p.book.getBoundingClientRect().left+p.book.scrollLeft+1)/p.width);if(i!==p.page)setPage(i)}});
+modal.addEventListener('close',()=>{if(!modal.open){modal.classList.remove('jwChoiceSheet','jwLightbox');$('contents').querySelector('.jwZoomPane')?.remove()}refreshFeedback()});
 window.addEventListener('resize',scheduleGuide);
 document.fonts?.ready.then(scheduleGuide);
 document.addEventListener('toggle',scheduleGuide,true);
-document.addEventListener('keydown',e=>{if(!frontActive||!narrowView()||!$('jwBrief').hidden||e.target.matches('input,textarea,select'))return;if(e.key!=='PageDown'&&e.key!=='PageUp')return;e.preventDefault();const d=e.key==='PageDown'?1:-1;if(modal.open){jwModalPage+=d;layoutModal(true)}else if(pageState)setPage(pageState.page+d)});
 document.addEventListener('input',scheduleGuide,true);
 if(window.ResizeObserver){const obs=new ResizeObserver(scheduleGuide);obs.observe($('space'));obs.observe($('jwObjective'))}
 
