@@ -25,9 +25,16 @@
     var compact=w<=760 || (h<=560 && w<=1100) || deviceHint || touchCompact;
     var vv=window.visualViewport;
     var vh=vv&&Math.abs(vv.scale-1)<.05?vv.height:h;
-    var vt=vv&&Math.abs(vv.scale-1)<.05?vv.offsetTop:0;
+    var stable=vv&&Math.abs(vv.scale-1)<.05;
+    var vt=stable?Math.max(0,vv.offsetTop):0;
+    var vl=stable?Math.max(0,vv.offsetLeft):0;
+    var vw=stable?vv.width:w;
     root.style.setProperty('--jw-viewport-h',Math.round(vh)+'px');
-    root.style.setProperty('--jw-vv-top',Math.round(vt)+'px');
+    root.style.setProperty('--jw-vv-top',Math.ceil(vt)+'px');
+    root.style.setProperty('--jw-vv-left',Math.ceil(vl)+'px');
+    root.style.setProperty('--jw-vv-right',Math.ceil(Math.max(0,w-vl-vw))+'px');
+    root.style.setProperty('--jw-vv-bottom',Math.ceil(Math.max(0,h-vt-vh))+'px');
+    root.toggleAttribute('data-jw-keyboard',!!(stable && h-vh>100));
     var layout=compact?(w<=h?'mobile-portrait':'mobile-landscape'):'desktop';
     if(root.getAttribute('data-jw-layout')!==layout){
       root.setAttribute('data-jw-layout',layout);
@@ -2222,6 +2229,56 @@ html[data-jw-layout="mobile-landscape"] #space .jwAccountPane .social .sendline 
 .jwRiskList b{flex:none;min-width:4em}.jwRiskList span{flex:1}
 @media(max-height:600px){.jwReasonItem{padding:8px}.jwReasonSources>div{padding:5px}.jwReasonItem h3{font-size:14px}}
 </style>
+
+<style id="jw-v3-viewport">
+html[data-jw-layout="mobile-landscape"]{
+ --jw-safe-left:calc(var(--jw-vv-left,0px) + max(58px,calc(env(safe-area-inset-left,0px) + 12px)));
+ --jw-safe-right:calc(var(--jw-vv-right,0px) + max(58px,calc(env(safe-area-inset-right,0px) + 12px)));
+ --jw-safe-top:max(8px,calc(env(safe-area-inset-top,0px) + 4px));
+ --jw-safe-bottom:max(10px,calc(env(safe-area-inset-bottom,0px) + 5px));
+ --jw-visible-top:calc(var(--jw-vv-top,0px) + var(--jw-safe-top));
+ --jw-visible-bottom:calc(var(--jw-vv-bottom,0px) + var(--jw-safe-bottom));
+ --jw-visible-h:max(0px,calc(var(--jw-viewport-h,100dvh) - var(--jw-safe-top) - var(--jw-safe-bottom)));
+}
+html[data-jw-layout="mobile-landscape"] #frontGate{top:var(--jw-visible-top)!important;bottom:var(--jw-visible-bottom)!important;scroll-padding-block:8px}
+html[data-jw-layout="mobile-landscape"] #frontGate .front-page{min-height:var(--jw-visible-h)!important}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu{min-height:var(--jw-visible-h)!important}
+html[data-jw-layout="mobile-landscape"] #frontGate .front-actions button{min-height:44px!important}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #jwBrief{padding:8px!important;left:var(--jw-safe-left);right:var(--jw-safe-right);top:var(--jw-visible-top);bottom:var(--jw-visible-bottom);overflow:auto;box-sizing:border-box}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #jwBrief article{min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #modal[open]{top:var(--jw-visible-top)!important;bottom:var(--jw-visible-bottom)!important;max-height:var(--jw-visible-h)!important}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #modal.jwChoiceSheet[open]{top:auto!important;bottom:var(--jw-visible-bottom)!important;margin:0 auto!important;max-height:var(--jw-visible-h)!important}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #modal.jwLightbox[open]{height:var(--jw-visible-h)!important}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #modal .cap{flex:0 0 auto;min-height:44px}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #modal .cap button{min-width:44px;min-height:44px}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #modal #contents{scroll-padding:6px 0 16px;padding-bottom:16px;overscroll-behavior:contain}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #space .jwAccountPane .social .top{min-height:44px!important;height:44px!important;flex-shrink:0}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountPane .social .top button{min-height:44px!important;min-width:44px!important}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountPane .social .transcript{min-height:48px;overflow-y:auto;overscroll-behavior:contain}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountPane .social .sendline{flex-shrink:0;scroll-padding:6px;overflow-y:auto}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountRail{width:54px;flex:0 0 54px;padding-inline:3px;scroll-padding-block:4px;overflow-x:hidden;scrollbar-width:none}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountRail::-webkit-scrollbar{display:none}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountRail button{width:100%;min-height:44px!important;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.15}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountHeader .jwAccountTab{min-height:44px}
+html[data-jw-layout="mobile-landscape"] #space input:is([type="search"],[type="text"]),html[data-jw-layout="mobile-landscape"] #modal input:is([type="search"],[type="text"]){font-size:16px!important}
+@media(max-width:900px) and (orientation:landscape){
+ html[data-jw-layout="mobile-landscape"] #space .jwContactList{display:none}
+ html[data-jw-layout="mobile-landscape"] #space .jwAccountHeader .jwBackDesk>span{display:none}
+ html[data-jw-layout="mobile-landscape"] body.jwCompact #space .jwLandscapeGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-auto-rows:auto;height:auto;overflow:visible;align-items:start}
+ html[data-jw-layout="mobile-landscape"] body.jwCompact #space .jwLandscapeGrid>.jwRegion{overflow:visible!important;height:auto!important;max-height:none!important;min-width:0}
+ html[data-jw-layout="mobile-landscape"] body.jwCompact #space .jwLandscapeGrid>.jwRegion:last-child{grid-column:1/-1}
+}
+@media(max-width:600px) and (orientation:landscape){
+ html[data-jw-layout="mobile-landscape"] body.jwCompact #space .jwLandscapeGrid{grid-template-columns:minmax(0,1fr)!important}
+ html[data-jw-layout="mobile-landscape"] #space .jwAccountHeader .jwAccountTab{font-size:12px;padding-inline:3px}
+ html[data-jw-layout="mobile-landscape"] #space .jwAccountHeader .jwAccountTab .face{display:none}
+ html[data-jw-layout="mobile-landscape"] body.jwCompact #jwObjective #jwMute{min-width:44px}
+ html[data-jw-layout="mobile-landscape"] body.jwCompact #jwPages button{font-size:12px}
+}
+html[data-jw-layout="mobile-landscape"][data-jw-keyboard] body.jwCompact #jwPages{visibility:hidden;pointer-events:none}
+html[data-jw-layout="mobile-landscape"][data-jw-keyboard] body.jwCompact #space{height:max(0px,calc(var(--jw-visible-h) - var(--jw-goal-h)))}
+html[data-jw-layout="mobile-portrait"] body.jw-investigation #jwRotateNotice{padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
+</style>
 </head>
 <body>
 <header id="jwObjective" hidden aria-label="当前调查目标">
@@ -2367,6 +2424,16 @@ let frontActive=false,frontHasSave=false;
 try{const stored=JSON.parse(localStorage.getItem(key)||'null');if(stored&&typeof stored==='object'&&Number.isInteger(stored.n)&&stored.n>=1&&stored.n<=23&&Number.isInteger(stored.max)&&stored.max>=stored.n&&stored.max<=23){frontHasSave=true;Object.assign(s,stored)}}catch{persistent=false}
 // BUG-006: Recover only the erroneous reply stored by the former close action.
 if(s.out==='关闭窗口')delete s.out;
+// Keep older saves, while recovering malformed collections and invalid indices.
+for(const k of ['track','placed','old','seenEnds'])if(!Array.isArray(s[k]))s[k]=[];
+s.placed=[...new Set(s.placed.filter(i=>Number.isInteger(i)&&i>=0&&i<5&&s['f'+i]))];
+s.seenEnds=[...new Set(s.seenEnds.filter(i=>Number.isInteger(i)&&i>=0&&i<4))];
+if(!s.visited||typeof s.visited!=='object'||Array.isArray(s.visited))s.visited={};
+if(!Number.isInteger(s.headline)||s.headline<0||s.headline>3)s.headline=0;
+if(!s.printed&&s.n>=20){s.n=19;s.max=19;s.done=false;}
+if(s.printed&&(!Number.isInteger(s.result)||s.result<0||s.result>3)){s.printed=false;s.n=19;s.max=19;s.done=false;}
+if(s.printed&&s.n<20){s.n=20;s.max=Math.max(20,s.max);}
+
 // Recover stale corridor verification from existing saves without changing save format.
 if(s.f1&&s.match!==1){s.f1=false;s.placed=s.placed.filter(i=>i!==1);if(s.selected===1)s.selected=null;s.review=false;s.askedReview=false}
 function save(){if(!frontActive)return;try{localStorage.setItem(key,JSON.stringify(s))}catch{persistent=false}}
@@ -2499,6 +2566,11 @@ const jwRelations=[
  {keys:[3,4],title:'如何解释“本周唯一推荐”的争议？',choices:['学院名单一致，所以校报的标题与关联操作不需要澄清。','只要把原帖删除，就可以确认所有读者已收到更正。','学院推荐和校报栏目被混淆，校报自己的发布记录也是必须说明的材料。'],answer:2,why:'核查既要辨别两种推荐，还要记录校报自身的传播责任。'}
 ];
 const jwRelationReady=r=>r.keys.every(unlocked);
+// A migrated save may contain a now-invalid optional puzzle result.
+if(s.jwRelations&&typeof s.jwRelations==='object'){
+ jwRelations.forEach((r,i)=>{if(!jwRelationReady(r)||!Number.isInteger(s.jwRelations[i])||s.jwRelations[i]<0||s.jwRelations[i]>=r.choices.length)delete s.jwRelations[i]});
+}else delete s.jwRelations;
+if(!s.f4||!s.history)delete s.jwTrace;
 function jwRelationCount(){return jwRelations.filter((r,i)=>jwRelationReady(r)&&s.jwRelations?.[i]===r.answer).length}
 function jwReasonMarkup(){
  return '<div class="jwReasonBoard">'+small('关联推理 '+jwRelationCount()+'/'+jwRelations.length+' · 已核实的事实才能参与推理，不影响主线通关。')+
@@ -2536,8 +2608,8 @@ function jwSearchRecords(){
  }
  for(let i=0;i<facts.length;i++)if(unlocked(i)&&allowed(evidenceMeta[i][2]))add('已核实事实',facts[i],bodyText[i]+' '+evidenceMeta[i][0],'evidence:'+i);
  if(available()){
-  if(s.max>=7)add('吴晴怜','与值班编辑的会话','榕信 校报 链接 吴晴怜','app:0:editor');
-  if(s.max>=10)add('周诗苒','与值班编辑的会话','榕信 合作 周诗苒','app:1:editor');
+  if(s.visited?.[7]&&allowed(7))add('吴晴怜','与值班编辑的会话','榕信 校报 链接 吴晴怜','app:0:editor');
+  if(s.visited?.[10]&&allowed(10))add('周诗苒','与值班编辑的会话','榕信 合作 周诗苒','app:1:editor');
  }
  return rows;
 }
@@ -2650,7 +2722,7 @@ function scene(n){
  case 3:return grid(pcPost(),
  panel('给排版员的回复',s.early!==undefined?note(['已建议撤版，23:00 前可申请暂留。','版面标注待核。','已发出“网传均为造假”。'][s.early])+(s.rush?(s.retract?small('已补发更正，早前转发仍保留。'):button('补发「材料仍在核实」','set:retract')):''):pick('proposal',['建议撤下作品','保留版面，标注待核','拟发「网传均为造假」'])+button(s.proposal===2?'确认公开发出':'确认回复','early','primary',s.proposal===undefined))+
  panel('核查便签','<p>换的是什么？</p><p>纸袋里有什么？</p><p>餐厅合照是真的吗？</p>'))
- case 4:return grid(film('吴晴怜　/　共享手机','V04')+panel('217 次提及　·　99+ 未读',read(209,213)+note('复试邮箱　作品链接无法访问，请补材料。')),
+ case 4:return grid(film('吴晴怜　/　授权共享空间','V04')+panel('217 次提及　·　99+ 未读',read(209,213)+note('复试邮箱　作品链接无法访问，请补材料。')),
  panel('《开往总站》',slot('V03')+small('声音散文　·　32 秒')+button('读试听记录','set:heard')+(s.heard?read(218,223)+read(226)+line('我','第三段报站声音可再轻一点，我听完了。')+read(228):''))+
  panel('共享空间搜索','<input type="text" id="search" placeholder="搜索姓名、作品或表情包" aria-label="搜索共享空间"><div id="hits"></div>'))
  case 5:return grid(film('记忆回放　/　找鞋','V01')+panel('三个朋友',read(241,254)),panel('私人相册',slot('P01')+small('仅自己可见')+button('询问能否展示','set:asked')+(s.asked?line('吴晴怜','问周周。我当时也是这么答应她的。'):'')+note('视频里有半截黄色袖子。原始现场声音还在等授权。')))
@@ -2806,7 +2878,7 @@ function sync(){
  
  if($('mark'))$('mark').closest('section').querySelector('.slot div').style.left=(s.mark??60)+'%';
 }
-const labels=['','查看历史发布','查看匿名帖','打开共享账号','回到水上乐园','查看首次转发','追查身份来源','处理共享副本','切换共享账号','查看合作条件','听通话回放','核对十二分钟','进入核查桌面','查看录像与合照','处理媒体消息','核对两份名单','与高远对质','追查校报链接','开始组稿','预览最终版','打开两部手机','查看她们的后来','下一站'];
+const labels=['','查看历史发布','查看匿名帖','打开共享账号','回到水上乐园','查看首次转发','追查身份来源','处理共享副本','切换共享账号','查看合作条件','听通话回放','核对十二分钟','进入核查桌面','查看录像与合照','处理媒体消息','核对两份名单','与高远对质','追查校报链接','开始组稿','预览最终版','查看双方后续','查看她们的后来','下一站'];
 
 // 桌面、手机共用的图标和引导
 const glyphs={
@@ -3033,6 +3105,7 @@ function refresh(k,pos='keep'){
  if(pane)pane.scrollTop=pos==='end'||(pos==='keep'&&atEnd)?pane.scrollHeight:pos==='top'?0:y;refreshFeedback()
 }
 function network(k,op,value,extra){
+ if(!available()||!social[k])return;
  const u=social[k],d=devices[k],i=Number(value);
  switch(op){
  case 'open':{
@@ -3138,7 +3211,7 @@ const owners=['吴晴怜','周诗苒'];
 
 const taskNames=['','毕业季动图 · 裁切工具','值班群 · 榕信','榕树洞 · 校园社区','复试通知','私人相册','心云视频','编辑私信','排版工作群','创作者中心','星潮传媒','通话回放','可见范围','对话截图 · 原文核查','取证台 · 媒体核查','榕城新鲜报 · 消息','院办回函 · 校报邮箱','编辑室 · 核查对话','校报后台 · 操作历史','毕业特刊 · 排版','印厂回执','共享账号 · 当晚','后来 · 终章','开往总站 · 剪辑室'];
 const taskIcons=['','crop','msg','post','mail','photo','film','msg','msg','studio','mail','call','time','msg','film','msg','mail','msg','back','pen','paper','phone','film','audio'];
-const hints=['','周三那张动图还在素材箱里。先还原当时的裁切操作。','打开值班群，查看老邱留下的消息。','匿名帖的三份附件都在榕树洞里，请回复排版员。','两部手机已共享。翻看聊天与相册，查查谁最早认出了她。','相册里还留着上周日的合照。','检查第 12 秒附近的水滴和私聊记录。','晴怜想知道，校报是谁加的链接。','小关想要一张截图，发送前核对权限。','第 87 条视频的评论被置顶过。','周经理的合作条件在邮件里。','两个人最后一次通话发生在周五。','核对视频隐藏与恢复的时刻。','试着对齐聊天截屏下方的蓝线。','比较走廊录像和登记，再核对餐厅合照。','站外媒体发来询问。','学院和校报说的推荐，是同一件事吗？','高远来取材料了。','是谁把她的姓名和动图放在一起的？','把核实过的事实拖进稿件，再检查署名与授权。','印厂已收稿。','看看两部手机另一端的决定。','她们后来怎么样了？','看完那天被裁掉的画面。'];
+const hints=['','周三那张动图还在素材箱里。先还原当时的裁切操作。','打开值班群，查看老邱留下的消息。','匿名帖的三份附件都在榕树洞里，请回复排版员。','两位当事人已开放共享账号。翻看聊天与相册，查查谁最早认出了她。','相册里还留着上周日的合照。','检查第 12 秒附近的水滴和私聊记录。','晴怜想知道，校报是谁加的链接。','小关想要一张截图，发送前核对权限。','第 87 条视频的评论被置顶过。','周经理的合作条件在邮件里。','两个人最后一次通话发生在周五。','核对视频隐藏与恢复的时刻。','试着对齐聊天截屏下方的蓝线。','比较走廊录像和登记，再核对餐厅合照。','站外媒体发来询问。','学院和校报说的推荐，是同一件事吗？','高远来取材料了。','是谁把她的姓名和动图放在一起的？','把核实过的事实拖进稿件，再检查署名与授权。','印厂已收稿。','看看两位当事人之后的决定。','她们后来怎么样了？','看完那天被裁掉的画面。'];
 const shortcut=(id,label,cmd,badge='')=>'<button class="bare" data-action="'+cmd+'" title="'+label+'">'+icon(id,badge)+'<span>'+label+'</span></button>';
 const fileEntry=(id,label,cmd,meta='',off=false)=>button(icon(id)+'<span>'+label+'</span><small>'+meta+'</small>',cmd,'',off);
 
@@ -3303,6 +3376,7 @@ function accountRail(k,page){
  return '<nav class="jwAccountRail" aria-label="共享账号应用">'+routes.map(([ic,title,p])=>'<button type="button" class="'+(active(p)?'active':'')+'" data-action="'+(p==='search'?'worksearch':'app:'+k+':'+p)+'" title="'+title+'" aria-label="'+title+'" aria-pressed="'+active(p)+'">'+icon(ic)+'<span>'+title+'</span></button>').join('')+'</nav>';
 }
 function phoneMarkup(k){
+ if(!available())return '<section class="glass jwAccountWindow jwAccessLocked" aria-label="共享空间状态"><div class="jwAccountLanding"><div class="jwAccountLandingTitle">'+icon('lock')+'<div><strong>'+(s.printed?'共享核查已归档':'共享授权尚未开放')+'</strong><small>'+(s.printed?'查看刊发结果和角色后续。':'完成匿名帖的版面处理后，可查看两位当事人的授权资料。')+'</small></div></div>'+button('返回当前调查','resume','primary')+'</div></section>';
  const page=devices[k].page,inside=!['lock','home'].includes(page);
  const working=page==='case'&&live===k&&isPhone(s.n);
  let html='';
@@ -3329,6 +3403,7 @@ function paintPhones(keep=false){
  }
 }
 function changeApp(k,page,back=false){
+ if(!available()){flash(s.printed?'本次共享核查已归档。':'请先完成第 03 场版面处理，等待共享授权。');return}
  const device=devices[k];
  if(device.page!==page){social[k].playing=false;social[k].panel='';social[k].menu=false}
  if(page==='lock')page='home';
@@ -3341,7 +3416,7 @@ function changeApp(k,page,back=false){
  if(live>=0)sync();animateScene($('body'+k)||document.querySelector('[data-hand="'+k+'"] .appbody'));refreshFeedback()
 }
 function bar(name,title,id){
- const primary=name==='work',dest=primary?(narrowView()?'共享首页':'桌面'):'上一级';
+ const primary=name==='work',dest=primary?(narrowView()?(available()?'共享首页':'值班记录'):'桌面'):'上一级';
  return icon(id)+'<span>'+title+'</span><div class="winctrl"><button data-action="winback:'+name+'" aria-label="返回'+dest+'" title="返回'+dest+'">'+sym('back')+'</button><button data-action="window:'+name+':0" aria-label="最小化" title="最小化">'+sym('minus')+'</button><button data-action="window:'+name+':2" aria-label="关闭窗口" title="关闭窗口">'+sym('close')+'</button></div>'
 }
 
@@ -3501,7 +3576,7 @@ function auxiliaryContent(name){
  progress:['note','值班记录',progress],
  post:['post','榕树洞',()=>panel('榕树洞 / 0617',note('中文系毕业展那个唯一推荐，真是靠作品拿的？')+read(148)+fileList([3,15])+(s.max<3?button('先处理校报动图','mission','primary'):''))],
  mail:['mail','校报邮箱',()=>panel('收件箱',line('印厂','毕业特刊最晚 23:30 收版。')+(s.max>=16?line('院办','两版送审名单与栏目目录已经整理好。'):small('院办回复尚未送达。'))+fileList([16,20]))],
- chats:['msg','榕信 · 电脑版',()=>row(button('吴晴怜的会话','app:0:editor')+button('周诗苒的会话','app:1:editor'))+panel('校报值班群',line('老邱',reasonFor(s.n))+button('处理当前任务','mission','primary')+fileList([2,7,8,10,15,17,18]))],
+ chats:['msg','榕信 · 电脑版',()=>(available()?row(button('吴晴怜的会话','app:0:editor')+button('周诗苒的会话','app:1:editor')):small(s.printed?'共享会话已归档。':'共享会话待第 04 场授权。'))+panel('校报值班群',line('老邱',reasonFor(s.n))+button('处理当前任务','mission','primary')+fileList([2,7,8,10,15,17,18]))],
  crop:['crop','裁切工具',()=>panel('毕业季投稿',s.max===1?button('打开待处理的动图','go:1','primary'):slot('V01',crop())+small('周三保存的裁切记录')+fileList([18,23]))],
  pen:['pen','毕业特刊',()=>panel('《开往总站》',small('本期版面　·　'+(paper()?'毕业特刊半版':'网络更正'))+fileList([19,20])+(s.printed?proof(true):note('付印前请核查匿名帖、当事人授权与本报自己的操作。')))],
  assets:['note','素材清单 · 含结局信息',assetsMenu]
@@ -3560,9 +3635,10 @@ function render(keep=false){
  if(!keep)sceneFeedback();else refreshFeedback()
 }
 function phones(){
- if(s.n===3&&s.early!==undefined){
+ if(s.n===3&&s.early!==undefined&&!s.printed){
  resetDevices();return go(4)
  }
+ if(!available()){flash(s.printed?'共享核查已归档。':'请先完成第 03 场版面处理。');return}
  hideWindows();paintPhones(true);drawDesktop();
  if(live>=0)sync()
 }
@@ -3586,7 +3662,7 @@ function desktopAction(op,k,v){
  case 'startmenu':$('startbox').hidden=!$('startbox').hidden;drawDesktop();return true;
  case 'app':changeApp(i,v);return true;
  case 'appback':changeApp(i,devices[i].stack?.pop()||'home',true);return true;
- case 'swap':current=i;phones();if(devices[i].page==='lock')changeApp(i,'home');return true;
+ case 'swap':if(!available()||!devices[i])return true;current=i;phones();if(devices[i].page==='lock')changeApp(i,'home');return true;
  case 'phones':phones();return true;
  case 'computer':
  if(isPhone(s.n)||s.n===3&&s.max===4){auxiliary('progress');return true}
@@ -3595,7 +3671,7 @@ function desktopAction(op,k,v){
  case 'resume':if(s.n===3&&s.max===4&&s.early!==undefined){go(4);return true}if(isPhone(s.n)&&live<0){go(s.n);return true}if(isPhone(s.n)){hideWindows();current=phoneOf(s.n);paintPhones(true);sync();drawDesktop();refreshFeedback();return true}showWindow('work');drawDesktop();refreshFeedback();return true;
  case 'mission':if(s.n===currentTask())return desktopAction('resume');go(currentTask());return true;
  case 'winback':
- if(k==='work'&&narrowView()){changeApp(current,'home');return true}
+ if(k==='work'&&narrowView()){if(available())changeApp(current,'home');else auxiliary('progress');return true}
  returnWindow(keyForWindow(k));return true;
  case 'window':{
  const key=keyForWindow(k),record=windows.get(key);if(!record)return true;
@@ -3763,7 +3839,7 @@ function action(a){
  captureNewEvidence(before);refreshFeedback();
  if(s.n!==oldN){$('evidenceToast').classList.remove('show');$('flash').textContent=''}
  if(s.n>oldN&&jwMilestones[s.n])showSummary(...jwMilestones[s.n]);
- else if(a==='approve')showSummary('校样已确认','后续改稿会撤销本次确认');
+ else if(a==='approve'&&s.review)showSummary('校样已确认','后续改稿会撤销本次确认');
  else if(a==='trim'&&s.done)showSummary('下一站','本次调查已结束');
  else if(a==='align'&&s.aligned)flash('原文已恢复，接着核对当日岗位。');
  else if(a==='background'&&s.bg&&s.opacity>=35&&s.opacity<=65)flash('背景已标记，继续核对人物局部。');
@@ -3797,6 +3873,11 @@ function performAction(a){
  const [op,k,v]=a.split(':'),i=Number(k);
  if(op!=='startmenu')$('startbox').hidden=true;
  if(desktopAction(op,k,v))return;
+ if(s.printed&&(
+  (op==='pick'&&!((s.n===22&&k==='defense')||(s.n===23&&k==='newPost')))||
+  (op==='set'&&!(s.n===23&&['expand','again'].includes(k)))||
+  ['toggle','early','capture','send','logtime','align','host','still','verify','background','useFrame','photoCheck','reply','reserve','listCheck','select','place','review','approve','fillTag','public','offline'].includes(op)
+ ))return flash('刊发稿已归档，不能再修改本轮核查或报道。');
  switch(op){
  case 'close':return modal.close();
  case 'menu':return auxiliary('progress');
@@ -3838,11 +3919,11 @@ function performAction(a){
  case 'preview':return popup('历史发布预览',stack(slot('V01',crop())+small(['低头伸手','浪打中她的脸','发梢水滴落下'][s.frame])+
  (s.size>76?note('移动端采用居中方图，边缘将被进一步裁去。'):note('采用当前选区。'))+read(90,94)+row(button('重新裁切','close')+button('查看历史发布','start','primary'))));
  case 'start':if(s.n!==1||!modal.open)return;remember();s.max=2;return go(2);
- case 'early':s.early=s.proposal;s.rush=s.proposal===2;break;
+ case 'early':if(s.n!==3||s.early!==undefined||![0,1,2].includes(s.proposal))return;s.early=s.proposal;s.rush=s.proposal===2;break;
  case 'capture':if(s.water!==124)return flash('再看一下最低处的水滴，试试逐帧调整。');s.drop=true;flash('已保存水滴帧，电脑核查时可调取。');break;
  case 'public':s.plays++;s.online=true;break;
  case 'offline':s.online=false;break;
- case 'send':s.sent=s.send;s.leak=s.send===1;s.mark=s.mark??60;break;
+ case 'send':if(s.n!==8||s.sent!==undefined||![0,1,2].includes(s.send))return;s.sent=s.send;s.leak=s.send===1;s.mark=s.mark??60;break;
  case 'logtime':if(![0,12].includes(s.clock))return flash('这时可见范围没有切换。');s['t'+s.clock]=true;break;
  case 'align':if(alignmentDelta()!==0)return flash(alignmentHint());s.offset=60;s.aligned=true;break;
  case 'host':if(!s.aligned||!s.roster)return flash('先恢复原对话并调取两份岗位表。');if(s.host!==0)return flash('请比较岗位表的栏目和发生变化的人名。');s.f0=true;break;
@@ -3874,10 +3955,10 @@ function performAction(a){
  case 'select':s.selected=i;break;
  case 'place':place(i);break;
  case 'review':s.askedReview=true;break;
- case 'approve':s.review=true;s.private=false;s.claim=false;s.askedReview=false;break;
+ case 'approve':if(s.n!==19||!s.askedReview)return flash('先发送本次校样，等待当事人核对。');s.review=true;s.private=false;s.claim=false;s.askedReview=false;break;
  case 'proof':if(s.n===19)return preview();return;
  case 'publish':
- if(s.n!==19||!modal.open||s.printed||s.credit===undefined||s.headline===1&&!official()||s.headline===3&&s.target===undefined||printGap()||verifyCount()!==5)return flash('请完成五项核实并检查稿件。');
+ if(s.n!==19||!modal.open||$('caption').textContent!=='23:29　/　最后一版'||s.printed||s.credit===undefined||s.headline===1&&!official()||s.headline===3&&s.target===undefined||printGap()||verifyCount()!==5)return flash('请完成五项核实并检查稿件。');
  s.result=decide();s.printed=true;s.max=20;return go(20);
  case 'freeze':return flash('画面停在浪打来的一刻。黄色袖子还在框外。');
  case 'segment':s.start=3;s.end=5;break;
@@ -4264,7 +4345,7 @@ function guideTask(){
  case 16:if(s.early===0&&!s.deadline)return target('回复排版员','reserve:',true);if(!s.f3)return s.column===undefined?target('比对回函和栏目记录','pick:column:',true):target('核对并归档','listCheck');break;
  case 17:if(s.summary===undefined)return target('决定怎样与诗苒沟通','pick:summary:',true);break;
  case 18:if(!s.history)return target('查看发布历史','set:history');if(!hasAnswer('admit'))return answer('admit','回复当事人的询问');break;
- case 19:if(s.headline===3&&s.target===undefined)return target('选择稿件中的指认对象','pick:target:',true);if(s.credit===undefined)return target('选择稿件署名','pick:credit:',true);if(s.askedReview)return target('确认本次校样','approve');if(!s.review)return target('核对当前校样','review');return target('预览最终版','proof');
+ case 19:if(s.headline===3&&s.target===undefined)return target('选择稿件中的指认对象','pick:target:',true);if(s.credit===undefined)return target('选择稿件署名','pick:credit:',true);if(s.askedReview)return target('确认本次校样','approve');if(!s.review)return target('核对当前校样（或预览刊发）','review');return target('预览最终版','proof');
  case 23:if(s.done&&s.again&&s.newPost!==undefined)return target('本次值班已完成','reset');if(s.done)return target(s.again?'选择投稿处理方式':'再次值班',s.again?'pick:newPost:':'set:again',!!s.again);if(!s.expand)return target('查看前后画面','set:expand');return s.start===3&&s.end===5?target('剪去选段','trim'):target('选择需要剪去的片段','segment')
  }
  return proceed()
