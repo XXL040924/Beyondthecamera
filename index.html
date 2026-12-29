@@ -2232,10 +2232,10 @@ html[data-jw-layout="mobile-landscape"] #space .jwAccountPane .social .sendline 
 
 <style id="jw-v3-viewport">
 html[data-jw-layout="mobile-landscape"]{
- --jw-safe-left:calc(var(--jw-vv-left,0px) + max(58px,calc(env(safe-area-inset-left,0px) + 12px)));
- --jw-safe-right:calc(var(--jw-vv-right,0px) + max(58px,calc(env(safe-area-inset-right,0px) + 12px)));
- --jw-safe-top:max(8px,calc(env(safe-area-inset-top,0px) + 4px));
- --jw-safe-bottom:max(10px,calc(env(safe-area-inset-bottom,0px) + 5px));
+ --jw-safe-left:calc(var(--jw-vv-left,0px) + max(58px,calc(var(--jw-os-inset-left,env(safe-area-inset-left,0px)) + 12px)));
+ --jw-safe-right:calc(var(--jw-vv-right,0px) + max(58px,calc(var(--jw-os-inset-right,env(safe-area-inset-right,0px)) + 12px)));
+ --jw-safe-top:max(8px,calc(var(--jw-os-inset-top,env(safe-area-inset-top,0px)) + 4px));
+ --jw-safe-bottom:max(10px,calc(var(--jw-os-inset-bottom,env(safe-area-inset-bottom,0px)) + 5px));
  --jw-visible-top:calc(var(--jw-vv-top,0px) + var(--jw-safe-top));
  --jw-visible-bottom:calc(var(--jw-vv-bottom,0px) + var(--jw-safe-bottom));
  --jw-visible-h:max(0px,calc(var(--jw-viewport-h,100dvh) - var(--jw-safe-top) - var(--jw-safe-bottom)));
@@ -2291,7 +2291,31 @@ html[data-jw-layout="mobile-portrait"] body.jw-investigation #jwRotateNotice{pad
 .jwDutyStatus{border:1px solid #b4a48a66;background:#d7c6ac12;border-radius:9px;padding:9px;margin:8px 0;font-size:13px}.jwDutyStatus .spread{gap:8px;flex-wrap:wrap}.jwDeadlineNear{color:#e9ac78}.jwDeadlineMeter{height:4px;background:#9c896633;margin:8px 0;border-radius:4px;overflow:hidden}.jwDeadlineMeter i{display:block;height:100%;background:#bda181}.jwDutyCounts{display:flex;gap:7px 14px;flex-wrap:wrap;margin:7px 0}.jwDutyCounts b{font-variant-numeric:tabular-nums}.jwDutyStatus .meta{margin:4px 0 0}
 .jwRecordRows mark{color:#322b22;background:#edcf8e;border-radius:2px;padding:0 1px}
 @media(max-width:420px){.jwPairPool{grid-template-columns:1fr}.jwTraceOrder>div.jwTraceItem{align-items:flex-start;flex-direction:column}.jwTraceActions{align-self:flex-end}}
-</style></head>
+</style>
+<style id="jw-v18-style">
+.jwAnchorOverlay{position:absolute;inset:0;z-index:8;pointer-events:none}
+.jwAnchorOverlay .jwAnchor{position:absolute;left:clamp(23px,var(--anchor-x),calc(100% - 23px));top:clamp(23px,var(--anchor-y),calc(100% - 23px));transform:translate(-50%,-50%);width:44px;min-width:44px;height:44px;min-height:44px;padding:0!important;display:grid;place-items:center;border:2px solid #f7eedc!important;border-radius:50%!important;background:#1d303ad9!important;color:white!important;font:bold 17px/1 system-ui;box-shadow:0 0 0 2px #29313966;pointer-events:auto;touch-action:manipulation}
+.jwAnchorOverlay .jwAnchor.jwFocus{outline:0!important;box-shadow:0 0 0 3px #e6c58ba8!important;animation:none!important}.jwAnchorOverlay .jwAnchor.found{background:#276b59!important;border-color:#d8f8d8!important}
+.jwAnchorOverlay .jwAnchor:disabled{opacity:.28;pointer-events:none}
+.jwFilmWatch{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0}.jwFilmWatch small{opacity:.8}
+.jwMediaViewer{display:grid;gap:10px;max-width:min(760px,100%);margin-inline:auto}.jwMediaViewer video{display:block;width:100%;max-height:min(55dvh,520px);aspect-ratio:16/9;object-fit:contain;border-radius:10px;background:#151a20}.jwMediaViewer p{margin:0;font-size:13px;line-height:1.5}.jwMediaViewer button{min-height:44px}
+@media(max-height:460px) and (orientation:landscape){.jwMediaViewer video{max-height:45dvh}.jwMediaViewer{gap:6px}}
+/* The shell already reserves cutout and home-indicator space; avoid applying it twice to the cover. */
+html[data-jw-layout="mobile-landscape"] .jwAnchorOverlay .jwAnchor{background:transparent!important;border:0!important;box-shadow:none!important;isolation:isolate;font-size:15px!important}
+html[data-jw-layout="mobile-landscape"] .jwAnchorOverlay .jwAnchor::before{content:""!important;display:block!important;position:absolute!important;inset:8px!important;border-radius:50%!important;background:#20323cde!important;border:2px solid #f7eedc!important;box-shadow:0 0 0 1px #28333b8c!important;z-index:-1!important}
+html[data-jw-layout="mobile-landscape"] .jwAnchorOverlay .jwAnchor.found::before{background:#286b59!important;border-color:#d8f8d8!important}
+html[data-jw-layout="mobile-landscape"] .jwAnchorOverlay .jwAnchor.jwFocus{box-shadow:none!important}
+html[data-jw-layout="mobile-landscape"] .jwAnchorOverlay .jwAnchor.jwFocus::before{box-shadow:0 0 0 2px #e6c58ba8!important}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu{padding-inline:clamp(10px,2vw,18px)!important;box-sizing:border-box}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu .front-copy{width:min(100%,510px)!important;max-width:100%!important;min-width:0}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu .front-copy :is(.front-actions,.front-synopsis,.jw-English,#frontTitle){max-width:100%}
+html[data-jw-layout="mobile-landscape"] #frontGate #frontMenu .front-actions button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #jwBrief article{box-sizing:border-box;max-width:100%;min-width:0}
+html[data-jw-layout="mobile-landscape"][data-jw-keyboard] body.jwCompact #jwObjective #jwGoalHint{display:none}
+html[data-jw-layout="mobile-landscape"][data-jw-keyboard] body.jwCompact #jwFeedback{display:none!important}
+
+</style>
+</head>
 <body>
 <header id="jwObjective" hidden aria-label="当前调查目标">
  <div class="jw-goal-top"><button id="jwTools" type="button" aria-label="调查工具与目标">☰</button><button id="jwGoalTitle" type="button" aria-label="定位当前调查操作"></button><button type="button" id="deskLocate" hidden>定位操作</button><span id="jwCount"></span><button id="jwMute" type="button" aria-pressed="false">声音：开</button></div>
@@ -2430,12 +2454,15 @@ const endingNames=['真相抵达','一个人的战斗','无人知晓的止损','
 const key='btl-devices-4';
 const $=id=>document.getElementById(id);
 const screenRoot=$('screen'),modal=$('modal');
-const fresh=()=>({n:1,max:1,name:'值班编辑',x:51,y:50,size:72,track:[],frame:1,plays:0,mark:60,water:119,clock:0,offset:0,sec:8,opacity:0,photo:120,old:[],placed:[],headline:0,visited:{},start:0,end:8,seenEnds:[],jwPairs:{},jwPairHints:{}});
+const fresh=()=>({n:1,max:1,name:'值班编辑',x:51,y:50,size:72,track:[],frame:1,plays:0,mark:60,water:119,clock:0,offset:0,sec:8,opacity:0,photo:120,old:[],placed:[],headline:0,visited:{},start:0,end:8,seenEnds:[],jwPairs:{},jwPairHints:{},jwAnchors:[]});
 let s=fresh(),persistent=true,timer,animation;
 let frontActive=false,frontHasSave=false;
 try{const stored=JSON.parse(localStorage.getItem(key)||'null');if(stored&&typeof stored==='object'&&Number.isInteger(stored.n)&&stored.n>=1&&stored.n<=23&&Number.isInteger(stored.max)&&stored.max>=stored.n&&stored.max<=23){frontHasSave=true;Object.assign(s,stored)}}catch{persistent=false}
 // BUG-006: Recover only the erroneous reply stored by the former close action.
 if(s.out==='关闭窗口')delete s.out;
+// V17 已核查的旧存档保留有效背景记录；新周目需要实际选点。
+s.jwAnchors=Array.isArray(s.jwAnchors)?[...new Set(s.jwAnchors.filter(i=>Number.isInteger(i)&&i>=0&&i<3))]:[];
+if(s.bg&&s.jwAnchors.length<2)s.jwAnchors=[0,2];
 // Keep older saves, while recovering malformed collections and invalid indices.
 for(const k of ['track','placed','old','seenEnds'])if(!Array.isArray(s[k]))s[k]=[];
 s.placed=[...new Set(s.placed.filter(i=>Number.isInteger(i)&&i>=0&&i<5&&s['f'+i]))];
@@ -2497,8 +2524,65 @@ const panel=(title,body)=>'<section class="panel'+(body.includes('class="line ')
 const details=(title,html)=>'<details><summary>'+title+'</summary>'+html+'</details>';
 const stillNames={P01:'私人相册 · 补光灯合影',P02:'私人共享截帧 · 发梢与白扣',P03:'网传餐厅合照',P04:'摄影社活动原照',P05:'黄色器材袋标签 LY-07',P06:'新一周校园活动投稿'};
 const stillImage=id=>'<span class="story-still still-'+id+'" role="img" aria-label="'+stillNames[id]+'"></span>';
-const slot=(id,extra='',short=false)=>'<div class="slot '+(short?'small':'')+(stillNames[id]?' has-still':'')+'">'+(stillNames[id]?stillImage(id):'<span>需视频 · '+id+'</span>')+extra+'</div>';
-const film=(title,id,extra='',controls='')=>'<div class="film"><div class="spread"><span>'+title+'</span><code>'+id+'</code></div>'+slot(id,extra)+controls+'</div>';
+const slot=(id,extra='',short=false)=>'<div class="slot '+(short?'small':'')+(stillNames[id]?' has-still':'')+'">'+(stillNames[id]?stillImage(id):'<span>'+ (jwVideoReady(id)?'影像记录 · '+id:'静态核查 · '+id)+'</span>')+extra+'</div>';
+// Only explicitly configured media are offered; a missing file never blocks the storyline.
+const jwVideoFiles=Object.create(null);
+for(const [id,entry] of Object.entries(window.JW_VIDEO_ASSETS||{})){
+ if(!/^V(?:0[1-9]|1[0-7])$/.test(id)||!entry||typeof entry!=='object')continue;
+ if(typeof entry.src!=='string'||!/^assets\/video\/[A-Za-z0-9_.-]+\.(mp4|webm)$/i.test(entry.src)||entry.src.includes('..'))continue;
+ const poster=typeof entry.poster==='string'&&/^assets\/poster\/[A-Za-z0-9_.-]+\.(webp|png|jpg|jpeg)$/i.test(entry.poster)&&!entry.poster.includes('..')?entry.poster:'';
+ jwVideoFiles[id]={src:entry.src,poster};
+}
+let jwMediaActive=null,jwMediaPrevious=null;
+const jwVideoReady=id=>!!jwVideoFiles[id];
+const jwFilmWatch=id=>jwVideoReady(id)?'<div class="jwFilmWatch">'+button('▶ 查看原片','watch:'+id,'compact')+'<small>点开后才加载视频</small></div>':'';
+const film=(title,id,extra='',controls='')=>'<div class="film"><div class="spread"><span>'+title+'</span><code>'+id+'</code></div>'+slot(id,extra)+jwFilmWatch(id)+controls+'</div>';
+function jwMediaRelease(){
+ const active=jwMediaActive;if(!active)return;jwMediaActive=null;
+ active.v.pause();active.v.removeAttribute('src');active.v.removeAttribute('poster');active.v.load();active.v.remove();
+ jwAudioLevel(jwMusicBus,jwAudioPrefs.music);
+}
+function jwMediaSeekField(id){
+ if(id==='V01'&&s.n===6)return 'water';
+ if(id==='V01'&&s.n===14&&s.tab)return 'photo';
+ if(id==='V07'&&s.n===14&&!s.tab)return 'sec';
+ return '';
+}
+function jwOpenMedia(id){
+ const config=jwVideoFiles[id],entry=assets.find(x=>x[0]===id);
+ if(!config||!entry)return;
+ // A video can only be opened from a currently rendered film button.
+ const scope=modal.open?modal:mobileRoot();
+ if(!scope||!Array.from(scope.querySelectorAll('[data-action="watch:'+id+'"]')).some(b=>b.getClientRects().length))return;
+ jwMediaPrevious=modal.open?{title:$('caption').textContent,html:$('contents').innerHTML}:null;
+ const parent=jwMediaPrevious;
+ popup(entry[1]+' · '+id,'<div class="jwMediaViewer"><div id="jwMediaMount"></div><p id="jwMediaStatus" role="status">正在准备影像，若加载失败可继续用现有文字及示意图核查。</p>'+row((jwMediaSeekField(id)?button('使用当前时间定位','mediaUse','primary'):'')+button(parent?'返回记录':'返回核查','mediaBack'))+'</div>');
+ jwMediaPrevious=parent;
+ const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='none';v.muted=jwMuted;v.setAttribute('aria-label',entry[1]+' 视频');
+ if(config.poster)v.poster=config.poster;
+ $('jwMediaMount').append(v);const active={id,v};jwMediaActive=active;
+ const status=t=>{if(jwMediaActive===active&&$('jwMediaStatus'))$('jwMediaStatus').textContent=t};
+ const restore=()=>{if(jwMediaActive===active)jwAudioLevel(jwMusicBus,jwAudioPrefs.music)};
+ v.addEventListener('playing',()=>{if(jwMediaActive===active){status('播放中，可拖动进度条。');jwAudioLevel(jwMusicBus,jwAudioPrefs.music*.22)}});
+ v.addEventListener('pause',restore);v.addEventListener('ended',restore);
+ v.addEventListener('waiting',()=>status('影像缓冲中，可随时返回继续核查。'));
+ v.addEventListener('error',()=>{restore();status('影像暂时无法加载。返回后仍可依据文字、截图和示意图完成核查。')});
+ v.addEventListener('loadedmetadata',()=>{if(jwMediaActive!==active)return;const field=jwMediaSeekField(id),value=field==='sec'?s.sec:field?s[field]/10:0;if(field&&Number.isFinite(v.duration)&&value<v.duration)try{v.currentTime=value}catch{};status('影像已就绪。可播放、暂停或拖动进度条。')},{once:true});
+ v.src=config.src;
+ v.play().catch(()=>{if(!v.error)status('点击播放器中的播放键观看；也可直接返回核查。')});
+}
+function jwMediaBack(){
+ const prev=jwMediaPrevious;jwMediaPrevious=null;jwMediaRelease();
+ if(prev)popup(prev.title,prev.html);else modal.close();
+}
+function jwMediaUse(){
+ const active=jwMediaActive,field=active&&jwMediaSeekField(active.id);
+ if(!field||active.v.readyState<1||!Number.isFinite(active.v.currentTime))return flashWithinModal('影像尚未就绪，请先等待或返回。');
+ const value=field==='sec'?Math.round(active.v.currentTime):Math.round(active.v.currentTime*10);
+ const limits=field==='sec'?[0,19]:field==='water'?[110,140]:[110,140];
+ if(value<limits[0]||value>limits[1])return flashWithinModal('这个时间不在当前核查片段内，请调整到相关画面。');
+ s[field]=value;jwMediaPrevious=null;jwMediaRelease();modal.close();render(true);flash('已定位到当前时间，仍需自行核查并保存线索。');
+}
 function advanceBlock(n=s.n){
  const answered=k=>replySent(k)||!!s.deferred?.[k];
  switch(n){
@@ -2544,11 +2628,11 @@ function read(a,b=a){
  return i>0&&i<15&&t.slice(i+1).trim()?line(t.slice(0,i),t.slice(i+1)):'<p class="read'+([475,654,753,1169,1184].some(j=>lines[j]===t)?' story-turn':'')+'">'+esc(t)+'</p>'
  }).join('')
 }
-function popup(title,html){modal.classList.remove('jwChoiceSheet','jwLightbox');$('caption').textContent=title;$('contents').innerHTML=html;if(!modal.open){modal.showModal();animateScene(modal)}modal.scrollTop=0;$('contents').scrollTop=0;refreshFeedback()}
+function popup(title,html){jwMediaRelease();modal.classList.remove('jwChoiceSheet','jwLightbox');$('caption').textContent=title;$('contents').innerHTML=html;if(!modal.open){modal.showModal();animateScene(modal)}modal.scrollTop=0;$('contents').scrollTop=0;refreshFeedback()}
 function chapter(n){return [4,9,13,17,21].filter(a=>n>=a).length}
 function assetsMenu(){
- return small('共 '+assets.length+' 项。相同编号复用同一份素材。P01–P06 已嵌入毛毡剧情图；V01–V17 视频待补齐，文字记录可独立试玩。')+
- assets.map(([id,title,scenes,desc])=>'<div class="indexrow"><code>'+id+'</code><strong>'+title+'</strong>　'+(id[0]==='V'?'视频待补':'图片已嵌入')+'<br>'+small('第 '+scenes+' 场　·　'+desc)+'</div>').join('')
+ return small('共 '+assets.length+' 项。相同编号复用同一份素材。图片已嵌入；视频已接入 '+Object.keys(jwVideoFiles).length+'/17 项，未接入时仍可通过文字和示意图试玩。')+
+ assets.map(([id,title,scenes,desc])=>'<div class="indexrow"><code>'+id+'</code><strong>'+title+'</strong>　'+(id[0]==='V'?(jwVideoReady(id)?'视频已配置':'视频待补'):'图片已嵌入')+'<br>'+small('第 '+scenes+' 场　·　'+desc)+'</div>').join('')
 }
 
 const facts=['试听会主持','纸袋交接','餐厅合照','推荐名单','当班记录'];
@@ -2678,7 +2762,7 @@ function jwSearchRecords(){
 }
 function jwSearchMarkup(){
  const rows=jwSearchRecords();
- return '<div class="jwRecordSearch">'+small('仅检索本周目已访问且仍可调取的资料。视频条目返回对应核查场景，正式影像待素材接入。')+'<input type="search" data-jw-global-search aria-label="跨账号关键词搜索" placeholder="搜索人名、白扣、视频、校报…"><p data-jw-search-count role="status">'+rows.length+' 项资料</p><div class="jwRecordRows">'+rows.map(r=>'<button data-action="'+r.cmd+'" data-jw-search-text="'+esc(r.kind+' '+r.title+' '+r.words).replaceAll('"','&quot;')+'"><span>'+esc(r.title)+'</span><small>'+esc(r.kind)+'</small></button>').join('')+'</div>'+row(button('返回核查夹','book','compact'))+'</div>';
+ return '<div class="jwRecordSearch">'+small('仅检索本周目已访问且仍可调取的资料。视频条目返回对应核查场景；已配置的原片可按需播放。')+'<input type="search" data-jw-global-search aria-label="跨账号关键词搜索" placeholder="搜索人名、白扣、视频、校报…"><p data-jw-search-count role="status">'+rows.length+' 项资料</p><div class="jwRecordRows">'+rows.map(r=>'<button data-action="'+r.cmd+'" data-jw-search-text="'+esc(r.kind+' '+r.title+' '+r.words).replaceAll('"','&quot;')+'"><span>'+esc(r.title)+'</span><small>'+esc(r.kind)+'</small></button>').join('')+'</div>'+row(button('返回核查夹','book','compact'))+'</div>';
 }
 function jwEditorialImpact(){
  const items=[
@@ -2796,7 +2880,7 @@ function scene(n){
  case 8:return grid(panel('私人共享副本',(s.fixed?small('相册共享已关闭。'):leakMark())+(s.sent===undefined?range('mark','水平移动红圈，标记要核对的细节',0,83,s.mark??60):'')+small('原图仅限内部核查。')),
  panel('排版工作群',read(347)+(s.sent!==undefined?note(['已发文字摘要。','原图已发往工作群。','吴晴怜确认了去名局部预览。'][s.sent]):pick('send',['保留原图，只发文字摘要','把标记后的整张截图发进工作群','申请只发衣服与发梢的局部'])+(s.send===1?'<p class="warn">原图未获转发许可。</p>':s.send===2?line('吴晴怜','只圈衣服和发梢，别圈脸，也别附名字。我要先看预览。')+small('待确认预览　仅衣服与发梢，已隐去姓名。'):'')+button(s.send===2?'请她核对后发送局部':'确认发送','send','primary',s.send===undefined))))
  case 9:return grid(film('周诗苒　/　创作者中心','V05')+panel('作品数据',pick('video',['第 13 条　早茶　·　39 次','第 86 条　丝巾　·　703 次','第 87 条　水上乐园　·　4,862,071 次'])),
- panel('共享记录',s.video===0?slot('V16')+read(382,386):s.video===1?slot('V17')+'《给妈妈买了她舍不得的丝巾》':s.video===2?slot('V01')+read(389,399)+button(s.pin?'已保存置顶记录':'保存置顶记录','set:pin'):small('打开任意一条作品，查看记录。')))
+ panel('共享记录',s.video===0?slot('V16')+jwFilmWatch('V16')+read(382,386):s.video===1?slot('V17')+jwFilmWatch('V17')+'《给妈妈买了她舍不得的丝巾》':s.video===2?slot('V01')+jwFilmWatch('V01')+read(389,399)+button(s.pin?'已保存置顶记录':'保存置顶记录','set:pin'):small('打开任意一条作品，查看记录。')))
  case 10:return grid(film('星潮传媒　/　来电','V05')+panel('本轮合作意向',read(412,416)+read(419,422)),offerPanel())
  case 11:return grid(film('星期五夜　/　通话记录','V06')+panel('版本 D　·　导出完成',read(444,460)),panel('通话后半段',read(463,468)+button(s.request?'已记录删除请求':'标记晴怜的删除请求','set:request'))+panel('阿捷',read(471,475)))
  case 12:return grid(film('创作者后台　/　可见范围','V05','',controls('clock','查看 03:39 至 03:51 的操作',0,12,s.clock))+button('记下当前时间','logtime'),
@@ -2834,12 +2918,20 @@ function hostCase(){
  panel('林渔　/　木头鱼',(s.hostHint?note('已保存完整评论　“我是说主持。麻烦别给我配图。”'):'')+(s.aligned?line('林渔','我就是换下来的那个人。你们能别把我的病写进去吗？')+button('拿这段对话询问当日安排','set:roster'):small('先还原她被截掉的上下文。')))+
  (s.roster?panel('两份岗位表','<table class="evidence-table"><caption>试听会当日安排</caption><thead><tr><th>岗位</th><th>初版</th><th>终版</th></tr></thead><tbody><tr><th>主持</th><td>林渔</td><td class="changed-cell">吴晴怜</td></tr><tr><th>设备</th><td>梁松</td><td>梁松</td></tr></tbody></table>'+pick('host',['临时代班主持','获得评审资格','无法确定'])+button('记录结论','host')+(s.f0?'<div data-feedback-key="f0">'+note('已核实代班。公开稿使用去名岗位表。')+'</div>':'')):''))
 }
+const jwAnchorLabels=['吊灯','左侧椅背','红色桌卡','中间人物'];
+const jwAnchorPositions=[[36,12],[8,52],[88,84],[52,65]];
+function jwAnchorMarkup(){
+ return '<div class="jwAnchorOverlay" aria-label="图像观察点">'+jwAnchorPositions.map(([x,y],i)=>'<button class="jwAnchor '+(s.jwAnchors.includes(i)?'found':'')+'" data-action="anchor:'+i+'" aria-label="观察点 '+(i+1)+'" aria-pressed="'+s.jwAnchors.includes(i)+'" style="--anchor-x:'+x+'%;--anchor-y:'+y+'%">'+(s.jwAnchors.includes(i)?'✓':i+1)+'</button>').join('')+'</div>';
+}
+function jwAnchorStatus(){
+ return s.bg?'背景参照已确认：'+s.jwAnchors.map(i=>jwAnchorLabels[i]).join('、'):'已找到 '+s.jwAnchors.length+' 处 · 至少需 2 处'+(s.jwAnchors.length?'：'+s.jwAnchors.map(i=>jwAnchorLabels[i]).join('、'):'。');
+}
 function verifyCase(){
  const corridor=film('走廊连续录像　/　网帖截取 05–11 秒','V07',evidenceDiagram('corridor'),controls('sec','拖动查找交接前后的关键画面',0,19,s.sec))+
  row(button('截取当前记录','still'))+
  panel('已截取的记录',recordingDetails());
  const log=panel('器材室　/　当日借还簿',(s.tag?slot('P05'):'')+pick('match',['LY-17　摄影灯　借出','LY-07　录音设备、存储卡、资料、借展公交卡　归还','LY-70　三脚架　归还'])+button('比对登记与交接','verify','primary')+(s.f1?'<div data-feedback-key="f1">'+note('两段记录与 LY-07 对应。可引用文字登记和标签局部。')+'</div>'+read(569,570):''));
- const compare=panel('餐厅合照　/　来源比对','<div class="layers evidence-layers">'+restaurantLayer(false)+'<div id="overlay" class="overlay">'+restaurantLayer(true)+'</div></div>'+small('滑动透明度，观察灯、椅背、红卡和人物轮廓差异。')+range('opacity','摄影社原照透明度',0,100,s.opacity)+'<p id="similar" class="note"></p>'+button(s.bg?'已标记背景':'标记背景参照点','background'))+
+ const compare=panel('餐厅合照　/　来源比对','<div class="layers evidence-layers">'+restaurantLayer(false)+'<div id="overlay" class="overlay">'+restaurantLayer(true)+'</div>'+jwAnchorMarkup()+'</div>'+small('将原照透明度调为 35%–65%，点选至少两处两张照片中都保持一致的背景参照。人物不属于背景。')+range('opacity','摄影社原照透明度',0,100,s.opacity)+'<p id="similar" class="note"></p>'+'<p id="jwAnchorStatus" class="note" role="status">'+jwAnchorStatus()+'</p>'+button(s.bg?'✓ 已确认背景':'确认背景参照','background',s.bg?'on':''))+
  film('原视频　/　逐帧查找发梢','V01',evidenceDiagram('water-detail'),controls('photo','找出与网传图水滴位置一致的时刻',110,140,s.photo)+button(sym('search')+' 放大比对','zoomEvidence','jwZoom'));
  const compareLog=panel('局部观察记录',note('网传图中，三滴水停在发梢，最低的一滴刚要落下，右下角有一颗白扣。')+(s.drop?button(s.photo===124?'✓ 已定位水滴帧':'调入已保存的水滴帧','useFrame',s.photo===124?'on':'',s.photo===124):'')+pick('deduce',['合照人物区域有改动，制作者未知','能确定是周诗苒加工了照片','走廊视频也是合成的'])+button('核对两处局部','photoCheck','primary')+(s.f2?'<div data-feedback-key="f2">'+note('已获得原始背景和发梢比对记录。')+'</div>'+read(581,582):''));
  return row(button((s.f1?'✓ ':'')+'走廊录像','pick:tab:0',!s.tab?'on':'')+button((s.f2?'✓ ':'')+'合照比对','pick:tab:1',s.tab?'on':''))+'<br>'+ (s.tab?grid(compare,compareLog):grid(corridor,log))
@@ -2934,7 +3026,10 @@ function sync(){
  if($('record'))$('record').textContent=record
  if($('similar')){
  $('overlay').style.opacity=s.opacity/100;
- $('similar').textContent='原照 '+s.opacity+'% · '+(s.bg?'背景已标记':s.opacity<35||s.opacity>65?'调到 35% – 65% 可同时观察两层。':'两层均可见，可标记背景。')
+ const usable=s.opacity>=35&&s.opacity<=65;
+ $('similar').textContent='原照 '+s.opacity+'% · '+(s.bg?'背景已标记':!usable?'调到 35% – 65% 可同时观察两层。':'两层均可见，点选背景观察点。');
+ document.querySelectorAll('.jwAnchor').forEach(b=>{b.disabled=!usable;b.classList.toggle('inactive',!usable)});
+ if($('jwAnchorStatus'))$('jwAnchorStatus').textContent=jwAnchorStatus();
  }
  if($('snippet')){$('snippet').style.transform='translateY('+alignmentDelta()+'px)';$('alignHint').textContent=alignmentHint();$('alignTarget').classList.toggle('aligned',alignmentDelta()===0)}
  if($('selection'))$('selection').textContent='当前选段　'+s.start+' – '+s.end+' 秒';
@@ -3155,7 +3250,7 @@ function videoApp(k){
  '<div class="vtools">'+tap(k,'sheet:works',face(1,'','周诗苒'),'','作者作品')+tap(k,'flag:heart'+i,sym('heart')+(c.likes+Number(liked)),liked?'activeFlag':'','点赞')+tap(k,'sheet:comments',sym('msg')+c.num,'','评论')+tap(k,'flag:fav'+i,sym('save')+(c.stars+Number(fav)),fav?'activeFlag':'','收藏')+tap(k,'sheet:share',sym('share')+'取证')+'</div>'+
  '<div class="caption">'+(i===0?tap(k,'water','第 12 秒 · 现场记录'):'')+'<b>@周周不想早八</b>'+c.title+'<br>#'+c.tag+'</div>'+
  '<div class="seek"><div class="split"><span id="vtime'+k+'">'+mmss(t)+' / '+mmss(c.length)+'</span>'+tap(k,'move:1','上滑切换 · '+(i+1)+'/3')+'</div><input aria-label="视频时间轴" data-seek="'+k+'" id="seek'+k+'" type="range" min="0" max="'+c.length+'" step=".1" value="'+t+'"></div></div>'+
- '<div class="vbar">'+tap(k,'move:-1','上一条')+tap(k,'sheet:favorites','收藏')+tap(k,'sheet:share',sym('folder'),'store','存入核查夹')+tap(k,'open:chat','消息')+tap(k,'sheet:works','作者')+'</div>'+clipPanel(k)
+ '<div class="vbar">'+tap(k,'move:-1','上一条')+tap(k,'sheet:favorites','收藏')+tap(k,'sheet:share',sym('folder'),'store','存入核查夹')+tap(k,'open:chat','消息')+tap(k,'sheet:works','作者')+(jwVideoReady(c.id)?button('原片','watch:'+c.id,'compact'):'')+'</div>'+clipPanel(k)
 }
 function nativeApp(k,p){
  const html=p==='videos'?videoApp(k):skin(p)==='communityphone'?feedApp(k,p):onTab(p,chatTabs)?chatIndex(k,p):conversation(k,p);
@@ -3661,6 +3756,7 @@ function auxiliary(name){
  refreshAuxiliary(record,wasOpen);showWindow(name);drawDesktop();refreshFeedback();
 }
 function render(keep=false){
+ jwMediaRelease();jwMediaPrevious=null;
  jwMusicSync();
  const n=s.n,scroll=keep?screenRoot.scrollTop:0,dutyScroll=keep?screenRoot.querySelector('.jwDutyMessages')?.scrollTop:0;
  cancelAnimationFrame(animation);
@@ -3941,13 +4037,16 @@ function performAction(a){
  if(s.printed&&(
   (op==='pick'&&!((s.n===22&&k==='defense')||(s.n===23&&k==='newPost')))||
   (op==='set'&&!(s.n===23&&['expand','again'].includes(k)))||
-  ['toggle','early','capture','send','logtime','align','host','still','verify','background','useFrame','photoCheck','reply','reserve','listCheck','select','place','review','approve','fillTag','public','offline'].includes(op)
+  ['toggle','early','capture','send','logtime','align','host','still','verify','anchor','background','useFrame','photoCheck','reply','reserve','listCheck','select','place','review','approve','fillTag','public','offline'].includes(op)
  ))return flash('刊发稿已归档，不能再修改本轮核查或报道。');
  switch(op){
  case 'close':return modal.close();
  case 'menu':return auxiliary('progress');
  case 'aliasEdit':return popup('今晚的署名','<input type="text" id="alias" maxlength="12" aria-label="虚构署名" value="'+esc(s.name)+'">'+small('只在这次故事里使用。23:30 截稿。')+button('确认','aliasDone','primary'));
  case 'aliasDone':modal.close();return render(true);
+ case 'watch':return jwOpenMedia(k);
+ case 'mediaBack':return jwMediaBack();
+ case 'mediaUse':return jwMediaUse();
  case 'openV02':return popup('校园媒体中心 · V02',film('校园媒体中心','V02')+button('关闭','close','primary'));
  case 'zoomEvidence':{const media=mobileRoot()?.querySelector(s.n===14&&s.tab?'.evidence-layers':'.evidence-diagram');if(media)inspectMobile(media);return}
  case 'fillTag':if(s.n!==14||!s.tag)return; s.match=1;break;
@@ -4002,7 +4101,7 @@ function performAction(a){
  (s.size>76?note('移动端采用居中方图，边缘将被进一步裁去。'):note('采用当前选区。'))+read(90,94)+row(button('重新裁切','close')+button('查看历史发布','start','primary'))));
  case 'start':if(s.n!==1||!modal.open)return;remember();s.max=2;return go(2);
  case 'early':if(s.n!==3||s.early!==undefined||![0,1,2].includes(s.proposal))return;s.early=s.proposal;s.rush=s.proposal===2;break;
- case 'capture':if(s.water!==124)return flash('再看一下最低处的水滴，试试逐帧调整。');s.drop=true;flash('已保存水滴帧，电脑核查时可调取。');break;
+ case 'capture':if(s.n!==6)return;if(s.water!==124)return flash('再看一下最低处的水滴，试试逐帧调整。');s.drop=true;flash('已保存水滴帧，电脑核查时可调取。');break;
  case 'public':s.plays++;s.online=true;break;
  case 'offline':s.online=false;break;
  case 'send':if(s.n!==8||s.sent!==undefined||![0,1,2].includes(s.send))return;s.sent=s.send;s.leak=s.send===1;s.mark=s.mark??60;break;
@@ -4010,6 +4109,7 @@ function performAction(a){
  case 'align':if(alignmentDelta()!==0)return flash(alignmentHint());s.offset=60;s.aligned=true;break;
  case 'host':if(!s.aligned||!s.roster)return flash('先恢复原对话并调取两份岗位表。');if(s.host!==0)return flash('请比较岗位表的栏目和发生变化的人名。');s.f0=true;break;
  case 'still':
+ if(s.n!==14||s.tab)return;
  if(s.sec>=2&&s.sec<5){s.tag=true;s.tagAt=s.sec;}
  else if(s.sec>=14){s.handoff=true;s.handoffAt=s.sec;}
  else return flash('这段无法确认纸袋内容，试试查看交接前后。');
@@ -4023,10 +4123,18 @@ function performAction(a){
  if(!s.tag||!s.handoff)return flash('还需要标签特写与器材室接收记录。');
  if(s.match!==1){revokeCorridorVerification();render(true);return flash('请再比对标签编号和借还状态。')}
  s.f1=true;break;
- case 'background':if(s.opacity<35||s.opacity>65)return flash('让两张照片同时可见，再观察背景。');s.bg=true;break;
- case 'useFrame':s.photo=124;break;
+ case 'anchor':{
+ if(s.n!==14||!s.tab||i<0||i>3||!Number.isInteger(i)||s.opacity<35||s.opacity>65)return;
+ if(i===3)return flash('中心人物的衣物与发梢不同，不属于稳定背景。');
+ const found=s.jwAnchors.includes(i);
+ s.jwAnchors=found?s.jwAnchors.filter(j=>i!==j):[...s.jwAnchors,i];
+ if(s.bg&&s.jwAnchors.length<2){s.bg=false;revokeFact(2)}
+ break;
+ }
+ case 'background':if(s.n!==14||!s.tab||s.opacity<35||s.opacity>65)return flash('让两张照片同时可见，再观察背景。');if(s.jwAnchors.length<2)return flash('至少需要选中两处一致背景（吊灯、椅背或桌卡）。');s.bg=true;break;
+ case 'useFrame':if(s.n!==14||!s.tab||!s.drop)return;s.photo=124;break;
  case 'photoCheck':
- if(!s.bg||s.photo!==124){revokeFact(2);render(true);return flash(s.bg?'水滴位置不符，请调入已存帧或逐帧查找。':'先让两层同时可见，标记背景参照。')}
+ if(!s.bg||s.photo!==124){revokeFact(2);render(true);return flash(s.bg?'水滴位置不符，请调入已存帧或逐帧查找。':'先让两层同时可见，并确认两处背景参照。')}
  if(s.deduce!==0){revokeFact(2);render(true);return flash('这些局部只能证明人物区域发生过变化。');}
  s.f2=true;break;
  case 'reply':if(i===3)return desktopAction('window','work','2');s.out=reportReplies()[i];if([1,2].includes(i))s.fragment=s.out.split('，')[0];break;
@@ -4369,7 +4477,7 @@ function unlockAudio(event){
  }catch{}
 }
 function jwSetMuted(muted,event){
- jwMuted=!!muted;try{localStorage.setItem('btl-sfx-muted',jwMuted?'1':'0')}catch{}
+ jwMuted=!!muted;if(jwMediaActive)jwMediaActive.v.muted=jwMuted;try{localStorage.setItem('btl-sfx-muted',jwMuted?'1':'0')}catch{}
  updateMute();jwAudioLevel(jwMaster,jwMuted?0:1);
  if(jwMuted)jwStopMusic();else unlockAudio(event);
 }
@@ -4377,7 +4485,7 @@ function jwChangeAudioLevel(k,value){
  if(!['music','effects'].includes(k))return;
  jwAudioPrefs[k]=Math.max(0,Math.min(1,Number(value)||0));
  try{localStorage.setItem('btl-audio-mix-v1',JSON.stringify(jwAudioPrefs))}catch{}
- jwAudioLevel(k==='music'?jwMusicBus:jwSfxBus,jwAudioPrefs[k]);
+ jwAudioLevel(k==='music'?jwMusicBus:jwSfxBus,jwAudioPrefs[k]*(k==='music'&&jwMediaActive&&!jwMediaActive.v.paused ? .22 : 1));
  const out=$('jwAudioPct-'+k);if(out)out.textContent=Math.round(jwAudioPrefs[k]*100)+'%';
 }
 function jwAudioSettings(){
@@ -4394,6 +4502,7 @@ async function playSfx(kind){
  try{const src=ctx.createBufferSource();src.buffer=buffer;src.connect(jwSfxBus);src.onended=()=>{try{src.disconnect()}catch{}};src.start()}catch{}
 }
 document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&jwMediaActive)jwMediaActive.v.pause();
  if(!jwAudio)return;
  if(document.hidden){jwAudioLevel(jwMaster,0);try{jwAudio.suspend().catch(()=>{})}catch{}}
  else if(!jwMuted){unlockAudio();jwMusicSync()}
@@ -4408,7 +4517,7 @@ function reasonFor(n){
  if(n===13)return s.f0?'岗位表已归档，核实影像是否保留了上下文。':s.roster?'比较两版岗位表，选出能被记录支持的判断。':s.aligned?'原文已恢复，向林渔核对当日安排。':base;
  if(n===14){
  if(s.f1&&s.f2)return '两份影像均已核验，可处理外部媒体询问。';
- if(s.tab)return s.f2?'合照已核验，回到走廊查交接。':!s.bg?'先调透明度，让两层都清晰，再标记背景。':s.photo!==124?'背景已标记，调入保存的水滴帧比对局部。':'比对两处细节，判断现有材料能证明什么。';
+ if(s.tab)return s.f2?'合照已核验，回到走廊查交接。':!s.bg?'调透明度至 35%–65%，找出至少两处共同背景并确认。':s.photo!==124?'背景已标记，调入保存的水滴帧比对局部。':'比对两处细节，判断现有材料能证明什么。';
  return s.f1?'交接已核验，再比对餐厅合照。':!s.tag||!s.handoff?(!s.tag&&!s.handoff?'截取交接前后的画面，核对物品去向。':s.tag?'标签已收录，还需记录交接之后的去向。':'已记录去向，还需查交接前的标签。'):'对照标签编号、物品和借还状态。'
  }
  if(n===15&&s.out)return '回复已送出，核对学院与校报的两份记录。';
@@ -4497,7 +4606,7 @@ function guideTask(){
  case 12:if(!s.t0||!s.t12)return target('记录可见范围切换','logtime');break;
  case 13:if(!s.aligned)return target('对齐实线和虚线','align');if(!s.roster)return target('询问当日安排','set:roster');if(!s.f0)return s.host===undefined?target('比对两版岗位表','pick:host:',true):target('核对你的判断','host');break;
  case 14:if(!s.tab){if(!s.tag||!s.handoff)return target('查看录像并截取记录','still');if(!s.f1)return s.match===undefined?target('选择对应登记','pick:match:',true):target('比对登记与交接','verify');if(!s.f2)return target('继续比对合照','pick:tab:1')}
- else{if(!s.bg)return target('比对两张图的背景','background');if(!s.f2&&s.photo!==124&&s.drop)return target('调入水滴帧','useFrame');if(!s.f2)return s.deduce===undefined?target('判断图像变化','pick:deduce:',true):target('核对两处局部','photoCheck');if(!s.f1)return target('返回走廊录像','pick:tab:0')}break;
+ else{if(!s.bg)return s.opacity<35||s.opacity>65?target('先调透明度至 35%–65%','anchor:',true):s.jwAnchors.length<2?target('选出两处共同背景','anchor:',true):target('确认背景参照','background');if(!s.f2&&s.photo!==124&&s.drop)return target('调入水滴帧','useFrame');if(!s.f2)return s.deduce===undefined?target('判断图像变化','pick:deduce:',true):target('核对两处局部','photoCheck');if(!s.f1)return target('返回走廊录像','pick:tab:0')}break;
  case 15:if(!s.out)return target('选择回复或暂离','reply:',true);break;
  case 16:if(s.early===0&&!s.deadline)return target('回复排版员','reserve:',true);if(!s.f3)return s.column===undefined?target('比对回函和栏目记录','pick:column:',true):target('核对并归档','listCheck');break;
  case 17:if(s.summary===undefined)return target('决定怎样与诗苒沟通','pick:summary:',true);break;
@@ -4516,7 +4625,7 @@ function rememberMobileAction(a){
  if(a.startsWith('aux:')&&(topWindow()?.key==='work'||(!topWindow()&&devices[current].page==='case')))savedReading={view:lastMobileView,y:r.scrollTop};
  if(a==='resume'&&savedReading)focusMobile='restore';
  if(a==='review')focusMobile='[data-action="approve"]';
- if(a==='background'&&s.opacity>=35&&s.opacity<=65)focusMobile='[data-action="useFrame"],#photo';
+ if(a==='background'&&s.opacity>=35&&s.opacity<=65&&s.jwAnchors.length>=2)focusMobile='[data-action="useFrame"],#photo';
  if(a==='useFrame')focusMobile='[data-action="pick:deduce:0"]';
  if(a==='align')focusMobile='[data-action="set:roster"]';
  if(a==='capture'&&s.water===124)focusMobile='[data-action="pick:usage:0"]';
@@ -4736,7 +4845,7 @@ $('jwGoalTitle').onclick=()=>{
 $('jwTools').onclick=()=>popup('调查工具 · 第 '+pad(s.n)+' 场',note(esc($('jwGoalHint').textContent))+
  jwDutyStatus()+
  row((syncGuideTitle().sceneOpen?'':button(icon('back')+'回到第 '+pad(s.n)+' 场','resume','primary'))+button(icon('note')+'值班记录','aux:progress')+button(icon('folder')+'核查夹','aux:book')+button('声音设置','audioSettings')+(available()?button(icon('msg')+'吴晴怜共享空间','app:0:home')+button(icon('msg')+'周诗苒共享空间','app:1:home'):'')+(currentTask()!==s.n?button(icon('time')+'继续第 '+pad(currentTask())+' 场','mission'):'')+button(icon('back')+'重新开始','reset')));
-modal.addEventListener('close',()=>{if(!modal.open){modal.classList.remove('jwChoiceSheet','jwLightbox');$('contents').querySelector('.jwZoomPane')?.remove()}refreshFeedback()});
+modal.addEventListener('close',()=>{if(!modal.open){jwMediaRelease();jwMediaPrevious=null;modal.classList.remove('jwChoiceSheet','jwLightbox');$('contents').querySelector('.jwZoomPane')?.remove()}refreshFeedback()});
 window.addEventListener('resize',scheduleGuide);
 document.fonts?.ready.then(scheduleGuide);
 document.addEventListener('toggle',scheduleGuide,true);
