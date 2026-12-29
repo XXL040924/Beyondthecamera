@@ -539,6 +539,27 @@ body #space .slot:not(.has-still):not(:has(.evidence-diagram,.crop,img,video)):h
 body #space #path button{padding:3px 8px;flex:none;font-size:13px}
 body #space #path time{white-space:nowrap}
 body.jwCompact #space .jwRegion{overscroll-behavior:contain;scroll-padding-bottom:24px}
+</style><style>
+html[data-jw-layout=mobile-landscape] body.jwCompact {
+& #modal[open]{box-sizing:border-box!important;left:var(--jw-safe-left)!important;right:var(--jw-safe-right)!important;margin-inline:auto!important;max-width:calc(100vw - var(--jw-safe-left) - var(--jw-safe-right))!important;max-height:var(--jw-visible-h)!important}
+& #jwObjective #jwIdleNotice{white-space:normal!important;text-wrap:balance;line-height:17px!important}
+& #space .jwRegion{scroll-padding-block:8px 26px}
+& #space .evidence-layers{min-height:106px!important;max-width:100%!important}
+& #space .jwAnchorOverlay .jwAnchor{touch-action:manipulation}
+& #modal .jwSheetList button{min-height:44px!important;white-space:normal;overflow-wrap:anywhere}
+& #modal #contents{overscroll-behavior:contain;scroll-padding-block:8px 20px}
+& #space .water-detail .diagram-caption{font-size:11px;padding:2px 4px}
+}
+@media(max-width:900px) and (orientation:landscape){
+html[data-jw-layout=mobile-landscape] body.jwCompact #space :is(#screen.winbody,.phone>.appbody):has(>.jwLandscapeGrid){display:block!important;overflow-y:auto!important;overscroll-behavior:contain;scroll-padding-block:8px 20px;padding-bottom:28px!important}
+html[data-jw-layout=mobile-landscape] body.jwCompact #space .jwLandscapeGrid{height:auto!important;overflow:visible!important;min-height:0}
+}
+#modal #mark23{display:grid;grid-template-columns:minmax(0,1fr) 98px;gap:8px;align-items:center;height:100%;max-height:calc(var(--jw-visible-h) - 80px)}
+#modal #mark23 .evidence-layers{margin:auto!important;height:auto!important;min-height:110px!important;width:min(100%,calc((var(--jw-visible-h) - 90px)*1.76))!important;aspect-ratio:16/9}
+#modal #mark23 p{font-size:13px;line-height:18px;margin:0 0 8px}
+#modal #mark23 button.jwAnchor{left:clamp(23px,var(--anchor-x),100% - 23px)!important;top:clamp(23px,var(--anchor-y),100% - 23px)!important;width:44px!important;height:44px!important;transform:translate(-50%,-50%)!important;padding:0!important}
+#modal[open]:has(#mark23){width:100%!important;height:var(--jw-visible-h)!important}
+#modal[open]:has(#mark23) #contents{display:block!important;flex:1;padding:6px!important}
 </style></head>
 <body>
 <header id="jwObjective" hidden aria-label="当前调查目标">
@@ -1917,6 +1938,7 @@ limitWindow(win,left,top);record.positioned=true;
 }
 function showWindow(key,{animate=true,remember=true}={}){
 const previous=topWindow()?.key;
+if(previous&&previous!==key){const prev=windows.get(previous);prev.y23=prev.element.querySelector('.winbody')?.scrollTop||0}
 if(remember&&previous&&previous!==key){windowTrail.push(previous);if(windowTrail.length>20)windowTrail.shift()}
 for(const other of windows.values())if(other.key!==key&&!other.element.hidden){
 if(other.open)hideWindow(other.key,{animate:false});
@@ -1963,7 +1985,7 @@ function returnWindow(key){
 hideWindow(key,{close:true,animate:false});
 let previous;
 while(windowTrail.length){const next=windowTrail.pop();if(next!==key&&windows.get(next)?.open){previous=next;break}}
-if(previous){if(previous!=='work')refreshAuxiliary(windows.get(previous));showWindow(previous,{animate:false,remember:false})}
+if(previous){if(previous!=='work')refreshAuxiliary(windows.get(previous));showWindow(previous,{animate:false,remember:false});const prev=windows.get(previous);layoutGuide();prev.element.querySelector('.winbody').scrollTop=prev.y23||0}
 drawDesktop();refreshFeedback()
 }
 function toggleDockWindow(key){
@@ -2065,7 +2087,7 @@ if(!isPhone(n)||live>=0)sync();
 document.querySelectorAll('#space .grid>.stack').forEach((a,i)=>a.scrollTop=saved22[i]||0);screenRoot.scrollTop=scrollAfter?screenRoot.scrollHeight:scroll;
 scrollAfter=false;
 for(const record of windows.values())if(record.key!=='work'&&record.open&&!record.minimized)refreshAuxiliary(record);
-if(!keep)sceneFeedback();else refreshFeedback()
+if(!keep){const w=windows.get('work');if(w)w.y23=0;sceneFeedback()}else refreshFeedback()
 }
 function phones(){
 if(s.n===3&&s.early!==undefined&&!s.printed){
@@ -2280,6 +2302,8 @@ if(a.startsWith('aux:')||a.startsWith('app:')||a==='mission'||a==='resume'||a===
 if(a==='restart'){retry21='';lastMobileView='';savedReading=null;typingSeen.clear();pendingLogHighlights.clear();pendingReplies.clear()}
 const before=evidenceSnapshot(),oldN=s.n,oldState=JSON.stringify(s);
 if(narrowView())rememberMobileAction(a);
+const tabs=s.n===14&&a.startsWith('pick:tab:')&&topWindow()?.key==='work';
+if(tabs){const map=reads23.get(s)||{};map[+!!s.tab]=panes23().map(e=>e.scrollTop);reads23.set(s,map)}
 performAction(a);
 captureNewEvidence(before);refreshFeedback();
 if(s.n!==oldN){retry21="";resetIdle();if(s.n!==19||s.printed)bulletin.hidden=true;$('evidenceToast').classList.remove('show');$('flash').textContent=''}
@@ -2289,6 +2313,7 @@ else if(a==='trim'&&s.done)showSummary('下一站','本次调查已结束');
 else if(a==='align'&&s.aligned)flash('原文已恢复，接着核对当日岗位。');
 else if(a==='background'&&s.bg&&s.opacity>=35&&s.opacity<=65)flash('背景已标记，继续核对人物局部。');
 layoutGuide();
+if(tabs&&s.n===14){const pos=reads23.get(s)?.[+!!s.tab];if(!pos&&narrowView())screenRoot.scrollTop=0;if(pos){last22=null;panes23().forEach((e,i)=>e.scrollTop=pos[i]||0);last22=jwVisualTarget;restore23=jwVisualTarget}}
 if(oldState!==JSON.stringify(s)&&/^(pick:|draft:|select:|fillTag$|toggle:|deliver:|net:\d+:(?:send|draft):|reply:|early$|approve$|publish$|reserve:|send$)/.test(a)&&!/^reply:3$/.test(a))playSfx('choice');
 }
 function isChoice(target,command){
@@ -2301,7 +2326,7 @@ action(command);
 }
 
 function performAction(a){
-if(a.startsWith('net:')){
+if(a==='help23'){modal.close();help23();return}if(a.startsWith('net:')){
 const [,which,op,value,extra]=a.split(':');
 return network(Number(which),op,value,extra)
 }
@@ -2691,17 +2716,6 @@ const jwGoals=[
  ['阅读终章','查看她们后来如何生活，以及自己的选择记录。'],
  ['再次面对素材','重新考虑画幅、授权和传播，完成共同尾声。']
 ];
-const jwMilestones={
- 2:['历史操作已结束','现在进入今晚的调查，核对投诉中的具体指控。'],
- 4:['调查方向已明确','接下来查看当事人共享的资料。'],
- 9:['第一位当事人的资料已核查','接下来了解创作者一侧的记录。'],
- 13:['进入事实核查','把此前收集的材料与原始记录相互比对。'],
- 17:['进入责任调查','进一步确认传播过程与校报自身的记录。'],
- 19:['进入组稿','证据并非全都需要公开；核对当前稿件与授权范围。'],
- 20:['已完成刊发','查看本次选择带来的实际反馈。'],
- 22:['进入终章','阅读角色后续与本周目的选择记录。'],
- 23:['共同尾声','再次面对一份投稿，完成最后一次选择。']
-};
 let jwBriefTimer=0,jwSummaryTimer=0,jwAudio=null,jwMuted=false,jwLastSfx={};
 try{jwMuted=localStorage.getItem('btl-sfx-muted')==='1'}catch{}
 function updateMute(){
@@ -2943,7 +2957,7 @@ if(a.startsWith('pick:match:'))focusMobile='[data-action="verify"]';
 if(a.startsWith('pick:deduce:'))focusMobile='[data-action="photoCheck"]';
 if(a.startsWith('pick:host:'))focusMobile='[data-action="host"]';
 if(a.startsWith('pick:column:'))focusMobile='[data-action="listCheck"]';
-if(a==='pick:tab:0'||a==='pick:tab:1'){r.scrollTop=0;return}
+if(a.startsWith('pick:tab:'))return
 if(!/^(pick:|toggle:|draft:|select:|place:|set:|approve$|review$|verify$|host$|align$|still$|capture$|background$|logtime$|listCheck$|photoCheck$|send$|early$|reserve:|reply:|segment$|trim$)/.test(a))return;
 const b=Array.from(r.querySelectorAll('[data-action]')).find(el=>el.dataset.action===a);
 if(!b)return;
@@ -3019,7 +3033,7 @@ const mode=sceneOpen?mobileViewMode(s.n):'browse';
 document.body.dataset.mobileView=mode;
 document.body.dataset.mobileScene=sceneOpen?String(s.n):'';
 if(root){
-if(changed&&sceneOpen&&s.n!==4&&!savedReading)root.scrollTop=0;
+if(changed&&sceneOpen&&s.n!==4&&!savedReading&&!top?.y23)root.scrollTop=0;
 const transcript=root.classList.contains('transcript');
 if(transcript&&(changed||afterReply)){root.scrollTop=root.scrollHeight}
 if(restoreMobile?.view===view){
@@ -3073,7 +3087,7 @@ mobileOptions('本场阅读定位',links)
 
 if(n===14&&s.tab&&main==='anchor:'){
 const valid=s.opacity>=35&&s.opacity<=65;
-mobileButton('jwDo',valid?'在图中选点':'调整透明度',()=>{const target=root?.querySelector(valid?'.evidence-layers':'#opacity');mobileReveal(root,target,true);flash(valid?'找两处不随人物改变的背景，再确认参照。':'拖动滑杆，将透明度调到 35%–65%。');if(!valid)target?.focus?.({preventScroll:true})},true);
+mobileButton('jwDo',valid?'在图中选点':'调整透明度',()=>{if(valid)return mark23();const target=root?.querySelector(valid?'.evidence-layers':'#opacity');mobileReveal(root,target,true);flash(valid?'找两处不随人物改变的背景，再确认参照。':'拖动滑杆，将透明度调到 35%–65%。');if(!valid)target?.focus?.({preventScroll:true})},true);
 }else if(main!==advance&&hit){
 const short={useFrame:'调入水滴帧',segment:'定位选段',capture:'保存帧',still:'截取记录',verify:'比对登记',background:'标记背景',align:'核对原文',review:'发送校样',approve:'确认校样',early:'确认回复',photoCheck:'核对局部',listCheck:'确认归档',logtime:'记下时间',host:'记录结论',trim:'剪去选段',send:'确认共享','set:history':'查看历史','set:roster':'询问安排','set:expand':'查看原片','set:heard':'试听记录','set:asked':'询问权限','set:pin':'保存置顶','set:request':'记录请求','set:again':'再次值班','pick:tab:0':'走廊录像','pick:tab:1':'合照比对'};
 const title=guide.group?(main.startsWith('draft:')||main==='reply:'?'选择回复':main==='reserve:'?'回复排版员':main==='pick:video:'?'查看作品':'选择操作'):main.startsWith('deliver:')?'发送回复':short[main]||hit.textContent.trim();
@@ -3142,7 +3156,7 @@ const context=top?top.element:document.querySelector('.hand.chosen');
 const matches=Array.from(context?.querySelectorAll('button[data-action]')||[]).filter(b=>!b.disabled&&(guide.group?b.dataset.action.startsWith(guide.action):b.dataset.action===guide.action));
 for(const node of matches)if(node.getClientRects().length)node.classList.add('jwFocus');
 updateVisualGuide(context,sceneOpen,guide,matches);
-if(!mobile&&sceneOpen&&jwVisualTarget&&last22!==jwVisualTarget){const el=last22=jwVisualTarget;reveal22(el);requestAnimationFrame(()=>{if(el===last22&&el.isConnected)reveal22(el)})}
+if(!mobile&&sceneOpen&&jwVisualTarget&&last22!==jwVisualTarget){restore23=null;const el=last22=jwVisualTarget;reveal22(el);requestAnimationFrame(()=>{if(el===last22&&el.isConnected&&el!==restore23)reveal22(el)})}
 if(!mobile&&guide.group&&sceneOpen&&matches.length)locator.onclick=()=>{if(guide.action==='anchor:'){locateVisual();flash('把透明度调至 35%–65%，依次点两处固定背景，再点确认背景参照。')}else chooseMobile(guide,matches,context)};
 for(const node of context?.querySelectorAll('.choices button[data-action],.answers button[data-action]')||[])node.setAttribute('aria-pressed',String(node.classList.contains('on')));
 if(!mobile){
@@ -3159,7 +3173,7 @@ const media=e.target.closest('#space .slot,#space .evidence-layers');
 if(media&&!media.querySelector('[data-crop-edit]'))inspectMobile(media)
 });
 $('jwGoalTitle').onclick=locateVisual;
-$('jwTools').onclick=()=>popup('调查工具 · 第 '+pad(s.n)+' 场',note(esc($('jwGoalHint').textContent))+
+$('jwTools').onclick=()=>popup('调查工具 · 第 '+pad(s.n)+' 场',note(esc(tip23()))+button('定位下一步','help23','primary')+
 jwDutyStatus()+
 row((syncGuideTitle().sceneOpen?'':button(icon('back')+'回到第 '+pad(s.n)+' 场','resume','primary'))+button(icon('note')+'值班记录','aux:progress')+button(icon('folder')+'核查夹','aux:book')+button('声音设置','audioSettings')+(available()?button(icon('msg')+'吴晴怜共享空间','app:0:home')+button(icon('msg')+'周诗苒共享空间','app:1:home'):'')+(currentTask()!==s.n?button(icon('time')+'继续第 '+pad(currentTask())+' 场','mission'):'')+button(icon('back')+'重新开始','reset')));
 modal.addEventListener('close',()=>{if(!modal.open){jwMediaRelease();jwMediaPrevious=null;modal.classList.remove('jwChoiceSheet','jwLightbox');$('contents').querySelector('.jwZoomPane')?.remove()}refreshFeedback()});
@@ -3312,12 +3326,12 @@ if(target?.isConnected&&target.getClientRects().length){mobileReveal(mobileRoot(
 else{const fallback=[$('jwDo'),$('jwNext'),$('deskLocate')].find(el=>el?.getClientRects().length&&!el.disabled);fallback?.focus({preventScroll:true});flash(reasonFor(s.n))}
 resetIdle()
 }
-$('jwIdleNotice').onclick=locateVisual;
+$('jwIdleNotice').onclick=help23;
 setInterval(()=>{
 if(!frontActive||!$('jwBrief').hidden||modal.open||document.hidden||jwPointerHeld||Date.now()-jwRecentScroll<3000||document.activeElement?.matches('input:not([type=range]),textarea,select')||social.some(x=>x.playing)){resetIdle();return}
 if(jwPortraitLocked())return;const elapsed=Date.now()-jwIdleSince;
 document.body.classList.toggle('jwIdleGlow',elapsed>=12000);
-if(elapsed>=18000){const el=$('jwIdleNotice'),label='定位 · '+(jwVisualGuide?.text||'返回调查');if(el.textContent!==label)el.textContent=label;el.hidden=false}
+if(elapsed>=18000){const el=$('jwIdleNotice'),label='提示 · '+tip23();if(el.textContent!==label)el.textContent=label;el.hidden=false}
 },1000);
 function landscapeRegions(root,sceneOpen){
 if(!root)return;
@@ -3376,7 +3390,45 @@ el.toggleAttribute('data-press',active);el.toggleAttribute('data-late',active&&n
 el.textContent=active?(n?(!running22?'暂停 ':narrowView()?'':'截稿 ')+pad(Math.floor(n/60))+':'+pad(n%60):'催稿中'):'已到 '+s.max+'/23 · '+tally()
 }
 
-let last22;
+function mark23(){
+const source=screenRoot.querySelector('.evidence-layers');
+if(!source||modal.open||s.n!==14||!s.tab)return;
+popup('点选两处固定背景','<div id="mark23"><div><p role="status"></p><button type="button">确认背景</button></div></div>');
+const host=$('mark23'),photo=source.cloneNode(true),ok=host.querySelector('button'),msg=host.querySelector('p');
+photo.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));photo.classList.remove('jwPinned','jwGuideField');host.prepend(photo);
+const points=[...photo.querySelectorAll('.jwAnchor')];
+function show(hint){
+msg.textContent=hint||('已选 '+s.jwAnchors.length+' / 2');ok.disabled=s.jwAnchors.length<2;
+points.forEach((b,i)=>{const on=s.jwAnchors.includes(i);b.classList.toggle('found',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✓':i+1})
+}
+points.forEach((b,i)=>{b.removeAttribute('data-action');b.onclick=()=>{if(i===3)return show('人物会变化，请选背景');if(!s.jwAnchors.includes(i))action('anchor:'+i);show()}});
+ok.onclick=()=>{modal.close();action('background')};show()
+}
+let last22,restore23;
+const reads23=new WeakMap(),panes23=()=>[screenRoot,...screenRoot.querySelectorAll(':scope>.grid>.stack')];
+function tip23(){
+const {guide:g,sceneOpen}=syncGuideTitle(),a=g.action;
+if(!sceneOpen)return '点击返回调查，继续第 '+pad(s.n)+' 场';
+if(a==='anchor:')return s.opacity<35||s.opacity>65?'把原照透明度调到 35%–65%':s.jwAnchors.length?'再选一处固定背景，保留已选标记':'对照吊灯和桌面，点两处固定背景';
+if(a==='align'&&alignmentDelta())return alignmentHint().split('，')[0];
+if(a==='still'&&!s.tag)return '看录像前五秒，标签朝外时截取';
+if(a==='still'&&!s.handoff)return '回看最后五秒，截取接收画面';
+if(a==='capture'&&!s.drop)return s.water===124?'点保存这一帧':s.water>124?'往前退，找到水滴脱落前一帧':'逐帧向后看，留意中间发梢';
+if(a.startsWith('draft:'))return '先点选回复，再按发送，也可暂不回复';
+if(a==='review')return '检查标题和署名，再把校样发给晴怜';
+if(a==='logtime')return s.t0?'拖到恢复公开的时刻，再记下时间':'拖回最左端，再记下时间';
+return g.text
+}
+function help23(){
+resetIdle();layoutGuide();
+const {guide:g,sceneOpen}=syncGuideTitle();
+if(sceneOpen&&g.action==='anchor:'&&narrowView()&&s.opacity>=35&&s.opacity<=65)return mark23();if(sceneOpen&&g.group&&g.action!=='anchor:'){
+const ctx=topWindow()?.element||document.querySelector('.hand.chosen');
+const buttons=[...ctx.querySelectorAll('button[data-action]')].filter(b=>!b.disabled&&b.dataset.action.startsWith(g.action));
+if(buttons.length)return chooseMobile(g,buttons,ctx)
+}
+locateVisual();if(sceneOpen&&s.n!==1)flash(tip23())
+}
 function reveal22(el){
 if(!el)return;
 for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement){
