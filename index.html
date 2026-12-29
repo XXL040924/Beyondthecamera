@@ -569,6 +569,11 @@ html[data-jw-layout=mobile-landscape] body.jwCompact #modal:has(#frame24) .cap{d
 html[data-jw-layout=mobile-landscape] body.jwCompact #modal:has(#frame24) #caption{display:block!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
 html[data-jw-layout=mobile-landscape] body.jwCompact #modal .zoomBar19 button{min-height:44px;touch-action:manipulation}
 html[data-jw-layout=mobile-landscape] body.jwCompact #modal .zoomBar19{padding-inline:4px;gap:5px}
+</style><style>
+html[data-jw-layout=mobile-landscape] body.jwCompact #space input[type=range]{scroll-margin-block:10px;min-height:36px;max-width:100%}
+html[data-jw-layout=mobile-landscape] body.jwCompact #modal #mark23 p{overflow-wrap:anywhere;line-height:17px}
+html[data-jw-layout=mobile-landscape] body.jwCompact #modal .jwSheetList{scroll-padding-bottom:12px}
+html[data-jw-layout=mobile-landscape] body.jwCompact #modal .jwRecordSearch input[type=search]{max-width:100%;box-sizing:border-box;min-height:44px}
 </style></head>
 <body>
 <header id="jwObjective" hidden aria-label="当前调查目标">
@@ -2911,6 +2916,11 @@ function flashWithinModal(t){
 let p=$('jwModalNotice');if(!p){p=document.createElement('p');p.id='jwModalNotice';p.className='note';$('contents').prepend(p)}p.textContent=t;$('contents').scrollTop=0
 }
 let retry21='';
+function moment25(a){
+if(a==='logtime')return s.clock===0&&!s.t0?'隐藏':s.clock===12&&!s.t12?'恢复公开':'';
+if(a==='still')return !s.tag&&s.sec>=2&&s.sec<5?'标签':!s.handoff&&s.sec>=14?'接收登记':'';
+return ''
+}
 function guideTask(){
 const target=(text,action,group=false)=>({text,action,group});
 const proceed=()=>target(labels[s.n]||'继续调查','go:'+(s.n+1));
@@ -2928,9 +2938,9 @@ case 8:if(s.sent===undefined)return s.send===undefined?target('选择共享范�
 case 9:if(!s.pin&&s.video!==2)return target('查看争议作品的后台','pick:video:',true);if(!s.pin)return target('保存置顶记录','set:pin');break;
 case 10:if(!hasAnswer('offer'))return answer('offer','决定是否询问合作备选');break;
 case 11:if(!s.request)return target('记录通话中的请求','set:request');break;
-case 12:if(!s.t0||!s.t12)return target(!s.t0?'回到时间轴起点，记录隐藏':'向后拖到恢复公开，再记录一次','logtime');break;
+case 12:if(moment25('logtime'))return target('记录'+moment25('logtime')+'时刻','logtime');if(!s.t0||!s.t12)return target(!s.t0?'回到时间轴起点，记录隐藏':'向后拖到恢复公开，再记录一次','logtime');break;
 case 13:if(!s.aligned)return target('对齐实线和虚线','align');if(!s.roster)return target('询问当日安排','set:roster');if(!s.f0)return s.host===undefined||retry21==='host'?target(retry21==='host'?'对照两版岗位和姓名，重新选择':'比对两版岗位表','pick:host:',true):target('核对你的判断','host');break;
-case 14:if(!s.tab){if(!s.tag||!s.handoff)return target(!s.tag?'回看截取前，寻找袋上标签':'查看截取后，寻找接收登记','still');if(!s.f1)return s.match===undefined||retry21==='match'?target(retry21==='match'?'对照袋上编号和借还方向，重新选择':'选择对应登记','pick:match:',true):target('比对登记与交接','verify');if(!s.f2)return target('继续比对合照','pick:tab:1')}
+case 14:if(!s.tab){if(moment25('still'))return target('截取'+moment25('still')+'画面','still');if(!s.tag||!s.handoff)return target(!s.tag?'回看截取前，寻找袋上标签':'查看截取后，寻找接收登记','still');if(!s.f1)return s.match===undefined||retry21==='match'?target(retry21==='match'?'对照袋上编号和借还方向，重新选择':'选择对应登记','pick:match:',true):target('比对登记与交接','verify');if(!s.f2)return target('继续比对合照','pick:tab:1')}
 else{if(!s.bg)return s.opacity<35||s.opacity>65?target('先调透明度至 35%–65%','anchor:',true):s.jwAnchors.length<2?target('选出两处共同背景','anchor:',true):target('确认背景参照','background');if(!s.f2&&s.photo!==124&&s.drop)return target('调入水滴帧','useFrame');if(!s.f2)return s.deduce===undefined||retry21==='deduce'?target(retry21==='deduce'?'区分画面变化和制作人身份，重新选择':'判断图像变化','pick:deduce:',true):target('核对两处局部','photoCheck');if(!s.f1)return target('返回走廊录像','pick:tab:0')}break;
 case 15:if(!s.out)return target('点选即发送，也可暂离','reply:',true);break;
 case 16:if(s.early===0&&!s.deadline)return target('回复排版员','reserve:',true);if(!s.f3)return s.column===undefined||retry21==='column'?target(retry21==='column'?'对照初稿中的栏目名，重新选择':'比对回函和栏目记录','pick:column:',true):target('核对并归档','listCheck');break;
@@ -2984,7 +2994,7 @@ const pin=root.querySelector('.jwPinned');
 const inset=pin&&getComputedStyle(pin).position==='sticky'&&pin!==el&&!pin.contains(el)?Math.max(0,Math.min(r.height*.55,pin.getBoundingClientRect().bottom-r.top)):0;
 if(!center&&b.top>=r.top+inset&&b.bottom<=r.bottom-9)return;
 const delta=b.top-r.top-inset-Math.max(8,(r.height-inset-b.height)*.40);
-root.scrollTop=Math.max(0,root.scrollTop+delta)
+root.scrollTop=Math.max(0,root.scrollTop+delta);if(root.classList.contains('jwRegion')||duty)reveal22(el)
 }
 function mobileOptions(title,items){
 if(choicePending||modal.open||!items.length)return;
@@ -3003,7 +3013,7 @@ if(guide.action.startsWith('draft:')){
 const name=guide.action.split(':')[1],skip=context.querySelector('[data-action="skip:'+name+'"]');
 if(skip)options.push({label:'暂不回复',run:()=>skip.click()})
 }
-mobileOptions(s.n===2?'选择一句回复，再按发送。也可暂不回复。':s.n===15?'点选即发送，关闭可暂离':guide.text,options)
+mobileOptions(['pick:host:','pick:match:','pick:column:','pick:deduce:'].includes(guide.action)?tip23():s.n===2?'选择一句回复，再按发送。也可暂不回复。':s.n===15?'点选即发送，关闭可暂离':guide.text,options)
 }
 function inspectMobile(media){
 if(!media||modal.open||!media.matches('.evidence-diagram,.evidence-layers')&&!media.querySelector('.evidence-diagram,.restaurant-layer,.story-still,img,video,.crop'))return;
@@ -3104,6 +3114,10 @@ mobileOptions('本场阅读定位',links)
 });
 }
 
+if((main==='still'||main==='logtime')&&!moment25(main)){
+mobileButton('jwDo',main==='still'?'定位录像':'定位时间轴',()=>{const slider=root.querySelector(main==='still'?'#sec':'#clock');if(slider){mobileReveal(root,slider,true);slider.focus({preventScroll:true})}flash(tip23())},true);
+return
+}
 if(n===6&&!s.drop)mobileButton('jwContext','逐帧查看',()=>action('zoomEvidence'));
 if(n===14&&s.tab&&main==='anchor:'){
 const valid=s.opacity>=35&&s.opacity<=65;
@@ -3142,18 +3156,35 @@ header.title=detail+" · 点击定位当前操作";header.setAttribute("aria-lab
 return {sceneOpen,guide}
 }
 function jwPortraitLocked(){return frontActive&&document.documentElement.dataset.jwLayout==='mobile-portrait'}
-let jwWasPortrait=false;
+let jwWasPortrait=false,paused25=null,rotationCloses25=0;
+modal.addEventListener('close',e=>{if(rotationCloses25){rotationCloses25--;e.stopImmediatePropagation()}},true);
+function pauseView25(){
+tapTrack=gestureTrack=null;
+const root=mobileRoot(),nodes=[root,...(root?.querySelectorAll('.jwRegion,.jwDutyMessages')||[])];
+const restore=modal.open&&!jwMediaActive;
+if(restore)nodes.push(modal,$('contents'),...modal.querySelectorAll('.jwZoomPane,.jwSheetList'));
+paused25={state:s,n:s.n,restore,focus:document.activeElement,positions:nodes.filter(Boolean).map(e=>[e,e.scrollLeft,e.scrollTop])};
+if(modal.open){if(restore)rotationCloses25++;modal.close()}
+jwMediaRelease();jwMediaPrevious=null
+}
+function returnView25(){
+const a=paused25;paused25=null;
+if(!a||a.state!==s||s.n!==a.n)return;
+if(a.restore&&!modal.open){modal.showModal();if(a.focus?.matches('button')&&a.focus.isConnected)a.focus.focus({preventScroll:true})}
+const restore=()=>{if(!jwPortraitLocked()&&s===a.state&&s.n===a.n)for(const [el,x,y] of a.positions)if(el.isConnected&&el.clientHeight)el.scrollTo(x,y)};
+restore();requestAnimationFrame(restore)
+}
 function jwApplyOrientationLock(){
 if(!frontActive)return false;
 const lock=jwPortraitLocked(),briefOpen=!$('jwBrief').hidden;
 if(lock&&!jwWasPortrait){resetIdle();bulletin.hidden=true;
-if(modal.open)modal.close();jwMediaRelease();jwMediaPrevious=null;
+pauseView25();
 if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
 }
 if(lock!==jwWasPortrait){
 for(const id of ['space','dock','jwObjective'])$(id).inert=lock||briefOpen;
 $('jwPages').inert=lock;$('jwBrief').inert=lock;
-jwWasPortrait=lock;
+jwWasPortrait=lock;if(!lock)returnView25();
 }
 return lock;
 }
@@ -3321,8 +3352,8 @@ document.querySelectorAll('.jwGuideField,.jwTaskDot').forEach(x=>x.classList.rem
 let selector='';
 if(sceneOpen){
 const a=guide.action;
-if(a==='chooseFrame')selector='#frame';if(a==='capture'&&s.water!==124)selector='#water';if(a==='align'&&alignmentDelta()!==0)selector='#offset';if(a==='still')selector='#sec';if(a==='anchor:')selector=s.opacity>=35&&s.opacity<=65?'.evidence-layers':'#opacity';if(a==='logtime'&&!((s.clock===0&&!s.t0)||(s.clock===12&&!s.t12)))selector='#clock';
-if(a==='still'&&((!s.tag&&s.sec>=2&&s.sec<5)||(!s.handoff&&s.sec>=14)))selector='';if(a==='segment')selector='#selection';
+if(a==='chooseFrame')selector='#frame';if(a==='capture'&&s.water!==124)selector='#water';if(a==='align'&&alignmentDelta()!==0)selector='#offset';if(a==='still')selector='#sec';if(a==='anchor:')selector=s.opacity>=35&&s.opacity<=65?'.evidence-layers':'#opacity';if(a==='logtime')selector='#clock';
+if(moment25(a))selector='';if(a==='segment')selector='#selection';
 if(a==='photoCheck'&&s.photo!==124)selector='#photo';
 }
 const field=selector&&ctx?.querySelector(selector);
@@ -3418,10 +3449,10 @@ const host=$('mark23'),photo=source.cloneNode(true),ok=host.querySelector('butto
 photo.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));photo.classList.remove('jwPinned','jwGuideField');host.prepend(photo);
 const points=[...photo.querySelectorAll('.jwAnchor')];
 function show(hint){
-msg.textContent=hint||('已选 '+s.jwAnchors.length+' / 2');ok.disabled=s.jwAnchors.length<2;
+msg.textContent=hint||(s.jwAnchors.length>=2?'已选 '+s.jwAnchors.length+' 处，可确认':'已选 '+s.jwAnchors.length+' / 2');ok.disabled=s.jwAnchors.length<2;
 points.forEach((b,i)=>{const on=s.jwAnchors.includes(i);b.classList.toggle('found',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✓':i+1})
 }
-points.forEach((b,i)=>{b.removeAttribute('data-action');b.onclick=()=>{if(i===3)return show('人物会变化，请选背景');if(!s.jwAnchors.includes(i))action('anchor:'+i);show()}});
+points.forEach((b,i)=>{b.removeAttribute('data-action');b.onclick=()=>{if(i===3)return show('人物会变化，请选背景');if(s.jwAnchors.includes(i))return show('这处已选，标记保留');action('anchor:'+i);show()}});
 ok.onclick=()=>{modal.close();action('background')};show()
 }
 let last22,restore23;
@@ -3430,7 +3461,8 @@ function tip23(){
 const {guide:g,sceneOpen}=syncGuideTitle(),a=g.action;
 if(!sceneOpen)return '点击返回调查，继续第 '+pad(s.n)+' 场';
 if(a==='anchor:')return s.opacity<35||s.opacity>65?'把原照透明度调到 35%–65%':s.jwAnchors.length?'再选一处固定背景，保留已选标记':'对照吊灯和桌面，点两处固定背景';
-if(a==='align'&&alignmentDelta())return alignmentHint().split('，')[0];
+if(a==='align')return alignmentDelta()?alignmentHint().split('，')[0]:'两线已重合，点核对原文';
+if(moment25(a))return a==='still'?'点截取记录，保存'+moment25(a)+'画面':'点记下时间，记录'+moment25(a)+'时刻';
 if(a==='still'&&!s.tag)return '看录像前五秒，标签朝外时截取';
 if(a==='still'&&!s.handoff)return '回看最后五秒，截取接收画面';
 if(a==='capture'&&!s.drop)return s.water===124?'点保存这一帧':s.water>124?'往前退，找到水滴脱落前一帧':'逐帧向后看，留意中间发梢';
@@ -3438,6 +3470,10 @@ if(a.startsWith('draft:'))return '先点选回复，再按发送，也可暂不�
 if(a==='segment')return '点选标记区间，核对起止秒数';
 if(a==='trim')return '核对 3–5 秒后，按剪去选段';
 if(a==='placement24')return '查看处理结果，或在投稿栏重新选择';
+if(a==='pick:match:')return '看袋上编号，再核对借出和归还方向';
+if(a==='pick:column:')return '把回函中的栏目名和两份名单逐项对照';
+if(a==='pick:host:')return '核对同一时段的岗位和姓名，留意换班记录';
+if(a==='pick:deduce:')return '区分能看出的画面变化和无法确认的制图人';
 if(a==='review')return '检查标题和署名，再把校样发给晴怜';
 if(a==='logtime')return s.t0?'拖到恢复公开的时刻，再记下时间':'拖回最左端，再记下时间';
 return g.text
