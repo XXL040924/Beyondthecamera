@@ -2159,6 +2159,69 @@ body.jw-investigation #space #devices .jwAccountPane{display:flex!important;flex
  #space .jwAccountPane .social .vtools button{min-height:44px}
 }
 </style>
+<style id="jw-v2-safe-area">
+:root{--jw-safe-left:0px;--jw-safe-right:0px;--jw-safe-top:0px;--jw-safe-bottom:0px}
+html[data-jw-layout="mobile-landscape"]{--jw-safe-left:max(44px,calc(env(safe-area-inset-left,0px) + 8px));--jw-safe-right:max(44px,calc(env(safe-area-inset-right,0px) + 8px));--jw-safe-top:max(4px,env(safe-area-inset-top,0px));--jw-safe-bottom:max(7px,calc(env(safe-area-inset-bottom,0px) + 3px));background:#172638}
+html[data-jw-layout="mobile-landscape"] body{background:#172638}
+html[data-jw-layout="mobile-landscape"] #frontGate{left:var(--jw-safe-left)!important;right:var(--jw-safe-right)!important;top:var(--jw-safe-top)!important;bottom:var(--jw-safe-bottom)!important;width:auto!important;height:auto!important;max-width:none!important}
+html[data-jw-layout="mobile-landscape"] #frontGate .front-page{max-width:100%;box-sizing:border-box}
+html[data-jw-layout="mobile-landscape"] body.jwCompact{--hand-foot:calc(50px + var(--jw-safe-bottom))}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #jwObjective{left:var(--jw-safe-left);right:var(--jw-safe-right);width:auto!important;top:calc(var(--jw-vv-top,0px) + var(--jw-safe-top));padding:0 5px 1px!important;box-sizing:border-box}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #space{left:var(--jw-safe-left)!important;right:var(--jw-safe-right)!important;width:auto!important;top:calc(var(--jw-vv-top,0px) + var(--jw-safe-top) + var(--jw-goal-h));height:max(0px,calc(var(--jw-viewport-h,100dvh) - var(--jw-safe-top) - var(--jw-goal-h) - var(--hand-foot)));bottom:auto!important}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #jwPages:not([hidden]){left:var(--jw-safe-left);right:var(--jw-safe-right);width:auto!important;top:calc(var(--jw-vv-top,0px) + var(--jw-viewport-h,100dvh) - var(--hand-foot));height:50px!important;padding:3px 5px!important;gap:6px;box-sizing:border-box}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #jwPages button{min-height:44px!important;font-size:14px;line-height:1.15;max-width:none}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #jwBrief{padding:8px var(--jw-safe-right) var(--jw-safe-bottom) var(--jw-safe-left)}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #jwIdleNotice{right:calc(var(--jw-safe-right) + 6px);top:calc(var(--jw-vv-top,0px) + var(--jw-safe-top) + var(--jw-goal-h) + 5px);max-width:calc(100vw - var(--jw-safe-left) - var(--jw-safe-right) - 12px)}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #modal[open]{position:fixed!important;left:var(--jw-safe-left)!important;right:var(--jw-safe-right)!important;top:calc(var(--jw-vv-top,0px) + var(--jw-safe-top))!important;bottom:var(--jw-safe-bottom)!important;margin:auto!important;width:min(860px,calc(100vw - var(--jw-safe-left) - var(--jw-safe-right)))!important;max-width:calc(100vw - var(--jw-safe-left) - var(--jw-safe-right))!important;max-height:calc(var(--jw-viewport-h,100dvh) - var(--jw-safe-top) - var(--jw-safe-bottom) - 4px)!important;box-sizing:border-box}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #modal.jwChoiceSheet[open]{width:min(650px,calc(100vw - var(--jw-safe-left) - var(--jw-safe-right)))!important;top:auto!important;bottom:var(--jw-safe-bottom)!important;padding-bottom:0!important}
+html[data-jw-layout="mobile-landscape"] body.jwCompact #modal.jwLightbox[open]{height:calc(var(--jw-viewport-h,100dvh) - var(--jw-safe-top) - var(--jw-safe-bottom))!important;padding:0!important}
+html[data-jw-layout="mobile-landscape"] #jwObjective .jw-goal-top{min-height:44px;align-items:center;flex-wrap:nowrap!important;gap:4px}
+html[data-jw-layout="mobile-landscape"] #jwObjective #jwGoalTitle{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountHeader{min-height:44px}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountHeader .jwAccountTab{min-width:0;overflow:hidden;text-overflow:ellipsis}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountRail{width:56px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountRail button{min-width:44px!important;min-height:44px!important;flex:none}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountRail button .icon{width:24px;height:24px;--is:24px}
+html[data-jw-layout="mobile-landscape"] #space .jwContactList{width:clamp(110px,19vw,150px);flex:none}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountPane .social .transcript{padding:5px 8px 14px!important;min-height:62px}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountPane .social .sendline{max-height:45%;overflow-y:auto}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountPane .social .sendline .inline{align-items:stretch;gap:5px}
+html[data-jw-layout="mobile-landscape"] #space .jwAccountPane .social .sendline .inline>button{min-height:44px!important}
+@media(max-width:760px) and (orientation:landscape){
+ html[data-jw-layout="mobile-landscape"] #space .jwContactList{display:none}
+ html[data-jw-layout="mobile-landscape"] #space .jwAccountHeader .jwBackDesk>span{display:none}
+ html[data-jw-layout="mobile-landscape"] #space .jwAccountTabs{gap:2px}
+ html[data-jw-layout="mobile-landscape"] #space .jwAccountHeader .jwAccountTab{font-size:12px;padding:2px 3px}
+ html[data-jw-layout="mobile-landscape"] #space .jwAccountHeader .face{width:25px;height:25px}
+ html[data-jw-layout="mobile-landscape"] body.jwCompact #space .jwLandscapeGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-auto-rows:auto;height:auto;overflow:auto;align-items:start}
+ html[data-jw-layout="mobile-landscape"] body.jwCompact #space .jwLandscapeGrid>.jwRegion{overflow:visible!important;height:auto!important;max-height:none!important}
+ html[data-jw-layout="mobile-landscape"] body.jwCompact #space .jwLandscapeGrid>.jwRegion:last-child{grid-column:1/-1}
+}
+@media(max-height:380px) and (orientation:landscape){
+ html[data-jw-layout="mobile-landscape"] body.jwCompact #space .jwAccountPane .social .top{min-height:38px;height:38px}
+ html[data-jw-layout="mobile-landscape"] #space .jwAccountPane .social .top button{min-height:38px}
+ html[data-jw-layout="mobile-landscape"] body.jwCompact #space .jwAccountPane .social .nav{min-height:44px;height:44px}
+ html[data-jw-layout="mobile-landscape"] #space .jwAccountPane .social .sendline{max-height:60%}
+}
+.jwInvestigateTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.jwInvestigateTools button,.jwReasonBoard button,.jwRecordSearch button{min-height:44px;min-width:44px;touch-action:manipulation;white-space:normal;overflow-wrap:anywhere}
+.jwReasonItem{border:1px solid #b4a48a66;border-radius:10px;padding:12px;margin:10px 0;background:#d7c6ac12}
+.jwReasonItem h3{margin:0 0 8px;font-size:16px}.jwReasonItem p{margin:7px 0;line-height:1.5}
+.jwReasonSources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:9px}
+.jwReasonSources>div{border:1px dashed #bba887;border-radius:8px;padding:8px;min-width:0;font-size:13px;overflow-wrap:anywhere}
+.jwReasonSources b{display:block;margin-bottom:5px}
+.jwReasonChoices{display:grid;gap:6px}.jwReasonChoices button{text-align:left}
+.jwReasonStatus{font-size:13px;padding:7px 9px;border-radius:7px;margin-top:8px;background:#c0a77b3c}
+.jwReasonStatus.valid{background:#89ad893b;color:inherit;border:1px solid #9bb69a}
+.jwRecordSearch input{box-sizing:border-box;width:100%;min-height:44px;padding:8px 10px;margin:6px 0 10px;border-radius:7px}
+.jwRecordRows{display:grid;gap:7px}.jwRecordRows>button{text-align:left;justify-content:flex-start;display:flex;flex-wrap:wrap;gap:5px 8px;min-width:0}
+.jwRecordRows>button span{flex:1;min-width:0}.jwRecordRows>button small{font-size:12px;opacity:.9}
+.jwRecordRows>button[hidden]{display:none!important}
+.jwTraceOrder{display:grid;gap:5px;margin:8px 0}.jwTraceOrder>div{border-left:3px solid #b69b74;padding:7px 9px}
+.jwRiskList{display:grid;gap:5px}.jwRiskList>div{display:flex;gap:8px;align-items:flex-start;padding:8px;border:1px solid #b4a48a66;border-radius:8px}
+.jwRiskList b{flex:none;min-width:4em}.jwRiskList span{flex:1}
+@media(max-height:600px){.jwReasonItem{padding:8px}.jwReasonSources>div{padding:5px}.jwReasonItem h3{font-size:14px}}
+</style>
 </head>
 <body>
 <header id="jwObjective" hidden aria-label="当前调查目标">
@@ -2426,10 +2489,73 @@ function evidenceLedger(){
  return panel('核查夹 · '+count+' / '+facts.length+' 项已核实','<div class="evidence-meter" role="progressbar" aria-label="已核实事实" aria-valuemin="0" aria-valuemax="5" aria-valuenow="'+count+'"><i style="width:'+count*20+'%"></i></div>'+facts.map((title,i)=>{
  const [source,permission,n]=evidenceMeta[i];
  return '<article class="evidence-card" data-feedback-key="f'+i+'"><div class="spread"><strong>'+title+'</strong><span class="evidence-status '+(unlocked(i)?'confirmed':'')+'">'+(got(i)?'已入稿':unlocked(i)?'已核实':'待核查')+'</span></div>'+
- (unlocked(i)?'<p>'+bodyText[i]+'</p>':'')+'<dl><dt>证据来源</dt><dd>'+source+'</dd><dt>公开范围</dt><dd>'+permission+'</dd></dl>'+
+ (unlocked(i)?'<p>'+bodyText[i]+'</p><dl><dt>证据来源</dt><dd>'+source+'</dd><dt>公开范围</dt><dd>'+permission+'</dd></dl>':allowed(n)?'<dl><dt>证据来源</dt><dd>'+source+'</dd></dl>':small('待相关场景解锁'))+
  (!s.printed&&allowed(n)?button(unlocked(i)?'回看证据':'打开核查','evidence:'+i,'compact'):'')+'</article>';
  }).join(''));
 }
+const jwRelations=[
+ {keys:[0,3],title:'“换下来的”是否等于推荐名额被顶替？',choices:['主持岗位发生变化，并不能推出学院推荐名单被更改。','两人进入同一份院级推荐名单，必须有一人被替换。','主持岗位表能够直接证明合照制作者的身份。'],answer:0,why:'主持岗位与学院推荐是两件不同的事，必须分别查证。'},
+ {keys:[1,2],title:'纸袋交接与网传餐厅合照可以证明什么？',choices:['两份影像足以判定是谁制作了网传图片。','登记说明纸袋用途，合照局部有加工痕迹；不能据此指认制图者。','只要一张照片存在加工，所有原始录像都不可信。'],answer:1,why:'证据能说明各自的事实，但不能替代对制作人与动机的调查。'},
+ {keys:[3,4],title:'如何解释“本周唯一推荐”的争议？',choices:['学院名单一致，所以校报的标题与关联操作不需要澄清。','只要把原帖删除，就可以确认所有读者已收到更正。','学院推荐和校报栏目被混淆，校报自己的发布记录也是必须说明的材料。'],answer:2,why:'核查既要辨别两种推荐，还要记录校报自身的传播责任。'}
+];
+const jwRelationReady=r=>r.keys.every(unlocked);
+function jwRelationCount(){return jwRelations.filter((r,i)=>jwRelationReady(r)&&s.jwRelations?.[i]===r.answer).length}
+function jwReasonMarkup(){
+ return '<div class="jwReasonBoard">'+small('关联推理 '+jwRelationCount()+'/'+jwRelations.length+' · 已核实的事实才能参与推理，不影响主线通关。')+
+ jwRelations.map((r,i)=>{
+  if(!jwRelationReady(r))return '<section class="jwReasonItem"><h3>关联任务 '+(i+1)+'</h3>'+small('相关事实尚未全部核实。')+'</section>';
+  const selected=s.jwRelations?.[i];
+  return '<section class="jwReasonItem"><h3>'+r.title+'</h3><div class="jwReasonSources">'+r.keys.map(k=>'<div><b>'+facts[k]+'</b>'+bodyText[k]+'</div>').join('')+'</div><div class="jwReasonChoices">'+r.choices.map((c,j)=>button(c,'relation:'+i+':'+j,selected===j?'on':'')).join('')+'</div>'+
+   (selected===undefined?'': '<div class="jwReasonStatus '+(selected===r.answer?'valid':'')+'" role="status">'+(selected===r.answer?'✓ '+r.why:'这项结论超出了证据能够说明的范围。再比较两张事实卡。')+'</div>')+'</section>';
+ }).join('')+row(button('返回核查夹','book','compact'))+'</div>';
+}
+const jwTraceEvents=['18:24　处理素材','18:27　预览图片','18:29　关联文章','18:30　九宫格发布','18:34　高远转发校报链接','19:42　匿名帖发布'];
+const jwTraceLabels=['处理素材','预览图片','关联文章','九宫格发布','高远转发校报链接','匿名帖发布'];
+function jwTraceReady(){return !!s.history&&unlocked(4)}
+function jwTraceOrder(){return (Array.isArray(s.jwTrace)?s.jwTrace:[]).filter((v,i,a)=>Number.isInteger(v)&&v>=0&&v<6&&a.indexOf(v)===i)}
+function jwTraceComplete(){const a=jwTraceOrder();return jwTraceReady()&&a.length===6&&a.every((v,i)=>v===i)}
+function jwTraceMarkup(){
+ if(!jwTraceReady())return note('待第18场后台历史核查完成后开放。')+button('返回核查夹','book');
+ const order=jwTraceOrder(),done=jwTraceComplete();
+ return '<div class="jwReasonBoard">'+note('根据后台记录，将已知传播事件按发生顺序加入时间线。点击卡片即可排序。')+'<div class="jwTraceOrder">'+(order.length?order.map((v,i)=>'<div>'+(i+1)+' · '+(done?jwTraceEvents[v]:jwTraceLabels[v])+'</div>').join(''):small('时间线尚为空'))+'</div><div class="jwReasonChoices">'+[3,1,5,0,4,2].filter(v=>!order.includes(v)).map(v=>button(jwTraceLabels[v],'traceadd:'+v)).join('')+'</div>'+
+ (order.length===6?'<div class="jwReasonStatus '+(done?'valid':'')+'" role="status">'+(done?'✓ 已还原后台记录。时间顺序不等同于因果，更不能确认谁制作了合照。':'顺序与后台记录不一致。请撤回或重排。')+'</div>':'')+
+ '<div class="jwInvestigateTools">'+button('撤回一步','traceundo','compact',!order.length)+button('重新排列','tracereset','compact',!order.length)+(allowed(18)?button('核对后台历史','go:18','compact'):'')+button('返回核查夹','book','compact')+'</div></div>';
+}
+function jwSearchRecords(){
+ const rows=[];
+ const add=(kind,title,words,cmd)=>rows.push({kind,title,words,cmd});
+ const accountInfo={4:['吴晴怜','复试 试听 冯姨 开往总站 公交车'],5:['吴晴怜','私人相册 水上乐园 原始照片'],6:['吴晴怜','水滴 白扣 截帧 心云 视频'],7:['吴晴怜','校报 作品链接 授权 聊天'],8:['吴晴怜','排版群 共享 副本 隐私'],9:['周诗苒','创作者中心 置顶 视频 数据'],10:['周诗苒','合作条件 合同 周经理 星潮传媒'],11:['周诗苒','通话 吴晴怜 原片 争执'],12:['周诗苒','后台 可见范围 十二分钟']};
+ for(let n=2;n<=Math.min(19,s.max);n++){
+   if(!s.visited?.[n]||!allowed(n))continue;
+   const item=accountInfo[n];add(item?item[0]:'校报资料',taskNames[n],(item?item[1]:'')+' '+names[n-1]+' '+clocks[n],'go:'+n);
+ }
+ for(const [id,title,sceneList] of assets){
+  if(!/^V/.test(id))continue;
+  const n=sceneList.split('、').map(Number).find(j=>s.visited?.[j]&&allowed(j));
+  if(n)add('影像记录',id+' · '+title,'视频 原片 时间轴 影像 '+taskNames[n],'go:'+n);
+ }
+ for(let i=0;i<facts.length;i++)if(unlocked(i)&&allowed(evidenceMeta[i][2]))add('已核实事实',facts[i],bodyText[i]+' '+evidenceMeta[i][0],'evidence:'+i);
+ if(available()){
+  if(s.max>=7)add('吴晴怜','与值班编辑的会话','榕信 校报 链接 吴晴怜','app:0:editor');
+  if(s.max>=10)add('周诗苒','与值班编辑的会话','榕信 合作 周诗苒','app:1:editor');
+ }
+ return rows;
+}
+function jwSearchMarkup(){
+ const rows=jwSearchRecords();
+ return '<div class="jwRecordSearch">'+small('仅检索本周目已访问且仍可调取的资料。视频条目返回对应核查场景，正式影像待素材接入。')+'<input type="search" data-jw-global-search aria-label="跨账号关键词搜索" placeholder="搜索人名、白扣、视频、校报…"><p data-jw-search-count role="status">'+rows.length+' 项资料</p><div class="jwRecordRows">'+rows.map(r=>'<button data-action="'+r.cmd+'" data-jw-search-text="'+esc(r.kind+' '+r.title+' '+r.words).replaceAll('"','&quot;')+'"><span>'+esc(r.title)+'</span><small>'+esc(r.kind)+'</small></button>').join('')+'</div>'+row(button('返回核查夹','book','compact'))+'</div>';
+}
+function jwEditorialImpact(){
+ const items=[
+ ['事实支撑',s.headline===3?'无法从现有材料确认制图者，指认可能造成新的误解。':s.headline===1&&!official()?'更正标题尚缺关键入稿材料。':s.headline===2?'“未回应”措辞忽略了私聊回复。':'标题未对未知身份作直接指认。'],
+ ['隐私风险',s.private||s.claim?'稿件包含未授权私人聊天或不成立的授权声明。':'稿件未附家庭聊天或虚构公开授权。'],
+ ['更正触达',s.old3?'原链接提供更正入口，但不能保证所有转发者看到。':'旧截图的读者可能无法找到后续更正。'],
+ ['编辑责任',s.credit===0?'署名明确记录本人及审核编辑的责任。':s.credit===1?'仅以编辑部名义说明，个人操作责任可能被弱化。':'尚未选择署名。'],
+ ['当事人核对',s.review?'当前稿件已经核对。后续修改会撤销确认。':'当前稿件还未获得当事人核对。']
+ ];
+ return panel('刊发前传播影响预览','<div class="jwRiskList">'+items.map(([k,v])=>'<div><b>'+k+'</b><span>'+v+'</span></div>').join('')+'</div>'+small('根据当前编辑选择给出叙事风险反馈，不是实际舆论热度预测。最终结局仍使用原剧本规则。'));
+}
+
 function evidenceDiagram(kind){
  return '<div class="evidence-diagram '+kind+'" aria-label="剧情证据位置示意"><span class="diagram-label">核查示意 · 待正式素材</span><div class="diagram-stage" aria-hidden="true"></div><div class="diagram-caption" aria-live="polite"></div></div>';
 }
@@ -2459,7 +2585,7 @@ function updateDiagram(){
 }
 
 function notebook(){
- return socialNotes()+evidenceLedger()+
+ return '<div class="jwInvestigateTools">'+button('跨账号搜索','worksearch')+button('证据关联 ' + jwRelationCount()+'/3','reasonboard')+button('传播时间线','traceboard','',!jwTraceReady())+'</div>'+socialNotes()+evidenceLedger()+
  note('获准公开的材料包括去名岗位表、标签局部、文字登记和局部轮廓。私人相册、家庭聊天、合同金额与完整通话仅供核查。')
 }
 function allowed(n){
@@ -3174,7 +3300,7 @@ function accountContacts(k,page){
 function accountRail(k,page){
  const routes=[['msg','榕信','chat'],['post','榕树洞','community'],['film','心云','videos'],['photo','相册','album'],['mail','邮件','mail'],['note','备忘录','notes'],['cloud','共享文件','share'],['call','通话','calls'],['search','搜索','search']];
  const active=(p)=>p==='chat'?skin(page)==='socialphone':p==='community'?skin(page)==='communityphone':p===page||(p==='album'&&['pool','private'].includes(page))||(p==='mail'&&page==='letter')||(p==='calls'&&page==='record');
- return '<nav class="jwAccountRail" aria-label="共享账号应用">'+routes.map(([ic,title,p])=>'<button type="button" class="'+(active(p)?'active':'')+'" data-action="app:'+k+':'+p+'" title="'+title+'" aria-label="'+title+'" aria-pressed="'+active(p)+'">'+icon(ic)+'<span>'+title+'</span></button>').join('')+'</nav>';
+ return '<nav class="jwAccountRail" aria-label="共享账号应用">'+routes.map(([ic,title,p])=>'<button type="button" class="'+(active(p)?'active':'')+'" data-action="'+(p==='search'?'worksearch':'app:'+k+':'+p)+'" title="'+title+'" aria-label="'+title+'" aria-pressed="'+active(p)+'">'+icon(ic)+'<span>'+title+'</span></button>').join('')+'</nav>';
 }
 function phoneMarkup(k){
  const page=devices[k].page,inside=!['lock','home'].includes(page);
@@ -3523,6 +3649,8 @@ function revokeCorridorVerification(){revokeFact(1)}
 function revokeFact(i){
  const changed=!!s['f'+i]||s.placed.includes(i);
  s['f'+i]=false;s.placed=s.placed.filter(j=>j!==i);
+ if(s.jwRelations)jwRelations.forEach((r,j)=>{if(r.keys.includes(i))delete s.jwRelations[j]});
+ if(i===4)delete s.jwTrace;
  if(s.selected===i)s.selected=null;
  pendingLogHighlights.delete('f'+i);
  if(changed){invalidate();$('jwSummary').hidden=true;clearTimeout(toastTimer);$('evidenceToast').classList.remove('show');$('evidenceToast').textContent=''}
@@ -3542,7 +3670,7 @@ function preview(){
  if(s.headline===2)warnings.push('当事人私下回复过。');
  if(s.private||s.claim)warnings.push('这份稿件包含未经许可的内容或无依据的授权声明。');
  if(!s.review)warnings.push('晴怜还没有核对当前版本。');
- popup('23:29　/　最后一版',stack(proof(true).replace('已刊发','待确认')+small(oldPreview())+
+ popup('23:29　/　最后一版',stack(proof(true).replace('已刊发','待确认')+small(oldPreview())+jwEditorialImpact()+
  (warnings.length?note(warnings.join('<br>')):'')+small('本次故事的刊发记录将锁定。')+row(button(paper()?'确认付印':'确认网络刊发','publish','primary',blocked))))
 }
 
@@ -3663,6 +3791,7 @@ function performAction(a){
  if(devices[1].page==='videos'){current=1;return phones()}
  return changeApp(1,'videos')
  }
+ if(a.startsWith('evidence:')&&modal.open)modal.close();
  if(a.startsWith('checkmedia:')){if(!allowed(14))return flashWithinModal('第 14 场解锁后可比对原始影像。');modal.close();s.tab=a.endsWith('P03')?1:0;return go(14)}
 
  const [op,k,v]=a.split(':'),i=Number(k);
@@ -3678,6 +3807,16 @@ function performAction(a){
  case 'fillTag':if(s.n!==14||!s.tag)return; s.match=1;break;
  case 'assets':return popup('素材清单　/　含结局剧透',assetsMenu());
  case 'book':return popup('本地核查夹',notebook());
+ case 'worksearch':return popup('跨账号资料搜索',jwSearchMarkup());
+ case 'reasonboard':return popup('证据关联推理',jwReasonMarkup());
+ case 'relation':{
+  const r=jwRelations[i],j=Number(v);if(!r||!jwRelationReady(r)||!Number.isInteger(j)||j<0||j>=r.choices.length)return;
+  s.jwRelations??={};s.jwRelations[i]=j;save();return popup('证据关联推理',jwReasonMarkup());
+ }
+ case 'traceboard':return popup('传播时间线',jwTraceMarkup());
+ case 'traceadd':if(!jwTraceReady()||!Number.isInteger(i)||i<0||i>5||jwTraceOrder().includes(i))return;s.jwTrace=[...jwTraceOrder(),i];save();return popup('传播时间线',jwTraceMarkup());
+ case 'traceundo':if(!jwTraceReady())return;s.jwTrace=jwTraceOrder().slice(0,-1);save();return popup('传播时间线',jwTraceMarkup());
+ case 'tracereset':if(!jwTraceReady())return;s.jwTrace=[];save();return popup('传播时间线',jwTraceMarkup());
  case 'reset':return popup('重新开始',note('本周目的调查进度将清空，保留已读终章。')+row(button('取消','close')+button('确认重开','restart')));
  case 'restart':resetDevices();s={...fresh(),seenEnds:s.seenEnds};modal.close();return render();
  case 'go':return go(i);
@@ -3755,6 +3894,11 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
  if(!frontActive)return;
  const field=e.target,k=field.id;
+ if(field.hasAttribute('data-jw-global-search')){
+  const box=field.closest('.jwRecordSearch'),q=field.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let visible=0;
+  for(const item of box.querySelectorAll('[data-jw-search-text]')){item.hidden=!q.every(word=>item.dataset.jwSearchText.toLowerCase().includes(word));if(!item.hidden)visible++}
+  box.querySelector('[data-jw-search-count]').textContent=visible?'共 '+visible+' 项资料':'没有匹配的已访问资料';return;
+ }
  if(k==='search'){
  const hits=['吴晴怜 · 《开往总站》','吴晴怜 · 毕业作品','吴晴怜 · 表情包','吴晴怜 · 推荐争议'];
  $('hits').textContent=hits.filter(x=>x.includes(field.value.trim())).join('　')||'没有匹配记录';return
