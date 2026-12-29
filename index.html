@@ -33,7 +33,7 @@ root.style.setProperty('--jw-vv-top',Math.ceil(vt)+'px');
 root.style.setProperty('--jw-vv-left',Math.ceil(vl)+'px');
 root.style.setProperty('--jw-vv-right',Math.ceil(Math.max(0,w-vl-vw))+'px');
 root.style.setProperty('--jw-vv-bottom',Math.ceil(Math.max(0,h-vt-vh))+'px');
-root.toggleAttribute('data-jw-keyboard',!!(stable && h-vh>100));
+root.toggleAttribute('data-jw-keyboard',!!(stable&&h-vh>100&&document.activeElement?.matches('textarea,[contenteditable=true],input:not([type=range]):not([type=checkbox]):not([type=radio])')));
 var layout=compact?(w<=h?'mobile-portrait':'mobile-landscape'):'desktop';
 if(root.getAttribute('data-jw-layout')!==layout){
 root.setAttribute('data-jw-layout',layout);
@@ -46,6 +46,8 @@ function rotate(){updateLayout();[80,240,450].forEach(function(ms){setTimeout(up
 window.addEventListener('orientationchange',rotate);
 if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',rotate);
 window.addEventListener('pageshow',updateLayout);
+document.addEventListener('focusin',updateLayout);
+document.addEventListener('focusout',()=>requestAnimationFrame(updateLayout));
 if(window.visualViewport){window.visualViewport.addEventListener('resize',updateLayout);window.visualViewport.addEventListener('scroll',updateLayout)}
   [coarse,noHover].forEach(function(q){if(!q)return;if(q.addEventListener)q.addEventListener('change',updateLayout);else if(q.addListener)q.addListener(updateLayout)});
 })();
@@ -560,6 +562,13 @@ html[data-jw-layout=mobile-landscape] body.jwCompact #space .jwLandscapeGrid{hei
 #modal #mark23 button.jwAnchor{left:clamp(23px,var(--anchor-x),100% - 23px)!important;top:clamp(23px,var(--anchor-y),100% - 23px)!important;width:44px!important;height:44px!important;transform:translate(-50%,-50%)!important;padding:0!important}
 #modal[open]:has(#mark23){width:100%!important;height:var(--jw-visible-h)!important}
 #modal[open]:has(#mark23) #contents{display:block!important;flex:1;padding:6px!important}
+</style><style>
+html[data-jw-layout=mobile-landscape] body #modal[open]{animation:none!important;transform:none!important}
+body #modal #frame24{flex:none;margin-left:auto;font-size:14px;min-width:72px;min-height:44px;padding:4px 10px;white-space:nowrap}
+html[data-jw-layout=mobile-landscape] body.jwCompact #modal:has(#frame24) .cap{display:flex!important;gap:6px;align-items:center}
+html[data-jw-layout=mobile-landscape] body.jwCompact #modal:has(#frame24) #caption{display:block!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+html[data-jw-layout=mobile-landscape] body.jwCompact #modal .zoomBar19 button{min-height:44px;touch-action:manipulation}
+html[data-jw-layout=mobile-landscape] body.jwCompact #modal .zoomBar19{padding-inline:4px;gap:5px}
 </style></head>
 <body>
 <header id="jwObjective" hidden aria-label="当前调查目标">
@@ -904,7 +913,7 @@ const i=t.indexOf('　');
 return i>0&&i<15&&t.slice(i+1).trim()?line(t.slice(0,i),t.slice(i+1)):'<p class="read'+([475,654,753,1169,1184].some(j=>lines[j]===t)?' story-turn':'')+'">'+esc(t)+'</p>'
 }).join('')
 }
-function popup(title,html){jwMediaRelease();modal.classList.remove('jwChoiceSheet','jwLightbox');$('caption').textContent=title;$('contents').innerHTML=html;if(!modal.open){modal.showModal();animateScene(modal)}modal.scrollTop=0;$('contents').scrollTop=0;refreshFeedback()}
+function popup(title,html){$('frame24')?.remove();jwMediaRelease();modal.classList.remove('jwChoiceSheet','jwLightbox');$('caption').textContent=title;$('contents').innerHTML=html;if(!modal.open){modal.showModal();animateScene(modal)}modal.scrollTop=0;$('contents').scrollTop=0;refreshFeedback()}
 function chapter(n){return [4,9,13,17,21].filter(a=>n>=a).length}
 function assetsMenu(){
 return small('共 '+assets.length+' 项。相同编号复用同一份素材。图片已嵌入；视频已接入 '+Object.keys(jwVideoFiles).length+'/17 项，未接入时仍可通过文字和示意图试玩。')+
@@ -1277,7 +1286,7 @@ pick('defense',['公开未经遮盖的截图','保留证据，向老邱报告','
 }
 function finale(){
 if(s.done)return grid(panel('《镜头之外》','<h2>下一站</h2>'+read(1184)+note('公交车离站，画面渐黑。')+button('再次值班','set:again')+button('重新开始整个故事','reset','quiet')),
-s.again?panel('下一个星期日　/　新的投稿',slot('P06',crop('edit',false))+cropPanel()+pick('newPost',['询问是否同意使用','拒绝使用','仅保留内部预览'])+(s.newPost!==undefined?note(['等待本人确认。','已移出待发栏。','仅存草稿，未发布。'][s.newPost]):'')):'');
+s.again?panel('下一个星期日　/　新的投稿',slot('P06',crop('edit',false))+cropPanel()+pick('newPost',['询问是否同意使用','拒绝使用','仅保留内部预览'])+(s.newPost!==undefined?note(['等待本人确认。','已移出待发栏。','仅存草稿，未发布。'][s.newPost])+button('查看处理结果','placement24'):'')):'');
 return grid(film('经授权的水上乐园原片','V01',s.expand?'':crop('edit'))+
  (s.expand?panel('原始现场声',read(1146,1169)):row(button('只看这一帧','freeze')+button('把前后放完','set:expand','primary'))),
 panel('《开往总站》　/　尾声剪辑',slot('V03')+read(1174,1177)+note('冯姨标记的口误在第 3 至 5 秒。请保留其余内容。')+range('start','剪切起点（秒）',0,8,s.start)+range('end','剪切终点（秒）',0,8,s.end)+'<p id="selection"></p>'+row(button('选中标记区间','segment')+button('剪去选段','trim','primary',!s.expand))+''))
@@ -1855,6 +1864,7 @@ function reading20(k){return document.querySelector('[data-hand="'+k+'"] .jwAcco
 function changeApp(k,page,back=false){
 if(!available()){flash(s.printed?'本次共享核查已归档。':'请先完成第 03 场版面处理，等待共享授权。');return}
 const device=devices[k];
+if(device.page==='case'&&device.page!==page&&live===k)savePane24(k);
 if(device.page!==page)device.bookmark=null;
 if(device.page!==page){device.reading??=Object.create(null);device.reading[device.page]=reading20(k)?.scrollTop||0}
 if(device.page===page&&page!=='home'&&current===k&&!topWindow())return;if(device.page!==page){social[k].playing=false;social[k].panel='';social[k].menu=false}
@@ -1939,7 +1949,7 @@ limitWindow(win,left,top);record.positioned=true;
 function showWindow(key,{animate=true,remember=true}={}){
 const previous=topWindow()?.key;
 if(previous&&previous!==key){const prev=windows.get(previous);prev.y23=prev.element.querySelector('.winbody')?.scrollTop||0}
-if(remember&&previous&&previous!==key){windowTrail.push(previous);if(windowTrail.length>20)windowTrail.shift()}
+if(remember&&previous&&previous!==key){const idx=windowTrail.lastIndexOf(key);if(idx>=0)windowTrail.splice(idx);else windowTrail.push(previous);if(windowTrail.length>20)windowTrail.shift()}
 for(const other of windows.values())if(other.key!==key&&!other.element.hidden){
 if(other.open)hideWindow(other.key,{animate:false});
 else{cancelWindowAnimation(other);other.element.hidden=true;other.element.classList.remove('window-closing')}
@@ -2121,20 +2131,20 @@ case 'swap':if(!available()||!devices[i])return true;
 if(current===i&&!topWindow())return true;
 {const d=devices[current],pane=reading20(current);
 if(pane?.clientHeight)d.bookmark=[d.page,pane.scrollTop];
-social[current].playing=false;current=i;phones();
+if(current===live&&d.page==='case')savePane24(current);social[current].playing=false;current=i;phones();
 if(devices[i].page==='lock')changeApp(i,'home');
 layoutGuide();const mark=devices[i].bookmark,to=reading20(i);
-if(mark&&mark[0]===devices[i].page&&to)to.scrollTop=mark[1]}
+if(mark&&mark[0]===devices[i].page&&to)to.scrollTop=mark[1];if(i===live&&devices[i].page==='case')restorePane24(i)}
 return true;
 case 'phones':phones();return true;
 case 'computer':
 if(isPhone(s.n)||s.n===3&&s.max===4){auxiliary('progress');return true}
 if(isWindowOpen('work')&&!windows.get('work').minimized){hideWindow('work');drawDesktop();return true}
 return desktopAction('resume');
-case 'resume':if(s.n===4&&available()){resumeFour22();return true}if(s.n===3&&s.max===4&&s.early!==undefined){go(4);return true}if(isPhone(s.n)&&live<0){go(s.n);return true}if(isPhone(s.n)){hideWindows();current=phoneOf(s.n);paintPhones(true);sync();drawDesktop();refreshFeedback();return true}showWindow('work');drawDesktop();refreshFeedback();return true;
+case 'resume':if(s.n===4&&available()){resumeFour22();return true}if(s.n===3&&s.max===4&&s.early!==undefined){go(4);return true}if(isPhone(s.n)&&live<0){go(s.n);restorePane24(current);return true}if(isPhone(s.n)){hideWindows();current=phoneOf(s.n);if(!reading20(current))paintPhones(true);sync();drawDesktop();refreshFeedback();return true}showWindow('work');drawDesktop();refreshFeedback();return true;
 case 'mission':if(s.n===currentTask())return desktopAction('resume');go(currentTask());return true;
 case 'winback':
-if(k==='work'&&narrowView()){if(available())changeApp(current,'home');else auxiliary('progress');return true}
+if(k==='work'&&narrowView()&&!windowTrail.some(id=>id!==k&&windows.get(id)?.open)){if(available())changeApp(current,'home');else auxiliary('progress');return true}
 returnWindow(keyForWindow(k));return true;
 case 'window':{
 const key=keyForWindow(k),record=windows.get(key);if(!record)return true;
@@ -2260,7 +2270,7 @@ const pageAnimations=new WeakMap();
 function animateScene(root){
 if(!root||motionOff()||!root.animate)return;
 pageAnimations.get(root)?.cancel();
-const anim=root.animate([{opacity:.92,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:170,easing:'ease-out'});
+const anim=root.animate(narrowView()?[{opacity:.88},{opacity:1}]:[{opacity:.92,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:170,easing:'ease-out'});
 pageAnimations.set(root,anim);
 anim.onfinish=()=>{if(pageAnimations.get(root)===anim)pageAnimations.delete(root)};
 }
@@ -2348,6 +2358,7 @@ if(s.printed&&(
   ['toggle','early','capture','send','logtime','align','host','still','verify','anchor','background','useFrame','photoCheck','reply','reserve','listCheck','select','place','review','approve','fillTag','public','offline'].includes(op)
  ))return flash('刊发稿已归档，不能再修改本轮核查或报道。');
 switch(op){
+case 'placement24':if(s.n===23&&s.done&&s.newPost!==undefined)return popup('本次值班已完成',note(['已发出使用申请，等待本人确认。','已拒绝使用，投稿已移出待发栏。','仅保留内部预览，未公开发布。'][s.newPost])+button('返回尾声','close'));return;
 case 'close':return modal.close();
 case 'menu':return auxiliary('progress');
 case 'aliasEdit':return popup('今晚的署名','<input type="text" id="alias" maxlength="12" aria-label="虚构署名" value="'+esc(s.name)+'">'+small('只在这次故事里使用。23:30 截稿。')+button('确认','aliasDone','primary'));
@@ -2611,7 +2622,7 @@ if(top&&!e.target.closest('button'))top.parentElement.classList.toggle('maximize
 document.addEventListener('keydown',e=>{
 if(e.key!=='Escape'||modal.open||!$('jwBrief').hidden||!frontActive||jwPortraitLocked())return;
 if(!$('startbox').hidden)$('startbox').hidden=true;
-else if(topWindow()){returnWindow(topWindow().key);return}
+else if(topWindow()){if(narrowView()&&topWindow().key==='work')action('winback:work');else returnWindow(topWindow().key);return}
 else if(available()){appBack20(current);return}
 drawDesktop();refreshFeedback()
 });
@@ -2926,7 +2937,7 @@ case 16:if(s.early===0&&!s.deadline)return target('回复排版员','reserve:',t
 case 17:if(s.summary===undefined)return target('决定怎样与诗苒沟通','pick:summary:',true);break;
 case 18:if(!s.history)return target('查看发布历史','set:history');if(!hasAnswer('admit'))return answer('admit','回复当事人的询问');break;
 case 19:if(s.selected!=null&&!got(s.selected)&&unlocked(s.selected))return target('放入'+facts[s.selected],'place:'+s.selected);if(s.headline===1&&!official()){const i=[0,3,4].find(i=>!got(i));if(i!=null)return target('补充'+facts[i],(unlocked(i)?'select:':'back:')+i)}if(s.headline===3&&s.target===undefined)return target('选择稿件中的指认对象','pick:target:',true);if(s.credit===undefined)return target('选择稿件署名','pick:credit:',true);if(s.askedReview)return target('确认本次校样','approve');if(!s.review)return target('核对当前校样（或预览刊发）','review');return target('预览最终版','proof');
-case 23:if(s.done&&s.again&&s.newPost!==undefined)return target('本次值班已完成','reset');if(s.done)return target(s.again?'选择投稿处理方式':'再次值班',s.again?'pick:newPost:':'set:again',!!s.again);if(!s.expand)return target('查看前后画面','set:expand');return s.start===3&&s.end===5?target('剪去选段','trim'):target('选择需要剪去的片段','segment')
+case 23:if(s.done&&s.again&&s.newPost!==undefined)return target('查看投稿处理结果','placement24');if(s.done)return target(s.again?'选择投稿处理方式':'再次值班',s.again?'pick:newPost:':'set:again',!!s.again);if(!s.expand)return target('查看前后画面','set:expand');return s.start===3&&s.end===5?target('剪去选段','trim'):target('选择需要剪去的片段','segment')
 }
 return proceed()
 }
@@ -3004,10 +3015,18 @@ popup('查看画面','<div class="jwZoomPane"></div><div class="zoomBar19"><butt
 modal.classList.add('jwLightbox');
 const pane=$('contents').querySelector('.jwZoomPane');pane.append(copy);
 const zoom=$('jwMagnify'),field=copy.matches('.evidence-diagram')||copy.querySelector('.evidence-diagram')?$(s.n===6?'water':s.n===14?(s.tab?'photo':'sec'):'frame'):null;
+const watch=new AbortController();modal.addEventListener('close',()=>watch.abort(),{once:true});
 if(field&&[6,14].includes(s.n))for(const dir of [-1,1]){
 const step=document.createElement('button');step.type='button';step.textContent=dir<0?'上一帧':'下一帧';
-step.onclick=()=>{field.value=Number(field.value)+dir;field.dispatchEvent(new Event('input',{bubbles:true}));updateDiagram()};
+step.onclick=()=>{field.value=Number(field.value)+dir;field.dispatchEvent(new Event('input',{bubbles:true}));updateDiagram();if($('frame24'))$('caption').textContent='查看画面';limits()};
+function limits(){step.disabled=dir<0?+field.value<=+field.min:+field.value>=+field.max}
+limits();field.addEventListener('input',limits,{signal:watch.signal});
 zoom[dir<0?'before':'after'](step)
+}
+if(s.n===6&&field&&!s.drop){
+const saveFrame=document.createElement('button');saveFrame.id='frame24';saveFrame.textContent='保存帧';
+saveFrame.onclick=()=>{if(s.water!==124){$('caption').textContent=s.water<124?'再向后看':'往前回看';return}modal.close();action('capture')};
+$('caption').after(saveFrame);
 }
 zoom.onclick=()=>{const large=pane.classList.toggle('detail');zoom.textContent=large?'查看全图':'放大细节';pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2;pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2}
 }
@@ -3085,6 +3104,7 @@ mobileOptions('本场阅读定位',links)
 });
 }
 
+if(n===6&&!s.drop)mobileButton('jwContext','逐帧查看',()=>action('zoomEvidence'));
 if(n===14&&s.tab&&main==='anchor:'){
 const valid=s.opacity>=35&&s.opacity<=65;
 mobileButton('jwDo',valid?'在图中选点':'调整透明度',()=>{if(valid)return mark23();const target=root?.querySelector(valid?'.evidence-layers':'#opacity');mobileReveal(root,target,true);flash(valid?'找两处不随人物改变的背景，再确认参照。':'拖动滑杆，将透明度调到 35%–65%。');if(!valid)target?.focus?.({preventScroll:true})},true);
@@ -3176,7 +3196,7 @@ $('jwGoalTitle').onclick=locateVisual;
 $('jwTools').onclick=()=>popup('调查工具 · 第 '+pad(s.n)+' 场',note(esc(tip23()))+button('定位下一步','help23','primary')+
 jwDutyStatus()+
 row((syncGuideTitle().sceneOpen?'':button(icon('back')+'回到第 '+pad(s.n)+' 场','resume','primary'))+button(icon('note')+'值班记录','aux:progress')+button(icon('folder')+'核查夹','aux:book')+button('声音设置','audioSettings')+(available()?button(icon('msg')+'吴晴怜共享空间','app:0:home')+button(icon('msg')+'周诗苒共享空间','app:1:home'):'')+(currentTask()!==s.n?button(icon('time')+'继续第 '+pad(currentTask())+' 场','mission'):'')+button(icon('back')+'重新开始','reset')));
-modal.addEventListener('close',()=>{if(!modal.open){jwMediaRelease();jwMediaPrevious=null;modal.classList.remove('jwChoiceSheet','jwLightbox');$('contents').querySelector('.jwZoomPane')?.remove()}refreshFeedback()});
+modal.addEventListener('close',()=>{if(!modal.open){$('frame24')?.remove();jwMediaRelease();jwMediaPrevious=null;modal.classList.remove('jwChoiceSheet','jwLightbox');$('contents').querySelector('.jwZoomPane')?.remove()}refreshFeedback()});
 window.addEventListener('resize',scheduleGuide);
 document.fonts?.ready.then(scheduleGuide);
 document.addEventListener('toggle',scheduleGuide,true);
@@ -3415,6 +3435,9 @@ if(a==='still'&&!s.tag)return '看录像前五秒，标签朝外时截取';
 if(a==='still'&&!s.handoff)return '回看最后五秒，截取接收画面';
 if(a==='capture'&&!s.drop)return s.water===124?'点保存这一帧':s.water>124?'往前退，找到水滴脱落前一帧':'逐帧向后看，留意中间发梢';
 if(a.startsWith('draft:'))return '先点选回复，再按发送，也可暂不回复';
+if(a==='segment')return '点选标记区间，核对起止秒数';
+if(a==='trim')return '核对 3–5 秒后，按剪去选段';
+if(a==='placement24')return '查看处理结果，或在投稿栏重新选择';
 if(a==='review')return '检查标题和署名，再把校样发给晴怜';
 if(a==='logtime')return s.t0?'拖到恢复公开的时刻，再记下时间':'拖回最左端，再记下时间';
 return g.text
@@ -3422,7 +3445,7 @@ return g.text
 function help23(){
 resetIdle();layoutGuide();
 const {guide:g,sceneOpen}=syncGuideTitle();
-if(sceneOpen&&g.action==='anchor:'&&narrowView()&&s.opacity>=35&&s.opacity<=65)return mark23();if(sceneOpen&&g.group&&g.action!=='anchor:'){
+if(sceneOpen&&g.action==='capture'&&narrowView()&&s.water!==124)return action('zoomEvidence');if(sceneOpen&&g.action==='anchor:'&&narrowView()&&s.opacity>=35&&s.opacity<=65)return mark23();if(sceneOpen&&g.group&&g.action!=='anchor:'){
 const ctx=topWindow()?.element||document.querySelector('.hand.chosen');
 const buttons=[...ctx.querySelectorAll('button[data-action]')].filter(b=>!b.disabled&&b.dataset.action.startsWith(g.action));
 if(buttons.length)return chooseMobile(g,buttons,ctx)
@@ -3452,6 +3475,16 @@ return `<path d="M${x-74} 0Q${x-44} 87 ${x} ${y}Q${x+32} 52 ${x+54} 0"/><path fi
 }).join('')}</g></svg>`
 }
 const marks22=new WeakMap();
+const pane24=new WeakMap();
+function savePane24(k){
+const root=reading20(k);if(!root||!root.clientHeight)return;
+pane24.set(s,[s.n,k,...[root,...root.querySelectorAll(':scope>.grid>.stack')].map(e=>e.scrollTop)])
+}
+function restorePane24(k){
+const m=pane24.get(s),root=reading20(k);if(!root||!m||m[0]!==s.n||m[1]!==k)return;
+layoutGuide();restore23=jwVisualTarget;
+[root,...root.querySelectorAll(':scope>.grid>.stack')].forEach((e,i)=>e.scrollTop=m[i+2]||0)
+}
 function resumeFour22(){
 const k=current,d=devices[k],mark=marks22.get(s);
 hideWindows();
