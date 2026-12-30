@@ -591,7 +591,143 @@ html[data-jw-layout=mobile-landscape] body.jwCompact #modal .jwRecordRows button
 #modal .cap:has(#up26) button,#modal .find26 button{touch-action:manipulation}
 html[data-jw-layout=mobile-landscape] body.jwCompact #modal .find26{scroll-margin-top:6px}
 html[data-jw-layout=mobile-landscape] body.jwCompact #modal .jwSheetList button{min-width:44px}
-</style></head>
+</style><style id="jw-felt-dock">/* Felt treatment. Existing window geometry and safe-area calculations stay in charge. */
+:root {
+  --felt-ink: #30251e;
+  --felt-cream: #f7e7cd;
+  --felt-seam: #ad927262;
+  --felt-dark: #203142;
+  --felt-shadow: #10191f55;
+  --felt-focus: #ffe8a9;
+  --felt-grain: repeating-linear-gradient(116deg, #fff4d007 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(24deg, #2c1c1610 0 1px, transparent 1px 5px);
+}
+#dock {
+  --felt-sleeve: #c5aa86;
+  background: var(--felt-grain), linear-gradient(#e4cfaf, #c5ae90);
+  color: var(--felt-ink);
+  border-top-color: #957657;
+  box-shadow: inset 0 1px #fff0ce, 0 -2px 7px var(--felt-shadow);
+  backdrop-filter: none;
+}
+#dock .dockTitle, #dock .date { color: var(--felt-ink); }
+#dock .sep { background: #7f664d4d; }
+#dock button:has(.jwFeltTab) {
+  color: var(--felt-ink);
+  background: none;
+  min-height: 44px;
+  padding: 2px 2px 0;
+  border: 0;
+  isolation: isolate;
+  overflow: visible;
+}
+#dock .jwFeltTab {
+  --tab-felt: #dfcaab;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 100%;
+  min-height: 40px;
+  position: relative;
+  border: 1px solid #79634e8f;
+  border-radius: 9px 9px 4px 4px;
+  padding: 1px 2px 4px;
+  background: var(--felt-grain), var(--tab-felt);
+  box-shadow: inset 0 1px 2px #fff6df9c, 0 2px 2px #57402d40;
+  transition: transform 380ms cubic-bezier(.27,.81,.39,1.19), box-shadow 180ms ease;
+  pointer-events: none;
+}
+#dock .jwFeltTab::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px dashed #70543e67;
+  border-radius: 6px 6px 3px 3px;
+  pointer-events: none;
+}
+#dock :is([data-window-key="chats"],[data-action="phones"]) .jwFeltTab { --tab-felt: #e2b9b0; }
+#dock :is([data-window-key="book"],[data-window-key="mail"]) .jwFeltTab { --tab-felt: #c0cbb9; }
+#dock :is([data-window-key="work"],[data-window-key="crop"],[data-action="resume"]) .jwFeltTab { --tab-felt: #bacbd1; }
+#dock :is([data-window-key="pen"],[data-window-key="post"]) .jwFeltTab { --tab-felt: #d5c0ce; }
+#dock .jwFeltTab .jwDockLabel {
+  color: var(--felt-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+#dock .jwFeltTab .icon {
+  flex: none;
+  width: min(var(--is), 25px);
+  height: min(var(--is), 25px);
+}
+#dock button:has(.jwFeltTab)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 1px;
+  right: 1px;
+  bottom: 0;
+  height: 4px;
+  border-top: 1px solid #876a51;
+  border-radius: 2px 2px 5px 5px;
+  background: var(--felt-grain), var(--felt-sleeve);
+  pointer-events: none;
+}
+#dock button.active .jwFeltTab {
+  transform: translateY(-5px) rotate(-1.5deg);
+  box-shadow: inset 0 0 0 1px #73513e, 0 5px 5px #4c372d66;
+}
+#dock button:not(.active):has(+ button.active) .jwFeltTab { transform: translateX(-1px) rotate(-1deg); }
+#dock button.active + button:not(.active) .jwFeltTab { transform: translateX(1px) rotate(1deg); }
+#dock button[data-window-key].window-open:not(.jwTaskDot)::after { background: #715240; }
+#dock button:has(.jwFeltTab):focus-visible { outline: 2px solid #69402b; outline-offset: -1px; }
+#dock button.jwTaskDot { animation: none; }
+#dock button.jwTaskDot::after { pointer-events: none; }
+
+#frontGate #frontMenu .front-actions button,
+#frontGate #frontStory .front-quiet,
+body.jw-investigation #space .win,
+body.jw-investigation #modal,
+body.jw-investigation #startbox {
+  border-color: var(--felt-seam);
+  box-shadow: 0 7px 19px var(--felt-shadow), inset 0 0 0 1px #f9e6c310;
+}
+body.jw-investigation #space .win .titlebar,
+body.jw-investigation #modal .cap {
+  background-image: var(--felt-grain), linear-gradient(105deg,#384452,#26364a);
+  border-bottom: 1px dashed var(--felt-seam);
+}
+#frontGate #frontMenu .front-actions button,
+#frontGate #frontStory .front-quiet,
+body.jw-investigation :is(#space .winbody, #modal #contents, #startbox, #jwPages) button:not(.jwAnchor):not(.icon) {
+  background-image: var(--felt-grain);
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px #f6e1c015;
+}
+#frontGate #frontMenu .front-actions #frontStart {
+  background-image: var(--felt-grain)!important;
+  background-color: #f0cf9e!important;
+  color: var(--felt-ink)!important;
+}
+#frontGate #frontStory #frontStoryNext {
+  border-color: #e8c9a2;
+  background-color: var(--felt-cream);
+  color: var(--felt-ink);
+  box-shadow: inset 0 0 0 2px #9b714344, 0 3px 6px #15191d66;
+  min-inline-size: 6.5em;
+}
+#frontGate #frontStory .front-quiet:focus-visible,
+#frontGate #frontMenu .front-actions button:focus-visible,
+body.jw-investigation :is(#space .win, #modal, #jwPages, #startbox) button:focus-visible {
+  outline: 2px solid var(--felt-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #dock .jwFeltTab { transition: none; }
+}
+</style>
+</head>
 <body>
 <header id="jwObjective" hidden aria-label="当前调查目标">
  <div class="jw-goal-top"><button id="jwTools" type="button" aria-label="调查工具与目标">☰</button><button id="jwIdleNotice" type="button" hidden></button><button id="jwGoalTitle" type="button" aria-label="定位当前调查操作"></button><button type="button" id="deskLocate" hidden>定位操作</button><span id="jwCount"></span><button id="jwMute" type="button" aria-pressed="false">声音：开</button></div>
@@ -681,7 +817,7 @@ html[data-jw-layout=mobile-landscape] body.jwCompact #modal .jwSheetList button{
   <div class="front-storynav">
    <button id="frontStoryBack" type="button" class="front-quiet">返回起始页</button>
    <span class="front-progress" id="frontStoryProgress" aria-hidden="true"></span>
-   <button id="frontFull" type="button" class="front-quiet">显示全文</button><button id="frontStoryNext" type="button" class="front-quiet">下一幕</button>
+   <button id="frontStoryNext" type="button" class="front-quiet">显示全文</button>
   </div>
  </section>
  <section id="frontTutorial" class="front-page" hidden aria-labelledby="frontTutorialTitle">
@@ -1967,7 +2103,13 @@ button.classList.toggle('active',topWindow()?.key===displayKey);
 button.setAttribute('aria-pressed',String(topWindow()?.key===displayKey));
 }
 const phoneButton=document.querySelector('#dock [data-action="phones"]');
-if(phoneButton)phoneButton.classList.toggle('active',!anyWindowVisible());
+if(phoneButton){
+ const visible=!anyWindowVisible()&&available();
+ phoneButton.classList.toggle('active',visible);
+ phoneButton.setAttribute('aria-pressed',String(visible));
+}
+const startButton=document.querySelector('#dock [data-action="startmenu"]');
+if(startButton)startButton.setAttribute('aria-expanded',String(!$('startbox').hidden));
 }
 function focusWindow(id){
 const key=keyForWindow(id),record=windows.get(key);
@@ -2064,19 +2206,43 @@ if(record?.open&&!record.minimized){hideWindow(key);drawDesktop();refreshFeedbac
 if(key==='work'){desktopAction('resume');return}
 auxiliary(key);
 }
+function updateDockMarkup(markup){
+const dock=$('dock'), template=document.createElement('template');
+template.innerHTML=markup;
+const identity=button=>button.classList.contains('dockTitle')?'dock-title':button.dataset.action;
+const existing=new Map([...dock.querySelectorAll(':scope>button[data-action]')].map(button=>[identity(button),button]));
+let cursor=dock.firstChild;
+for(const incoming of [...template.content.children]){
+ const button=incoming.matches('button[data-action]')?existing.get(identity(incoming)):null;
+ const node=button||incoming;
+ if(button){
+  button.classList.toggle('active',incoming.classList.contains('active'));
+  if(button.dataset.windowKey!==incoming.dataset.windowKey){
+   if(incoming.dataset.windowKey)button.dataset.windowKey=incoming.dataset.windowKey;
+   else delete button.dataset.windowKey;
+  }
+  if(!incoming.hasAttribute('aria-pressed'))button.removeAttribute('aria-pressed');
+  if(button.classList.contains('dockTitle')&&button.textContent!==incoming.textContent)button.textContent=incoming.textContent;
+ }
+ if(node===cursor)cursor=cursor.nextSibling;
+ else if(!incoming.matches('button[data-action]')&&cursor?.nodeName===incoming.nodeName&&cursor.className===incoming.className&&cursor.outerHTML===incoming.outerHTML)cursor=cursor.nextSibling;
+ else dock.insertBefore(node,cursor);
+}
+while(cursor){const next=cursor.nextSibling;cursor.remove();cursor=next}
+}
 function drawDesktop(){
 const counter=facts.filter((_,i)=>unlocked(i)).length;
 $('space').classList.toggle('jwAccountVisible',!anyWindowVisible());
 const apps=[['folder','核查夹','aux:book'],['msg','榕信','aux:chats'],['post','榕树洞','aux:post'],['crop','裁切工具','aux:crop'],['mail','邮箱','aux:mail'],['pen','排版室','aux:pen'],['note','素材清单','aux:assets']];
 $('shortcuts').innerHTML='';
 
-const task=(i,t,cmd,on=false,key='')=>'<button class="bare '+(on?'active':'')+(key&&isWindowOpen(key)?' window-open':'')+'" title="'+t+'" aria-label="'+t+'" data-action="'+cmd+'"'+(key?' data-window-key="'+key+'" aria-pressed="'+(topWindow()?.key===key)+'"':'')+'>'+icon(i)+'<span class="jwDockLabel">'+t+'</span></button>';
+const task=(i,t,cmd,on=false,key='')=>'<button class="bare '+(on?'active':'')+(key&&isWindowOpen(key)?' window-open':'')+'" title="'+t+'" aria-label="'+t+'" data-action="'+cmd+'"'+(key?' data-window-key="'+key+'" aria-pressed="'+(topWindow()?.key===key)+'"':'')+'><span class="jwFeltTab">'+icon(i)+'<span class="jwDockLabel">'+t+'</span></span></button>';
 const windowTask=(key,ic,title)=>task(ic,title,'dockwin:'+key,topWindow()?.key===key,key);
-$('dock').innerHTML=button('南榕校报　/　'+safeNow(),'dockwin:progress','bare dockTitle')+
+updateDockMarkup(button('南榕校报　/　'+safeNow(),'dockwin:progress','bare dockTitle')+
 task('grid','开始','startmenu',!$('startbox').hidden)+windowTask('book','folder','核查夹')+windowTask('chats','msg','榕信')+windowTask('post','post','榕树洞')+
  '<span class="sep"></span>'+(s.printed?'<button disabled title=完整稿件已付印>共享账号已归档</button>':task('msg','共享账号','phones',!anyWindowVisible()))+(s.n===2?task('crop','编辑工作台','resume',false):windowTask(isPhone(s.n)||s.n===3&&s.max===4?'progress':'work','crop','编辑工作台'))+windowTask('assets','note','素材清单')+windowTask('pen','pen','排版室')+
 windowTask('mail','mail','邮箱')+(s.n!==1?windowTask('crop','crop','裁切工具'):'')+(windows.has('progress')&&!isPhone(s.n)&&!(s.n===3&&s.max===4)?windowTask('progress','note','值班记录'):'')+
- '<div class="date">'+signals+'<span>'+present()+'<br>星期日</span></div>';
+ '<div class="date">'+signals+'<span>'+present()+'<br>星期日</span></div>');
 syncDockWindows();
 const n=s.n;
 const buttonText='回到第 '+pad(n)+' 场';
@@ -2721,17 +2887,19 @@ if(frontPage!=='frontMenu')return;
 if(frontHasSave){frontShow('frontConfirm','frontConfirmTitle');return}
 frontBeginStory()
 }
+let frontAdvanceAt=-Infinity;
 function frontBeginStory(){
+frontAdvanceAt=-Infinity;
 frontShow('frontStory','frontStoryLine');frontBeat=0;frontRunBeat()
 }
 function frontRunBeat(){
 frontStopStory();
 if(frontBeat>=frontBeats.length){frontOpenTutorial();return}
 const token=frontGeneration,line=$('frontStoryLine'),chars=Array.from(frontBeats[frontBeat]);
-$('frontStoryNext').disabled=true;$('frontStoryNext').textContent=frontBeat===3?'查看照片':'下一幕';frontChars=0;line.textContent='';line.classList.remove('is-complete');
+$('frontStoryNext').textContent='显示全文';frontChars=0;line.textContent='';line.classList.remove('is-complete');
 $('frontStoryAnnounce').textContent=frontBeats[frontBeat];
 $('frontStoryProgress').textContent=(frontBeat+1)+' / '+frontBeats.length;
-const finish=()=>{line.textContent=chars.join('');$('frontStoryNext').disabled=false;frontChars=chars.length;line.classList.add('is-complete');$('frontStoryNext').textContent=frontBeat===3?'查看照片':'下一幕'};
+const finish=()=>frontFinishBeat(chars);
 if(motionOff()){finish();return}
 const tick=()=>{
 if(token!==frontGeneration||frontPage!=='frontStory')return;
@@ -2741,13 +2909,20 @@ frontTimer=setTimeout(tick,frontBeat===3?68:82);
 };
 tick()
 }
+function frontFinishBeat(chars){
+frontChars=chars.length;
+const line=$('frontStoryLine');
+line.textContent=chars.join('');line.classList.add('is-complete');
+$('frontStoryNext').textContent=frontBeat===frontBeats.length-1?'查看照片':'下一幕';
+}
 function frontAdvance(){
 if(frontPage!=='frontStory')return;
+const now=performance.now();
+if(now-frontAdvanceAt<260)return;
+frontAdvanceAt=now;
 const chars=Array.from(frontBeats[frontBeat]);
-if(frontChars<chars.length){
-frontStopStory();frontChars=chars.length;$('frontStoryLine').textContent=chars.join('');$('frontStoryLine').classList.add('is-complete');
-$('frontStoryNext').disabled=false;
-}else{frontBeat++;frontRunBeat()}
+if(frontChars<chars.length){frontStopStory();frontFinishBeat(chars);return}
+frontBeat++;frontRunBeat()
 }
 function frontOpenTutorial(){
 frontShow('frontTutorial','frontTutorialTitle');frontReveal=44;frontUpdateReveal(44)
@@ -3339,7 +3514,8 @@ $('frontHelpBack').addEventListener('click',frontMenu);
 $('frontCancelNew').addEventListener('click',frontMenu);
 $('frontConfirmNew').addEventListener('click',()=>{if(frontPage==='frontConfirm')frontBeginStory()});
 $('frontStoryBack').addEventListener('click',frontMenu);
-$('frontFull').onclick=()=>{if(frontChars<Array.from(frontBeats[frontBeat]).length)frontAdvance()};$('frontStoryNext').addEventListener('click',frontAdvance);
+$('frontStoryNext').addEventListener('click',frontAdvance);
+$('frontStoryNext').addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault()});
 $('frontTutorialBack').addEventListener('click',frontMenu);
 $('frontEnter').addEventListener('click',()=>frontEnterGame(true));
 $('clueDetail').src=$('frontCoverImage').src;
